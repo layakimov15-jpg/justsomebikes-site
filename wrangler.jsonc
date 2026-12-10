@@ -2,6 +2,10 @@
   // Cloudflare Workers static-assets deploy (used by `npx wrangler deploy`).
   "name": "justsomebikes-site",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "justsomebikes.com", "custom_domain": true },
+    { "pattern": "www.justsomebikes.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
