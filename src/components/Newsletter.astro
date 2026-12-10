@@ -1,18 +1,20 @@
 ---
 import { SITE } from '../site';
+const es = Astro.url.pathname.startsWith('/es/');
+const N = es ? { k: 'Diario · Gratis · 5 minutos de lectura', d: 'Las noticias de motos más calientes, nuevos gadgets y una recomendación de equipo, cada tarde en tu correo.', sub: 'Suscríbete gratis', soon: 'Muy pronto', mean: 'Mientras tanto, síguenos en ' } : { k: 'Daily · Free · 5-minute read', d: 'The hottest bike news, new gadgets and one gear pick, in your inbox every evening.', sub: 'Subscribe free', soon: 'Launching soon', mean: 'Meanwhile, follow us on ' };
 ---
 <section class="nl hud" id="newsletter">
-  <div class="label">Daily · Free · 5-minute read</div>
+  <div class="label">{N.k}</div>
   <h2 style="margin:.2em 0 .2em">The JSB Daily</h2>
-  <p class="muted" style="margin:0">The hottest bike news, new gadgets and one gear pick, in your inbox every evening.</p>
+  <p class="muted" style="margin:0">{N.d}</p>
   {SITE.newsletterAction ? (
     <form action={SITE.newsletterAction} method="post" target="_blank">
       <label for="nl-email" style="position:absolute;left:-9999px">Email</label>
       <input id="nl-email" type="email" name="email" placeholder="you@email.com" required />
-      <button class="btn" type="submit">Subscribe free</button>
+      <button class="btn" type="submit">{N.sub}</button>
     </form>
   ) : (
-    <p style="margin-top:14px"><span class="btn ghost" aria-disabled="true">Launching soon</span>
-      <span class="muted" style="margin-left:10px">Meanwhile, follow us on <a href={SITE.instagram} rel="noopener">@justsomebikes</a>.</span></p>
+    <p style="margin-top:14px"><span class="btn ghost" aria-disabled="true">{N.soon}</span>
+      <span class="muted" style="margin-left:10px">{N.mean}<a href={SITE.instagram} rel="noopener">@justsomebikes</a>.</span></p>
   )}
 </section>

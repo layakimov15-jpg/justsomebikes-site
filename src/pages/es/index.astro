@@ -22,10 +22,10 @@ const rest = items.filter((i) => i.kind !== 'news');
       <p class="dek">Cada artículo de JUSTSOMEBIKES, traducido completo: noticias, tecnología explicada y guías.</p>
     </div>
     {news.length > 0 && <>
-      <div class="section-head"><h2>Noticias</h2></div>
+      <div class="section-head" id="noticias"><h2>Noticias</h2></div>
       <div class="grid">{news.map((i) => <Card href={i.href} title={i.es.data.title} description={i.es.data.description} hero={i.en.data.hero} kicker={KICK[i.kind]} date={i.en.data.date} />)}</div>
     </>}
-    <div class="section-head"><h2>Explicado y guías</h2></div>
+    <div class="section-head" id="explicado"><h2>Explicado y guías</h2></div>
     <div class="grid">{rest.map((i) => <Card href={i.href} title={i.es.data.title} description={i.es.data.description} hero={i.en.data.hero} kicker={KICK[i.kind]} date={i.en.data.date} />)}</div>
     <Newsletter />
   </div>

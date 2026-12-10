@@ -45,6 +45,16 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
 const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e) => ({ href: `/news/${e.id}/`, t: e.data.title, d: e.data.date })),
   ...(await getCollection('explained', ({ data }) => !data.draft)).map((e) => ({ href: `/explained/${e.id}/`, t: e.data.title.split(':')[0].replace(/ Explained$/, ''), d: e.data.date }))]
   .sort((a, b) => b.d.valueOf() - a.d.valueOf()).slice(0, 10);
+const ES = lang === 'es';
+if (ES) {
+  const esAll = new Map((await getCollection('es')).map((e) => [e.id, e]));
+  for (const x of tick) { const id = x.href.replace(/^\/|\/$/g, ''); const e = esAll.get(id); if (e) { x.href = `/es/${id}/`; x.t = e.data.title.split(':')[0].replace(/, explicad[oa]$/, ''); } }
+}
+const NAV = ES ? [
+  { href: '/es/', label: 'Inicio' }, { href: '/es/#noticias', label: 'Noticias' }, { href: '/es/#explicado', label: 'Explicado y guías' }, { href: '/newsletter/', label: 'Newsletter' }, { href: '/', label: '🇬🇧 English' },
+] : SECTIONS;
+const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Noticias, tecnología y equipo de motos · ', follow: 'Síguenos en @justsomebikes', other: ['/', '🇬🇧 English'], search: 'Buscar', latest: 'ÚLTIMO', comp: ' Web complementaria de ', followBtn: 'Síguenos en Instagram', read: 'Leer', guide: 'Guía de asistencias al motorista', guideHref: '/es/explained/motorcycle-rider-assistance-guide/', about: 'Sobre JSB', aboutL: 'Sobre nosotros', disc: 'Aviso de afiliados', priv: 'Política de privacidad', note: 'Los artículos de JSB Media se investigan y redactan con IA y nuestro equipo los verifica con las fuentes citadas. Como Afiliado de Amazon, ganamos con las compras que cumplen los requisitos. Las fotos de productos y marcas pertenecen a sus dueños y se acreditan en cada página.', close: 'Cerrar ✕', tagline: 'Tecnología, noticias y equipo de motos, explicados.' }
+  : { skip: 'Skip to content', strip: '🏍️ JSB Media · Motorcycle news, tech & gear · ', follow: 'Follow @justsomebikes', other: ['/es/', '🇪🇸 Español'], search: 'Search', latest: 'LATEST', comp: ' Web companion to ', followBtn: 'Follow us on Instagram', read: 'Read', guide: 'Rider assistance guide', guideHref: '/explained/motorcycle-rider-assistance-guide/', about: 'About', aboutL: 'About JSB', disc: 'Affiliate disclosure', priv: 'Privacy policy', note: 'JSB Media articles are researched and drafted with AI and fact-checked against cited sources by our team. As an Amazon Associate, we earn from qualifying purchases. Product and brand photos belong to their owners and are credited on each page.', close: 'Close ✕', tagline: SITE.tagline };
 ---
 <!doctype html>
 <html lang={lang}>
@@ -91,23 +101,23 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
   <!-- Cloudflare Web Analytics (cookie-less): enable in the Cloudflare dashboard (Web Analytics) — no code change needed on Workers. -->
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="strip"><span class="hide-m">🏍️ JSB Media · Motorcycle news, tech & gear · </span><a href={SITE.instagram} rel="noopener">Follow @justsomebikes</a> · <a href="/es/">🇪🇸 Español</a></div>
+  <a class="skip" href="#main">{U.skip}</a>
+  <div class="strip"><span class="hide-m">{U.strip}</span><a href={SITE.instagram} rel="noopener">{U.follow}</a> · <a href={U.other[0]}>{U.other[1]}</a></div>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
+      <a class="logo" href={ES ? "/es/" : "/"} aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
       <nav class="nav" aria-label="Main">
-        {SECTIONS.map((s) => <a href={s.href} aria-current={path.startsWith(s.href) ? 'page' : undefined}>{s.label}</a>)}
+        {NAV.map((s) => <a href={s.href} aria-current={path === s.href || (s.href !== "/" && s.href !== "/es/" && path.startsWith(s.href)) ? 'page' : undefined}>{s.label}</a>)}
       </nav>
       <button class="icon-btn" type="button" data-search aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span class="t">Search</span><kbd>⌘K</kbd>
+        <span class="t">{U.search}</span><kbd>⌘K</kbd>
       </button>
     </div>
   </header>
   {tick.length > 0 && (
     <div class="ticker" aria-label="Latest stories">
-      <span class="ticker-tag">LATEST</span>
+      <span class="ticker-tag">{U.latest}</span>
       <div class="ticker-track"><div class="ticker-move">
         {[...tick, ...tick].map((x, i) => <a href={x.href} tabindex={i >= tick.length ? -1 : undefined} aria-hidden={i >= tick.length ? 'true' : undefined}>{x.t}</a>)}
       </div></div>
@@ -119,28 +129,28 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
       <div class="cols">
         <div style="max-width:340px">
           <div class="logo"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></div>
-          <p>{SITE.tagline} Web companion to <a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
-          <p><a class="btn" href={SITE.instagram} rel="noopener">Follow us on Instagram</a></p>
+          <p>{U.tagline}{U.comp}<a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
+          <p><a class="btn" href={SITE.instagram} rel="noopener">{U.followBtn}</a></p>
         </div>
         <div>
-          <div class="label">Read</div>
+          <div class="label">{U.read}</div>
           {SECTIONS.map((s) => <div><a href={s.href}>{s.label}</a></div>)}
-          <div><a href="/explained/motorcycle-rider-assistance-guide/">Rider assistance guide</a></div>
+          <div><a href={U.guideHref}>{U.guide}</a></div>
         </div>
         <div>
-          <div class="label">About</div>
-          <div><a href="/about/">About JSB</a></div>
-          <div><a href="/disclosure/">Affiliate disclosure</a></div>
-          <div><a href="/privacy/">Privacy policy</a></div>
+          <div class="label">{U.about}</div>
+          <div><a href="/about/">{U.aboutL}</a></div>
+          <div><a href="/disclosure/">{U.disc}</a></div>
+          <div><a href="/privacy/">{U.priv}</a></div>
           <div><a href="/rss.xml">RSS</a></div>
         </div>
       </div>
-      <p style="margin-top:28px">JSB Media articles are researched and drafted with AI and fact-checked against cited sources by our team. As an Amazon Associate, we earn from qualifying purchases. Product and brand photos belong to their owners and are credited on each page.</p>
+      <p style="margin-top:28px">{U.note}</p>
       <p>© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </footer>
   <div class="sx" id="sx" role="dialog" aria-modal="true" aria-label="Search JSB">
-    <div class="box"><button class="x" type="button" data-close>Close ✕</button><div id="search"></div></div>
+    <div class="box"><button class="x" type="button" data-close>{U.close}</button><div id="search"></div></div>
   </div>
   <button class="totop" type="button" aria-label="Back to top">↑</button>
   <script is:inline>
