@@ -47,7 +47,7 @@ if (d.faq.length) ld.push({
 const share = encodeURIComponent(url);
 const shareText = encodeURIComponent(d.title);
 ---
-<Base title={d.title} seoTitle={d.seo_title} description={d.description} image={d.hero} imageAlt={d.hero_alt} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
+<Base title={d.title} seoTitle={d.seo_title} description={d.description} image={`/og/a/${entry.id}.jpg`} ogSize={[1200, 630]} imageAlt={d.hero_alt} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
   <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
   <article class="wrap" data-pagefind-body>
     <div class="read article-head">

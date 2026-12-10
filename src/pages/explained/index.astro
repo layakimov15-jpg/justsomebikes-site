@@ -5,7 +5,7 @@ import Newsletter from '../../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
 const items = (await getCollection('explained', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base title="Explained" description="The full story behind every @justsomebikes reel: how the tech works, the real numbers, and what is confirmed vs not yet.">
+<Base title="Explained" image="/og/explained.jpg" ogSize={[1200, 630]} description="The full story behind every @justsomebikes reel: how the tech works, the real numbers, and what is confirmed vs not yet.">
   <div class="wrap">
     <div class="article-head"><div class="label">JSB</div><h1>Explained</h1><p class="muted" style="max-width:640px">The full story behind every @justsomebikes reel: how the tech works, the real numbers, and what is confirmed vs not yet.</p></div>
     {items.length === 0 ? <p class="muted">First stories land soon.</p> : (

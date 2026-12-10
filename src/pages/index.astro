@@ -33,7 +33,7 @@ const SHOP = [
 const site = Astro.site!.toString().replace(/\/$/, '');
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
 ---
-<Base title={SITE.name} description="JSB Media: motorcycle news, crazy rider tech explained, new bikes and gear picks. Real numbers, real sources, every day. English and Spanish." jsonld={jsonld} preloadImage={lead.data.hero}>
+<Base title={SITE.name} description="JSB Media: motorcycle news, crazy rider tech explained, new bikes and gear picks. Real numbers, real sources, every day. English and Spanish." image="/og/home.jpg" ogSize={[1200, 630]} jsonld={jsonld} preloadImage={lead.data.hero}>
   {lead.kind === 'news' && (
     <a class="breaking" href={lead.href}><span class="bt">Breaking</span><span class="bh">{lead.data.title}</span></a>
   )}
