@@ -50,7 +50,7 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0A0A0E" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/img/logo-badge.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -80,7 +80,7 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="strip"><span class="hide-m">Crazy rider tech, explained · </span><a href={SITE.instagram} rel="noopener">Follow @justsomebikes</a> · <a href="/es/">🇪🇸 Español</a></div>
+  <div class="strip"><span class="hide-m">🏍️ JSB Media · Motorcycle news, tech & gear · </span><a href={SITE.instagram} rel="noopener">Follow @justsomebikes</a> · <a href="/es/">🇪🇸 Español</a></div>
   <header class="top">
     <div class="wrap">
       <a class="logo" href="/" aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
@@ -108,7 +108,7 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
         <div style="max-width:340px">
           <div class="logo"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></div>
           <p>{SITE.tagline} Web companion to <a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
-          <p><a class="btn y" href={SITE.instagram} rel="noopener">Follow on Instagram</a></p>
+          <p><a class="btn" href={SITE.instagram} rel="noopener">Follow us on Instagram</a></p>
         </div>
         <div>
           <div class="label">Read</div>
@@ -123,7 +123,7 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
           <div><a href="/rss.xml">RSS</a></div>
         </div>
       </div>
-      <p style="margin-top:28px">Articles are researched and drafted with AI and fact-checked against cited sources. As an Amazon Associate JSB earns from qualifying purchases. Product and brand photos belong to their owners and are credited on each page.</p>
+      <p style="margin-top:28px">JSB Media articles are researched and drafted with AI and fact-checked against cited sources by our team. As an Amazon Associate, we earn from qualifying purchases. Product and brand photos belong to their owners and are credited on each page.</p>
       <p>© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </footer>

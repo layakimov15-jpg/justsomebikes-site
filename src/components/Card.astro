@@ -4,10 +4,11 @@ interface Props { href: string; title: string; description: string; hero?: strin
 const { href, title, description, hero, kicker, date, eager = false } = Astro.props;
 ---
 <a class="card" href={href}>
-  <div class="thumb">{hero && <img src={hero} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="500" />}</div>
+  <div class="thumb">{hero && <img src={hero} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="450" />}</div>
   <div class="body">
-    <span class="chip-s">{kicker}</span><span class="when">{fmtDate(date)}</span>
+    <div class="label">{kicker} · {fmtDate(date)}</div>
     <h3>{title}</h3>
     <p>{description}</p>
+    <span class="readmore">Read more</span>
   </div>
 </a>

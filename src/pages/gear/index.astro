@@ -14,8 +14,8 @@ const items = (await getCollection('gear', ({ data }) => !data.draft)).sort((a, 
         {items.map((e) => <Card href={`/gear/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Gear guides" date={e.data.date} />)}
       </div>
     )}
-    <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB picks in my Amazon storefront →</a>
-    <p class="muted" style="text-align:center;font-size:13px">As an Amazon Associate I earn from qualifying purchases.</p>
+    <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB picks in our Amazon storefront →</a>
+    <p class="muted" style="text-align:center;font-size:13px">As an Amazon Associate, we earn from qualifying purchases.</p>
     <div class="read"><Newsletter /></div>
   </div>
 </Base>

@@ -3,197 +3,95 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '../site';
+import { SITE, fmtDate } from '../site';
 
-const sort = (xs: any[]) => xs.filter((e) => !e.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const news = sort(await getCollection('news')).slice(0, 3);
-const explained = sort(await getCollection('explained'));
-const guides = sort(await getCollection('guides')).slice(0, 3);
-const gear = sort(await getCollection('gear')).slice(0, 3);
-const site = Astro.site!.toString().replace(/\/$/, '');
-const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
+const live = (xs: any[], kind: string) => xs.filter((e) => !e.data.draft).map((e) => ({ ...e, kind, href: `/${kind}/${e.id}/` }));
+const news = live(await getCollection('news'), 'news');
+const explained = live(await getCollection('explained'), 'explained');
+const gear = live(await getCollection('gear'), 'gear');
+const guides = live(await getCollection('guides'), 'guides');
+const t = (e: any) => (e.data.updated ?? e.data.date).valueOf();
+const byDate = (a: any, b: any) => t(b) - t(a);
+news.sort(byDate);
+const all = [...news, ...explained, ...gear, ...guides].sort(byDate);
+// Hottest on top: newest news story leads; fall back to the pinned explainer.
+const lead = news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
+const latest = all.filter((e) => e.href !== lead.href).slice(0, 6);
+const label: Record<string, string> = { news: 'News', explained: 'Explained', gear: 'Gear', guides: 'Guide' };
 const TRENDING = ['livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser', 'honda-v3r-900-e-compressor', 'bmw-s-1000-rr-2027-leak'];
 const trending = TRENDING.map((id) => explained.find((e) => e.id === id)).filter(Boolean);
-const short = (t: string) => t.split(':')[0].replace(/ Explained$/, '');
+const short = (s: string) => s.split(':')[0].replace(/ Explained$/, '');
+const A = 'https://www.amazon.com/s?tag=lachezaryakim-20&k=';
+const SHOP = [
+  { n: 'Battery Tender Junior', img: '/img/rider-essentials/battery-tender-junior.webp', u: A + 'Battery+Tender+Junior+021-0123' },
+  { n: 'Alpine MotoSafe Tour earplugs', img: '/img/rider-essentials/alpine-motosafe-tour.webp', u: A + 'Alpine+MotoSafe+Tour+earplugs' },
+  { n: 'Muc-Off Motorcycle Cleaner', img: '/img/rider-essentials/muc-off-motorcycle-cleaner.webp', u: A + 'Muc-Off+Motorcycle+Cleaner+1L' },
+  { n: 'Quad Lock handlebar mount', img: '/img/rider-essentials/quad-lock-handlebar-mount.webp', u: A + 'Quad+Lock+Motorcycle+Handlebar+Mount' },
+  { n: 'Cardo PACKTALK PRO', img: '/img/cardo-packtalk-pro-crash-detection/photo.webp', u: A + 'Cardo+PACKTALK+PRO' },
+  { n: 'INNOVV RC6 radar + dashcam', img: '/img/innovv-rc6-radar-dashcam/photo.webp', u: 'https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20' },
+];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
 ---
-<Base title={SITE.name} description="Motorcycle tech explained: radar bikes, AI helmets, airbag vests, new bikes and gear picks with real numbers and sources. English and Spanish." jsonld={jsonld}>
-  <section class="hero-x">
-    <div class="wrap">
-      <div class="rv in">
-        <h1>Crazy rider tech, <span class="hl">explained.</span></h1>
-        <p class="sub">Radar bikes · AI helmets · airbags · new bikes</p>
-        <p class="lead">The full story behind every <strong>@justsomebikes</strong> reel. Real numbers, real sources, and what's confirmed vs not yet. <em>También en español.</em></p>
-        <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn y" href="/explained/">Explore Explained</a> <a class="btn ghost" href="/gear/">Gear picks</a></p>
-      </div>
-      <div class="hero-art" id="art" aria-hidden="true">
-        <span class="cube" style="width:34px;height:34px;left:8%;top:14%;animation-delay:-1s" data-depth="18"></span>
-        <span class="cube d" style="width:26px;height:26px;right:10%;top:8%;animation-delay:-3s" data-depth="30"></span>
-        <span class="cube o" style="width:40px;height:40px;right:4%;top:58%;animation-delay:-2s" data-depth="12"></span>
-        <span class="cube" style="width:22px;height:22px;left:18%;bottom:10%;animation-delay:-4s" data-depth="26"></span>
-        <span class="cube d" style="width:44px;height:44px;left:2%;top:52%;animation-delay:-5s" data-depth="8"></span>
-        <span class="cube" style="width:18px;height:18px;right:26%;bottom:4%;animation-delay:-2.5s" data-depth="34"></span>
-        <img class="badge" src="/img/logo-badge.svg" alt="" width="300" height="300" />
-      </div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top:40px">
-    <div class="wrap">
-      <div class="section-head rv"><div><span class="kicker">What riders are reading</span><h2>Trending now</h2></div><a class="more" href="/explained/motorcycle-rider-assistance-guide/">Rider tech guide</a></div>
-      <div class="trending rv">{trending.map((e: any) => <a href={`/explained/${e.id}/`}>{short(e.data.title)}</a>)}</div>
-      <div class="chips rv">
-        <a class="chip" href="/explained/motorcycle-rider-assistance-guide/">📡 Radar & rider assist</a>
-        <a class="chip" href="/explained/inmotion-ai-airbag/">🦺 Airbags</a>
-        <a class="chip" href="/explained/shoei-gt-air-3-smart/">⛑️ Smart helmets</a>
-        <a class="chip" href="/explained/buell-super-cruiser/">🏍️ New bikes</a>
-        <a class="chip" href="/guides/motorcycle-engine-layouts/">⚙️ Engines</a>
-        <a class="chip" href="/gear/">🛒 Gear picks</a>
-        <a class="chip" href="/es/">🇪🇸 Español</a>
-      </div>
-    </div>
-  </section>
-
-  {news.length > 0 && (
-    <section class="band alt"><div class="wrap">
-      <div class="section-head rv"><div><span class="kicker">Last 24 hours</span><h2>Latest news</h2></div><a class="more" href="/news/">All news</a></div>
-      <div class="grid">{news.map((e) => <Card href={`/news/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="News" date={e.data.date} />)}</div>
-    </div></section>
+<Base title={SITE.name} description="JSB Media: motorcycle news, crazy rider tech explained, new bikes and gear picks. Real numbers, real sources, every day. English and Spanish." jsonld={jsonld} preloadImage={lead.data.hero}>
+  {lead.kind === 'news' && (
+    <a class="breaking" href={lead.href}><span class="bt">Breaking</span><span class="bh">{lead.data.title}</span></a>
   )}
-
-  <section class="band alt">
-    <div class="wrap">
-      <div class="section-head rv">
-        <div><span class="kicker">The story behind every reel</span><h2>Explained</h2></div>
-        <div class="c-nav"><button type="button" data-c="-1" aria-label="Previous">←</button><button type="button" data-c="1" aria-label="Next">→</button></div>
-      </div>
-      <div class="carousel rv">
-        <div class="c-track" id="ctrack">
-          {explained.map((e, i) => <Card href={`/explained/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Explained" date={e.data.date} eager={i < 3} />)}
+  <div class="wrap">
+    <div class="lead-grid">
+      <a class="lead" href={lead.href}>
+        {lead.data.hero && <img src={lead.data.hero} alt={lead.data.hero_alt ?? ''} width="1600" height="900" fetchpriority="high" />}
+        <div class="ov">
+          <span class={`cat ${lead.kind === 'news' ? 'red' : ''}`}>{lead.kind === 'news' ? '🔥 Top story' : label[lead.kind]}</span>
+          <h2>{lead.data.title}</h2>
+          <p>{lead.data.description}</p>
+          <span class="readmore">Read the full story</span>
         </div>
-        <div class="c-bar"><span id="cbar"></span></div>
-      </div>
-      <p style="margin-top:26px"><a class="btn" href="/explained/">All Explained articles</a></p>
+      </a>
+      <aside class="latest">
+        <h3>⚡ Latest from JSB</h3>
+        {latest.map((e) => (
+          <a href={e.href}>{e.data.hero && <img src={e.data.hero} alt="" loading="lazy" />}<span><small>{label[e.kind]} · {fmtDate(e.data.date)}</small>{short(e.data.title)}</span></a>
+        ))}
+        <p style="margin-top:14px"><a class="btn" href="/news/">All news →</a></p>
+      </aside>
     </div>
-  </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head rv"><div><span class="kicker">Interactive</span><h2>Rider tech in 10 seconds</h2></div><a class="more" href="/explained/motorcycle-rider-assistance-guide/">Full guide</a></div>
-      <div class="tabs rv">
-        <div class="tablist" role="tablist" aria-label="Rider tech">
-          <button class="tab" role="tab" aria-selected="true" data-t="0">Radar<span class="d">A rear radar watches your blind spots and warns you when a car sits there or closes in fast.</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-t="1">Airbag vests<span class="d">Sensors read your movement 1,000 times a second and inflate the vest in under 60 ms (maker's claim).</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-t="2">HUD helmets<span class="d">Speed and navigation projected into your line of sight, so you stop looking down at your phone.</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-t="3">Crash detection<span class="d">A sensor in your intercom detects a crash and texts your emergency contact with your location.</span></button>
+  </div>
+  <section class="band-dark"><div class="wrap">
+    <div class="section-head"><h2>🔥 Trending now</h2><a class="label" style="color:var(--y)" href="/explained/motorcycle-rider-assistance-guide/">Rider tech guide →</a></div>
+    <div class="trending">{trending.map((e: any) => <a href={e.href}>{short(e.data.title)}</a>)}</div>
+  </div></section>
+  <div class="wrap">
+
+    {news.length > 1 && (
+      <>
+        <div class="section-head"><h2>Bike news</h2><a class="label" href="/news/">All news →</a></div>
+        <div class="block">
+          <Card href={news[1].href} title={news[1].data.title} description={news[1].data.description} hero={news[1].data.hero} kicker="News" date={news[1].data.date} />
+          <div class="side">{news.slice(2, 6).map((e) => (
+            <a class="hcard" href={e.href}>{e.data.hero && <img src={e.data.hero} alt="" loading="lazy" />}<div><span class="cat">News</span><b>{e.data.title}</b><span class="readmore" style="font-size:16px">Read more</span></div></a>
+          ))}</div>
         </div>
-        <div class="panel" role="tabpanel">
-          <div class="on">
-            <svg viewBox="0 0 520 300" aria-label="Animation: rear radar detecting a car in the blind spot">
-              <defs><radialGradient id="rg"><stop offset="0" stop-color="#FFCC00" stop-opacity=".55"/><stop offset="1" stop-color="#FFCC00" stop-opacity="0"/></radialGradient></defs>
-              <g stroke="#2A2B35" stroke-width="3" stroke-dasharray="18 16"><line x1="170" y1="0" x2="170" y2="300"><animate attributeName="stroke-dashoffset" from="0" to="-34" dur=".6s" repeatCount="indefinite"/></line><line x1="350" y1="0" x2="350" y2="300"><animate attributeName="stroke-dashoffset" from="0" to="-34" dur=".6s" repeatCount="indefinite"/></line></g>
-              <path d="M260 120 L150 300 L370 300 Z" fill="url(#rg)"><animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/></path>
-              <rect x="248" y="70" width="24" height="56" rx="10" fill="#FFCC00"/><circle cx="260" cy="66" r="9" fill="#fff"/>
-              <g><rect x="368" y="300" width="44" height="74" rx="10" fill="#fff"/><rect x="374" y="310" width="32" height="16" rx="4" fill="#0B0B10"/>
-                <animateTransform attributeName="transform" type="translate" values="0 0; 0 -170; 0 -170; 0 0" keyTimes="0;.45;.8;1" dur="4s" repeatCount="indefinite"/></g>
-              <g><rect x="150" y="36" width="220" height="34" rx="17" fill="#EB1E28"/><text x="260" y="59" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="800" font-size="15" letter-spacing="2">BLIND SPOT · RIGHT</text>
-                <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.45;.8;.85" dur="4s" repeatCount="indefinite"/></g>
-            </svg>
-            <p class="cap">Illustration · <a href="/explained/innovv-rc6-radar-dashcam/">How add-on radar works →</a></p>
-          </div>
-          <div>
-            <svg viewBox="0 0 520 300" aria-label="Animation: airbag vest inflating">
-              <g transform="translate(260 150)">
-                <path d="M-70 -110 L-30 -120 Q0 -100 30 -120 L70 -110 L80 100 L-80 100 Z" fill="#1C1D26" stroke="#FFCC00" stroke-width="4" stroke-linejoin="round">
-                  <animateTransform attributeName="transform" type="scale" values="1;1;1.16;1.16;1" keyTimes="0;.35;.42;.85;1" dur="3.5s" repeatCount="indefinite"/></path>
-                <path d="M-40 -100 Q0 -80 40 -100 L50 60 L-50 60 Z" fill="#FFCC00" opacity="0">
-                  <animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.35;.42;.85;1" dur="3.5s" repeatCount="indefinite"/></path>
-              </g>
-              <rect x="120" y="262" width="280" height="10" rx="5" fill="#2A2B35"/>
-              <rect x="120" y="262" width="0" height="10" rx="5" fill="#FFCC00"><animate attributeName="width" values="0;0;280;280;0" keyTimes="0;.35;.42;.85;1" dur="3.5s" repeatCount="indefinite"/></rect>
-              <text x="260" y="30" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="900" font-size="22">FULL INFLATION &lt;60 ms</text>
-            </svg>
-            <p class="cap">Illustration · <a href="/explained/inmotion-ai-airbag/">How the In&amp;motion airbag works →</a></p>
-          </div>
-          <div>
-            <svg viewBox="0 0 520 300" aria-label="Animation: helmet head-up display over the road">
-              <path d="M0 300 L230 120 L290 120 L520 300 Z" fill="#1C1D26"/>
-              <g stroke="#FFCC00" stroke-width="6" stroke-dasharray="30 30"><line x1="260" y1="120" x2="260" y2="300"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur=".5s" repeatCount="indefinite"/></line></g>
-              <path d="M40 40 Q260 -20 480 40 L470 220 Q260 270 50 220 Z" fill="none" stroke="#5E6170" stroke-width="5"/>
-              <g font-family="Montserrat,sans-serif" fill="#FFCC00"><text x="370" y="92" font-size="40" font-weight="900">88<animate attributeName="opacity" values="1;.7;1" dur="1s" repeatCount="indefinite"/></text><text x="372" y="112" font-size="12" font-weight="700" fill="#fff">KM/H</text></g>
-              <g transform="translate(110 70)"><path d="M0 30 L0 0 L20 0" fill="none" stroke="#FFCC00" stroke-width="6" stroke-linecap="round"/><path d="M14 -10 L28 0 L14 10" fill="#FFCC00"/><text x="0" y="56" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="700">200 m</text></g>
-            </svg>
-            <p class="cap">Illustration · <a href="/explained/shoei-gt-air-3-smart/">Shoei GT-Air 3 Smart explained →</a></p>
-          </div>
-          <div>
-            <svg viewBox="0 0 520 300" aria-label="Animation: crash detection sending a text message">
-              <g transform="translate(150 150)" fill="none" stroke="#FFCC00" stroke-width="4">
-                <circle r="20" fill="#FFCC00"/>
-                <circle r="20"><animate attributeName="r" values="20;80" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle>
-                <circle r="20"><animate attributeName="r" values="20;80" dur="1.6s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin=".8s" repeatCount="indefinite"/></circle>
-              </g>
-              <rect x="300" y="40" width="150" height="230" rx="26" fill="#1C1D26" stroke="#5E6170" stroke-width="4"/>
-              <g opacity="0"><rect x="316" y="110" width="118" height="64" rx="14" fill="#FFCC00"/><text x="326" y="136" font-family="Inter,sans-serif" font-size="12.5" font-weight="800" fill="#0B0B10">CRASH DETECTED</text><text x="326" y="156" font-family="Inter,sans-serif" font-size="11" fill="#0B0B10">Location sent 📍</text>
-                <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="3s" repeatCount="indefinite"/></g>
-            </svg>
-            <p class="cap">Illustration · <a href="/explained/cardo-packtalk-pro-crash-detection/">Cardo PACKTALK PRO explained →</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </>
+    )}
 
-  <section class="band dark">
-    <div class="wrap">
-      <span class="kicker rv">How JSB works</span>
-      <h2 class="rv" style="font-size:clamp(34px,5vw,60px);text-transform:uppercase;margin:0">From reel <span style="color:#FFCC00">to the full story.</span></h2>
-      <div class="steps">
-        <div class="rv"><div class="n">01</div><h3>Spot it</h3><p>Crazy tech, new bikes and industry shocks, picked from brand newsrooms and filings.</p></div>
-        <div class="rv"><div class="n">02</div><h3>Verify it</h3><p>Every number gets a source. Leaks stay labelled as leaks.</p></div>
-        <div class="rv"><div class="n">03</div><h3>Explain it</h3><p>How it works, the real specs, and what's confirmed vs not yet.</p></div>
-        <div class="rv"><div class="n">04</div><h3>Reel it</h3><p>The 30-second version on Instagram, the deep-dive here.</p></div>
-      </div>
-    </div>
-  </section>
+    <div class="section-head"><h2>Explained</h2><a class="label" href="/explained/">All Explained →</a></div>
+    <div class="grid">{[...explained].sort(byDate).slice(0, 6).map((e) => <Card href={e.href} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Explained" date={e.data.date} />)}</div>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head rv"><div><span class="kicker">Honest picks, real brands</span><h2>Gear & guides</h2></div><a class="more" href="/gear/">All gear</a></div>
-      <div class="grid">
-        {gear.map((e) => <Card href={`/gear/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Gear" date={e.data.date} />)}
-        {guides.map((e) => <Card href={`/guides/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Guide" date={e.data.date} />)}
-      </div>
-      <a class="shopall rv" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>Click here: <b>shop all JSB gear picks</b> in my Amazon storefront →</span></a>
-      <p class="muted" style="text-align:center;font-size:13px;margin-top:-14px">As an Amazon Associate I earn from qualifying purchases.</p>
-    </div>
-  </section>
+    <div class="section-head"><h2>🛒 Shop our rider picks</h2><a class="label" href="/gear/">Why we picked them →</a></div>
+    <div class="shopstrip">{SHOP.map((p) => (
+      <a href={p.u} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt={p.n} loading="lazy" /><b>{p.n}</b><span>Click here →</span></a>
+    ))}</div>
+    <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB picks in our Amazon storefront →</a>
+    <p class="muted" style="text-align:center;font-size:13px">As an Amazon Associate, we earn from qualifying purchases.</p>
 
-  <section class="band dark" style="padding:90px 0">
-    <div class="wrap cta-band rv">
-      <h2>Never miss <span class="o">a crazy bike.</span></h2>
-      <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn y" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a> <a class="btn" style="background:#fff;color:#0B0B10" href="#newsletter">Sunday email</a></p>
+    <div class="section-head"><h2>Gear & guides</h2><a class="label" href="/guides/">All guides →</a></div>
+    <div class="grid">
+      {gear.map((e) => <Card href={e.href} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Gear" date={e.data.date} />)}
+      {guides.map((e) => <Card href={e.href} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Guide" date={e.data.date} />)}
     </div>
-  </section>
-  <div class="wrap"><div class="read"><Newsletter /></div></div>
 
-  <script is:inline>
-  (function () {
-    var t = document.getElementById('ctrack'), bar = document.getElementById('cbar');
-    if (t) {
-      function upd() { var max = t.scrollWidth - t.clientWidth, w = Math.max(12, t.clientWidth / t.scrollWidth * 100); bar.style.width = w + '%'; bar.style.marginLeft = (max > 0 ? t.scrollLeft / max * (100 - w) : 0) + '%'; }
-      t.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-      document.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { t.scrollBy({ left: +b.dataset.c * (t.clientWidth * .8), behavior: 'smooth' }); }); });
-    }
-    var tabs = document.querySelectorAll('.tab'), panes = document.querySelectorAll('.panel > div'), cur = 0, timer;
-    function show(i) { cur = i; tabs.forEach(function (x, j) { x.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); panes.forEach(function (p, j) { p.classList.toggle('on', j === i); }); }
-    tabs.forEach(function (x, j) { x.addEventListener('click', function () { clearInterval(timer); show(j); }); });
-    timer = setInterval(function () { show((cur + 1) % tabs.length); }, 6000);
-    var art = document.getElementById('art');
-    if (art && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      addEventListener('mousemove', function (e) {
-        var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-        art.querySelectorAll('[data-depth]').forEach(function (c) { var d = +c.dataset.depth; c.style.transform = 'translate(' + (-x * d) + 'px,' + (-y * d) + 'px)'; });
-      });
-    }
-  })();
-  </script>
+    <div class="read"><Newsletter /></div>
+  </div>
 </Base>

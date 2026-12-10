@@ -63,7 +63,7 @@ const shareText = encodeURIComponent(d.title);
         {d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
       </div>
       {d.affiliate && (
-        <p class="notice"><span class="label">#ad</span> As an Amazon Associate I earn from qualifying purchases. Links to Amazon are affiliate links. Prices change, so check Amazon for the current price.</p>
+        <p class="notice"><span class="label">#ad</span> As an Amazon Associate, we earn from qualifying purchases. Links to Amazon are affiliate links. Prices change, so check Amazon for the current price.</p>
       )}
     </div>
     {d.hero && (
@@ -73,6 +73,13 @@ const shareText = encodeURIComponent(d.title);
       </figure>
     )}
     <div class="read">
+      <nav class="jump" id="jump" aria-label="Jump to section" data-pagefind-ignore></nav>
+      {d.pick && (
+        <a class={`pick ${d.pick.img ? "" : "noimg"}`} href={d.pick.url} rel="sponsored nofollow noopener" target="_blank" data-pagefind-ignore>
+          {d.pick.img && <img src={d.pick.img} alt={d.pick.name} loading="eager" />}
+          <span><span class="pk">🔥 Our pick for this story</span><b>{d.pick.name}</b><p>{d.pick.why}</p><span class="go">Click here: see it on Amazon →</span></span>
+        </a>
+      )}
       {d.reel && (
         <a class="reel" href={d.reel} rel="noopener" target="_blank">
           <span class="play" aria-hidden="true"></span>
@@ -90,7 +97,7 @@ const shareText = encodeURIComponent(d.title);
 
       {d.affiliate && (
         SITE.storefront
-          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>Click here: <b>shop all JSB picks</b> in my Amazon storefront →</span></a>
+          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>Click here: <b>shop all JSB picks</b> in our Amazon storefront →</span></a>
           : <a class="shopall" href="/gear/">🛒 See all JSB gear picks →</a>
       )}
 
@@ -110,6 +117,13 @@ const shareText = encodeURIComponent(d.title);
         <a class="sbtn" href={`https://www.reddit.com/submit?url=${share}&title=${shareText}`} rel="noopener" target="_blank">Reddit</a>
         <button class="sbtn" type="button" data-copy={url}>Copy link</button>
       </div>
+
+      {related[0] && (
+        <a class="upnext" href={related[0].href} data-pagefind-ignore>
+          {related[0].hero && <img src={related[0].hero} alt="" loading="lazy" />}
+          <div><small>▶ Read next</small><b>{related[0].title.split(':')[0]}</b><span class="readmore" style="color:#0A0A0E">Read the full story</span></div>
+        </a>
+      )}
 
       {d.sources.length > 0 && (
         <section>
@@ -140,8 +154,17 @@ const shareText = encodeURIComponent(d.title);
       <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p></div>
     </div>
   </article>
+  {(d.pick || d.affiliate) && (
+    <a class="stickyshop" id="stickyshop" href={d.pick ? d.pick.url : SITE.storefront} rel="sponsored nofollow noopener" target="_blank" data-pagefind-ignore>
+      <span>{d.pick ? `🔥 ${d.pick.name}` : '🛒 Our rider gear picks'}</span><span class="b">See it on Amazon →</span>
+    </a>
+  )}
   <script is:inline>
     (function () {
+      var j = document.getElementById('jump'), hs = document.querySelectorAll('.prose h2');
+      if (j && hs.length > 2) { j.innerHTML = '<span class="label">Jump to:</span>'; hs.forEach(function (h, i) { if (!h.id) h.id = 's' + i; var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; j.appendChild(a); }); } else if (j) j.remove();
+      var ss = document.getElementById('stickyshop');
+      if (ss) addEventListener('scroll', function () { var on = scrollY > 700; ss.classList.toggle('on', on); document.body.classList.toggle('has-sticky', on); }, { passive: true });
       var bar = document.getElementById('pbar');
       if (bar) addEventListener('scroll', function () {
         var h = document.documentElement, max = h.scrollHeight - h.clientHeight;

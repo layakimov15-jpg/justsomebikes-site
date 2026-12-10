@@ -22,6 +22,8 @@ const base = z.object({
   reel: z.string().optional(),
   sources: z.array(source).default([]),
   draft: z.boolean().default(false),
+  pick: z.object({ name: z.string(), url: z.string(), img: z.string().optional(), why: z.string() }).optional(),
+  hot: z.boolean().optional(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 });
 
