@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deploy (used by `npx wrangler deploy`).
+  "name": "justsomebikes-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
