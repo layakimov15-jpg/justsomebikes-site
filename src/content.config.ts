@@ -1,0 +1,28 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const source = z.object({ name: z.string(), url: z.string() });
+
+const base = z.object({
+  title: z.string(),
+  description: z.string().max(170),
+  date: z.coerce.date(),
+  updated: z.coerce.date().optional(),
+  brand: z.string().optional(),
+  tags: z.array(z.string()).default([]),
+  hero: z.string().optional(),
+  hero_credit: z.string().optional(),
+  hero_alt: z.string().optional(),
+  affiliate: z.boolean().default(false),
+  reel: z.string().optional(),
+  sources: z.array(source).default([]),
+  draft: z.boolean().default(false),
+});
+
+export const collections = {
+  explained: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/explained' }), schema: base }),
+  news: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/news' }), schema: base }),
+  gear: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/gear' }), schema: base }),
+  guides: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/guides' }), schema: base }),
+};

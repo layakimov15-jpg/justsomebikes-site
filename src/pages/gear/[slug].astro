@@ -1,0 +1,13 @@
+---
+import Article from '../../layouts/Article.astro';
+import { getCollection, render } from 'astro:content';
+import { relatedFor } from '../../related';
+export async function getStaticPaths() {
+  const items = await getCollection('gear', ({ data }) => !data.draft);
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const related = await relatedFor(entry, 'gear');
+---
+<Article entry={entry} kind="gear" related={related}><Content /></Article>

@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { SITE, SECTIONS } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object;
+  noindex?: boolean;
+}
+const { title, description, image = '/img/og-default.png', type = 'website', jsonld, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0a0a0e" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  <!-- Cloudflare Web Analytics (cookie-less): paste the beacon snippet here once the site is on Cloudflare Pages. -->
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/">JUST<b>SOME</b>BIKES</a>
+      <nav class="nav" aria-label="Main">
+        {SECTIONS.map((s) => <a href={s.href} aria-current={path.startsWith(s.href) ? 'page' : undefined}>{s.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div style="max-width:340px">
+          <div class="logo">JUST<b>SOME</b>BIKES</div>
+          <p>{SITE.tagline} Web companion to <a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
+        </div>
+        <div>
+          <div class="label">Read</div>
+          {SECTIONS.map((s) => <div><a href={s.href}>{s.label}</a></div>)}
+        </div>
+        <div>
+          <div class="label">About</div>
+          <div><a href="/about/">About JSB</a></div>
+          <div><a href="/disclosure/">Affiliate disclosure</a></div>
+          <div><a href="/privacy/">Privacy policy</a></div>
+          <div><a href="/rss.xml">RSS</a></div>
+        </div>
+      </div>
+      <p style="margin-top:28px">Articles are researched and drafted with AI and fact-checked against cited sources. As an Amazon Associate JSB earns from qualifying purchases. Product and brand photos belong to their owners and are credited on each page.</p>
+      <p>© {new Date().getFullYear()} {SITE.name}</p>
+    </div>
+  </footer>
+</body>
+</html>

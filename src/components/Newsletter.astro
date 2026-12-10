@@ -1,0 +1,18 @@
+---
+import { SITE } from '../site';
+---
+<section class="nl hud" id="newsletter">
+  <div class="label">Weekly · Sundays · Free</div>
+  <h2 style="margin:.2em 0 .2em">This week in bikes</h2>
+  <p class="muted" style="margin:0">3 top stories, 1 deep-dive, 1 gear pick. Five minutes, every Sunday.</p>
+  {SITE.newsletterAction ? (
+    <form action={SITE.newsletterAction} method="post" target="_blank">
+      <label for="nl-email" class="label" style="position:absolute;left:-9999px">Email</label>
+      <input id="nl-email" type="email" name="email" placeholder="you@email.com" required />
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  ) : (
+    <p style="margin-top:14px"><span class="btn ghost" aria-disabled="true">Launching soon</span>
+      <span class="muted" style="margin-left:10px">Meanwhile, follow <a href={SITE.instagram} rel="noopener">@justsomebikes</a>.</span></p>
+  )}
+</section>

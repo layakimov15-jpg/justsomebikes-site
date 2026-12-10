@@ -1,0 +1,20 @@
+export const SITE = {
+  name: 'JUSTSOMEBIKES',
+  short: 'JSB',
+  tagline: 'Crazy rider tech, bike news and new bikes — explained.',
+  instagram: 'https://www.instagram.com/justsomebikes/',
+  amazonTag: 'lachezaryakim-20',
+  // Newsletter: set when Beehiiv/Buttondown is ready. Empty = form shows "coming soon".
+  newsletterAction: '',
+};
+
+export const SECTIONS = [
+  { href: '/news/', label: 'News' },
+  { href: '/explained/', label: 'Explained' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/gear/', label: 'Gear' },
+  { href: '/newsletter/', label: 'Newsletter' },
+];
+
+export const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

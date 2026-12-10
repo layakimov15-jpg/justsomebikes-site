@@ -1,0 +1,77 @@
+---
+import Base from './Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE, fmtDate } from '../site';
+
+interface Props { entry: any; kind: 'explained' | 'news' | 'gear' | 'guides'; related?: any[] }
+const { entry, kind, related = [] } = Astro.props;
+const d = entry.data;
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const kicker = { explained: 'Explained', news: 'News', gear: 'Gear guide', guides: 'Guide' }[kind];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': kind === 'news' ? 'NewsArticle' : 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  image: d.hero ? [new URL(d.hero, Astro.site).toString()] : undefined,
+  author: { '@type': 'Organization', name: SITE.name, url: Astro.site?.toString() },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: url,
+};
+---
+<Base title={d.title} description={d.description} image={d.hero} type="article" jsonld={jsonld}>
+  <article class="wrap">
+    <div class="read article-head">
+      <div class="label"><a href={`/${kind}/`} style="text-decoration:none">{kicker}</a>{d.brand && ` · ${d.brand}`}</div>
+      <h1>{d.title}</h1>
+      <div class="meta">
+        <span>{fmtDate(d.date)}</span>
+        {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
+        <span>By the JSB desk</span>
+      </div>
+      {d.affiliate && (
+        <p class="notice"><span class="label">#ad</span> As an Amazon Associate I earn from qualifying purchases. Links marked “on Amazon” are affiliate links; prices are approximate at the time of writing.</p>
+      )}
+    </div>
+    {d.hero && (
+      <figure class="read hero">
+        <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" />
+        {d.hero_credit && <figcaption class="credit">{d.hero_credit}</figcaption>}
+      </figure>
+    )}
+    <div class="read">
+      {d.reel && (
+        <a class="reel" href={d.reel} rel="noopener" target="_blank">
+          <span class="play" aria-hidden="true"></span>
+          <span><span class="label">Watch the 30-second version</span><br />The original reel on @justsomebikes</span>
+        </a>
+      )}
+      <div class="prose"><slot /></div>
+
+      {d.sources.length > 0 && (
+        <section>
+          <h2>Sources</h2>
+          <ol class="prose">
+            {d.sources.map((s: any) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a></li>)}
+          </ol>
+        </section>
+      )}
+
+      {d.tags.length > 0 && <p style="margin-top:24px">{d.tags.map((t: string) => <span class="tag">#{t}</span>)}</p>}
+
+      <Newsletter />
+      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p>
+
+      {related.length > 0 && (
+        <section>
+          <h2>Keep reading</h2>
+          <ul class="prose">
+            {related.map((r: any) => <li><a href={r.href}>{r.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>

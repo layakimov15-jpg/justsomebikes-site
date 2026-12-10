@@ -1,0 +1,16 @@
+{
+  "_og": { "kicker": "Motorcycle news · tech · gear", "lines": ["Crazy rider tech,", "explained."] },
+  "livewire-chapter-11": { "kicker": "Explained · Business", "lines": ["LiveWire", "files Chapter 11"], "stat": "$25M", "statLabel": "Harley credit bid" },
+  "honda-sensing-ride": { "kicker": "Explained · Honda", "lines": ["Honda Sensing Ride:", "the radar bike"], "stat": "10", "statLabel": "assist functions" },
+  "honda-v3r-900-e-compressor": { "kicker": "Explained · Honda", "lines": ["V3R 900", "E-Compressor"], "stat": "900cc", "statLabel": "V3 + e-compressor" },
+  "buell-super-cruiser": { "kicker": "Explained · Buell", "lines": ["Buell", "Super Cruiser"], "stat": "175 HP", "statLabel": "1190cc 72° V-twin" },
+  "bmw-s-1000-rr-2027-leak": { "kicker": "Explained · BMW · Reported", "lines": ["2027 S 1000 RR", "leak"], "stat": "215 PS", "statLabel": "reported, not confirmed" },
+  "aegis-rider-vision-ar-helmet": { "kicker": "Explained · AR helmet", "lines": ["Aegis Rider", "Vision helmet"], "stat": "AR", "statLabel": "display locked to the bike" },
+  "shoei-gt-air-3-smart": { "kicker": "Explained · Shoei × EyeLights", "lines": ["GT-Air 3 Smart:", "HUD in the visor"], "stat": "~3 m", "statLabel": "projected ahead" },
+  "ride-vision-ai-cameras": { "kicker": "Explained · Rider assist", "lines": ["Ride Vision:", "AI eyes for any bike"], "stat": "2", "statLabel": "wide-angle cameras" },
+  "inmotion-ai-airbag": { "kicker": "Explained · Airbag", "lines": ["In&motion", "AI airbag"], "stat": "<60 ms", "statLabel": "full inflation (claim)" },
+  "cardo-packtalk-pro-crash-detection": { "kicker": "Explained · Intercom", "lines": ["PACKTALK PRO", "crash detection"], "stat": "30 s", "statLabel": "to cancel the alert" },
+  "innovv-rc6-radar-dashcam": { "kicker": "Explained · Radar", "lines": ["INNOVV RC6:", "radar + dashcam"], "stat": "77 GHz", "statLabel": "rear radar, 50 m" },
+  "motorcycle-hand-signals": { "kicker": "Guide · Group riding", "lines": ["Motorcycle", "hand signals"], "stat": "10", "statLabel": "signals to know" },
+  "motorcycle-engine-layouts": { "kicker": "Guide · Engines", "lines": ["Which engine", "is in your bike?"], "stat": "7", "statLabel": "layouts explained" }
+}

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+
+const sort = (xs: any[]) => xs.filter((e) => !e.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const news = sort(await getCollection('news')).slice(0, 3);
+const explained = sort(await getCollection('explained'));
+const guides = sort(await getCollection('guides')).slice(0, 2);
+const gear = sort(await getCollection('gear')).slice(0, 3);
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString() };
+---
+<Base title={SITE.name} description="Motorcycle news, rider tech explained and gear guides. The web companion to @justsomebikes: radar bikes, AI helmets, airbags, new bikes and the real numbers behind them." jsonld={jsonld}>
+  <div class="wrap">
+    <section class="home-hero">
+      <div class="label">Motorcycle news · tech · gear</div>
+      <h1>Crazy rider tech,<br /><span>explained.</span></h1>
+      <p class="muted" style="max-width:600px;font-size:18px">The full story behind every <a href={SITE.instagram} rel="noopener">@justsomebikes</a> reel. Real numbers, real sources, and what's confirmed vs not yet.</p>
+      <p><a class="btn" href="/explained/">Read Explained</a> <a class="btn ghost" href="#newsletter" style="margin-left:8px">Get the Sunday email</a></p>
+    </section>
+
+    {news.length > 0 && (
+      <>
+        <div class="section-head"><h2>Latest news</h2><a class="label" href="/news/">All news →</a></div>
+        <div class="grid">{news.map((e) => <Card href={`/news/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="News" date={e.data.date} />)}</div>
+      </>
+    )}
+
+    <div class="section-head"><h2>Explained</h2><a class="label" href="/explained/">All →</a></div>
+    <div class="grid">{explained.slice(0, 9).map((e) => <Card href={`/explained/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Explained" date={e.data.date} />)}</div>
+
+    <div class="section-head"><h2>Rider guides</h2><a class="label" href="/guides/">All →</a></div>
+    <div class="grid">{guides.map((e) => <Card href={`/guides/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Guide" date={e.data.date} />)}</div>
+
+    {gear.length > 0 && (
+      <>
+        <div class="section-head"><h2>Gear guides</h2><a class="label" href="/gear/">All →</a></div>
+        <div class="grid">{gear.map((e) => <Card href={`/gear/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Gear" date={e.data.date} />)}</div>
+      </>
+    )}
+
+    <div class="read"><Newsletter /></div>
+  </div>
+</Base>

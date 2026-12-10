@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('guides', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Rider guides" description="Evergreen motorcycle guides: hand signals, engine layouts and the basics every rider should know.">
+  <div class="wrap">
+    <div class="article-head"><div class="label">JSB</div><h1>Rider guides</h1><p class="muted" style="max-width:640px">Evergreen motorcycle guides: hand signals, engine layouts and the basics every rider should know.</p></div>
+    {items.length === 0 ? <p class="muted">First stories land soon.</p> : (
+      <div class="grid">
+        {items.map((e) => <Card href={`/guides/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Rider guides" date={e.data.date} />)}
+      </div>
+    )}
+    <div class="read"><Newsletter /></div>
+  </div>
+</Base>
