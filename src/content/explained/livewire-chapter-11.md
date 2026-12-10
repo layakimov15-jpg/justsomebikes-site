@@ -4,9 +4,10 @@ description: "LiveWire filed for Chapter 11 on 9 Dec 2026. The numbers behind it
 date: 2026-12-10
 brand: LiveWire
 tags: [electric, business, harley-davidson, bankruptcy]
-hero: /img/livewire-chapter-11/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: LiveWire files Chapter 11, $25M Harley credit bid"
+hero: /img/livewire-chapter-11/photo.webp
+hero_credit: "Photo: LiveWire (S2 Del Mar)"
+hero_source: "https://www.livewire.com/s2-del-mar"
+hero_alt: "LiveWire S2 Del Mar electric motorcycle, side view"
 affiliate: false
 sources:
   - { name: "LiveWire Group, Form 8-K (SEC), 9 Dec 2026", url: "https://www.sec.gov/Archives/edgar/data/0001898795/000189879526000141/lvwr-20261209.htm" }
@@ -14,6 +15,11 @@ sources:
   - { name: "Electrek: LiveWire just filed for bankruptcy, but there's more", url: "https://electrek.co/2026/12/10/harley-davidsons-electric-motorcycle-company-livewire-just-filed-for-bankruptcy-but-theres-more/" }
   - { name: "Quartz: LiveWire filed for bankruptcy", url: "https://qz.com/livewire-harley-davidson-bankruptcy-chapter-11-sale-121026" }
   - { name: "Electrek: LiveWire warns it may not survive (30 Oct 2026)", url: "https://electrek.co/2026/10/30/harley-davidsons-electric-motorcycle-brand-livewire-warns-it-may-not-survive/" }
+es_title: "LiveWire en bancarrota (Capítulo 11): qué pasa ahora"
+es_summary:
+  - "LiveWire, la marca eléctrica de Harley-Davidson, se acogió al Capítulo 11 el 9 de diciembre de 2026 en un tribunal de Texas para vender sus activos."
+  - "Harley, dueña de casi el 89 %, ofrece 25 M$ en crédito más 2,5 M$ en efectivo, y hasta 9 M$ para mantener la empresa funcionando durante el proceso."
+  - "Si la venta se cierra, la garantía de las motos ya vendidas tendría un límite de 10 M$. En 2025 LiveWire vendió solo 653 motos."
 ---
 
 <div class="tldr hud">

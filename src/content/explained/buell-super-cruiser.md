@@ -4,15 +4,21 @@ description: "The Buell Super Cruiser packs a 1190cc 72° V-twin with 175 hp int
 date: 2026-12-10
 brand: Buell
 tags: [cruiser, v-twin, new-bikes, american]
-hero: /img/buell-super-cruiser/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Buell Super Cruiser, 175 hp"
+hero: /img/buell-super-cruiser/photo.webp
+hero_credit: "Photo: Buell Motorcycle Co. (2027 Super Cruiser)"
+hero_source: "https://buellmotorcycle.com/models-drp"
+hero_alt: "Two Buell Super Cruisers riding on a highway"
 sources:
   - { name: "Buell Motorcycle Co.: Super Cruiser (specs, 2027 MSRP)", url: "https://buellmotorcycle.com/learn-more" }
   - { name: "Buell Motorcycle Co.: models and spec sheet", url: "https://buellmotorcycle.com/models-drp" }
   - { name: "Rider Magazine: 2026 Motorcycle of the Year, the Buell Super Cruiser", url: "https://ridermagazine.com/2026-rider-motorcycle-of-the-year-the-buell-super-cruiser/" }
   - { name: "Rider Magazine: 2026 Buell Super Cruiser enters production", url: "https://ridermagazine.com/2026-buell-super-cruiser-enters-production/" }
   - { name: "Motorcycle.com: 2026 Buell Super Cruiser review", url: "https://www.motorcycle.com/bikes/manufacturer/buell/2026-buell-super-cruiser-review-44674210" }
+es_title: "Buell Super Cruiser: 175 CV en una cruiser, Moto del Año 2026"
+es_summary:
+  - "V-twin de 1.190 cc a 72° con 175 CV y 94 lb-ft declarados, frenos Brembo y suspensión Fox."
+  - "Rider Magazine la eligió Moto del Año 2026."
+  - "Para 2027: versión Base a 24.900 $ y Premium a 26.900 $ (PVP de Buell). Fabricada en Grand Rapids, Michigan."
 ---
 
 <div class="tldr hud">

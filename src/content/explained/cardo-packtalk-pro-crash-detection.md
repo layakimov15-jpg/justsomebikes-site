@@ -4,9 +4,10 @@ description: "How the Cardo PACKTALK PRO's crash detection works (unit, phone an
 date: 2026-12-10
 brand: Cardo
 tags: [intercom, crash-detection, safety-gear, mesh]
-hero: /img/cardo-packtalk-pro-crash-detection/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Cardo PACKTALK PRO crash detection"
+hero: /img/cardo-packtalk-pro-crash-detection/photo.webp
+hero_credit: "Photo: Cardo Systems"
+hero_source: "https://cardosystems.com/products/packtalk-pro"
+hero_alt: "Cardo PACKTALK PRO helmet intercom"
 affiliate: true
 sources:
   - { name: "Cardo Systems: PACKTALK PRO support and FAQ", url: "https://cardosystems.com/pages/support/packtalk-pro" }
@@ -15,6 +16,11 @@ sources:
   - { name: "BikeSocial: Cardo Packtalk Pro review", url: "https://www.bennetts.co.uk/bikesocial/reviews/products/motorcycle-technology/cardo-packtalk-pro-review-mesh-intercom" }
   - { name: "GearJunkie: Cardo Packtalk Pro review", url: "https://gearjunkie.com/motors/all-terrain-vehicle/cardo-packtalk-pro-review" }
   - { name: "Visordown: Range-topping Cardo Packtalk Pro launched", url: "https://www.visordown.com/news/product-news/range-topping-cardo-packtalk-pro-launched-crash-detection-tech" }
+es_title: "Cardo PACKTALK PRO: el intercomunicador que pide ayuda tras un accidente"
+es_summary:
+  - "Un sensor en el casco, la app Cardo Connect y la nube detectan el accidente y envían un SMS a tu contacto de emergencia."
+  - "Solo funciona con el móvil conectado y datos, y en países seleccionados. Tienes 30 segundos para cancelar."
+  - "Además: intercomunicador mesh, altavoces JBL de 45 mm y encendido/apagado automático."
 ---
 
 <div class="tldr hud">
@@ -84,4 +90,15 @@ The PACKTALK PRO is a top-tier intercom first, and crash detection is a useful e
 
 ## Related gear
 
-- **Cardo PACKTALK PRO**: <a href="https://www.amazon.com/s?k=Cardo+PACKTALK+PRO&tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">see it on Amazon</a>. Make sure the listing says **PRO**; the Edge looks similar but has no crash detection.
+<div class="product">
+  <img src="/img/cardo-packtalk-pro-crash-detection/photo.webp" alt="Cardo PACKTALK PRO intercom" loading="lazy" />
+  <div class="pbody">
+    <span class="pnum">JSB pick · Intercom</span>
+    <h3>Cardo PACKTALK PRO</h3>
+    <p><strong>Why it's in:</strong> a top mesh intercom with JBL sound, auto on/off, and crash detection that texts your emergency contact.</p>
+    <p><strong>Who it's for:</strong> group riders and solo riders who want a safety net.</p>
+    <p><strong>Drawback:</strong> crash detection needs your phone and mobile data, and only works in selected countries. Make sure the listing says PRO, not Edge.</p>
+    <a class="cta" href="https://www.amazon.com/s?k=Cardo+PACKTALK+PRO&tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">Click here → see it on Amazon<small>Opens Amazon · we may earn a commission</small></a>
+    <p class="pmeta">Photo: Cardo Systems</p>
+  </div>
+</div>

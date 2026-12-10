@@ -10,6 +10,11 @@ sources:
   - { name: "Buell: Super Cruiser 72° V-twin specs", url: "https://buellmotorcycle.com/models-drp" }
   - { name: "Motorrad: BMW S 1000 RR current power figures", url: "https://www.motorradonline.de/supersportler/neue-bmw-s-1000-rr-2027-mit-215-ps-erste-daten-und-erstes-bild/" }
   - { name: "Young Machine: Honda V3R 900 75° V3 spec table", url: "https://young-machine.com/2026/11/04/764748/" }
+es_title: "¿Qué motor lleva tu moto? Tipos de motor explicados"
+es_summary:
+  - "Monocilíndrico, bicilíndrico en paralelo, V-twin, bóxer, tricilíndrico, cuatro en línea y V4."
+  - "Menos cilindros: más empuje abajo y carácter. Más cilindros: más suavidad y potencia arriba."
+  - "Para saber cuál tienes, cuenta los colectores de escape o mira la ficha técnica."
 ---
 
 <div class="tldr hud">

@@ -11,6 +11,11 @@ sources:
   - { name: "Harley-Davidson Insurance: Motorcycle hand signals when riding", url: "https://www.insurance.harley-davidson.com/resources/motorcycle-hand-signals-when-riding" }
   - { name: "MSF Guide to Group Riding: quick tips and hand-signal chart (PDF)", url: "https://www.pgrny.org/images/documents/msf_group_ride_safety_sheet.pdf" }
   - { name: "Motorcycle Safety Foundation library", url: "https://msf-usa.org/library" }
+es_title: "Señales con la mano en moto: las 10 que debes conocer"
+es_summary:
+  - "En grupo se usan las señales estándar de la MSF, siempre con la mano izquierda."
+  - "Las básicas: parar, reducir, acelerar, sígueme, fila india, doble fila, peligro en la vía, gasolina y parada."
+  - "Mantén cada señal 2–3 segundos y repásalas antes de salir."
 ---
 
 <div class="tldr hud">

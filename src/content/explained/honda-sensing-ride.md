@@ -4,14 +4,20 @@ description: "Honda Sensing Ride uses front and rear radar for 10 rider-assist f
 date: 2026-12-10
 brand: Honda
 tags: [rider-assist, radar, africa-twin, adaptive-cruise]
-hero: /img/honda-sensing-ride/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Honda Sensing Ride, 10 assist functions"
+hero: /img/honda-sensing-ride/photo.webp
+hero_credit: "Photo: Honda (2027 Africa Twin Adventure Sports with Honda SENSING RIDE)"
+hero_source: "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/592893/honda-unveils-honda-sensing-ride-its-advanced-rider-assistance-system-for-motorcycles"
+hero_alt: "Front of the 2027 Honda Africa Twin Adventure Sports with the Sensing Ride radar"
 sources:
   - { name: "Webike BSR (Japan): Honda announces Honda SENSING RIDE", url: "https://bsrweb.jp/article/264670?category_id=news" }
   - { name: "Motorcycle.com: 2027 Honda CRF1150L Africa Twin Adventure Sports quick look", url: "https://www.motorcycle.com/bikes/new-model-preview/eicma-2027-honda-crf1150l-africa-twin-adventure-sports-quick-look-44673442" }
   - { name: "Automotive World: Honda brings car-derived Sensing tech to motorcycles", url: "https://www.automotiveworld.com/news/honda-brings-car-derived-sensing-tech-to-motorcycles/" }
   - { name: "Motorrad & Reisen: Honda Sensing Ride in the Africa Twin Adventure Sports", url: "https://www.motorradundreisen.de/technik-ratgeber/honda-sensing-ride-radarassistent-startet-africa-twin-adventure-sports/11980/" }
+es_title: "Honda Sensing Ride: la moto con radar que frena y sigue sola"
+es_summary:
+  - "Honda presentó en EICMA 2026 su primer sistema de asistencia con radar para motos: dos radares de ondas milimétricas, delante y detrás."
+  - "Incluye 10 funciones: control de crucero adaptativo con Stop & Go (gracias al cambio DCT), asistente para rodar en grupo y aviso de ángulo muerto."
+  - "Debuta en la Africa Twin Adventure Sports 2027. Precio y fechas por mercado aún sin anunciar."
 ---
 
 <div class="tldr hud">

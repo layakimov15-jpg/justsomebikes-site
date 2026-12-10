@@ -14,12 +14,19 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 ---
 <Base title={SITE.name} description="Motorcycle news, rider tech explained and gear guides. The web companion to @justsomebikes: radar bikes, AI helmets, airbags, new bikes and the real numbers behind them." jsonld={jsonld}>
   <div class="wrap">
-    <section class="home-hero">
-      <div class="label">Motorcycle news · tech · gear</div>
-      <h1>Crazy rider tech,<br /><span>explained.</span></h1>
-      <p class="muted" style="max-width:600px;font-size:18px">The full story behind every <a href={SITE.instagram} rel="noopener">@justsomebikes</a> reel. Real numbers, real sources, and what's confirmed vs not yet.</p>
-      <p><a class="btn" href="/explained/">Read Explained</a> <a class="btn ghost" href="#newsletter" style="margin-left:8px">Get the Sunday email</a></p>
-    </section>
+    </div>
+  <section class="home-hero-band">
+    <div class="wrap">
+      <div>
+        <div class="label">Motorcycle news · tech · gear</div>
+        <h1>Crazy rider tech, explained.</h1>
+        <p>The full story behind every <a href={SITE.instagram} rel="noopener"><strong>@justsomebikes</strong></a> reel. Real numbers, real sources, and what's confirmed vs not yet. <em>También en español.</em></p>
+        <p><a class="btn dark" href="/explained/">Read Explained</a> <a class="btn ghost" style="color:#0a0a0e;outline-color:#0a0a0e;margin-left:8px" href="/gear/">Rider gear picks</a></p>
+      </div>
+      <img class="big-logo" src="/img/logo.png" alt="" width="260" height="255" />
+    </div>
+  </section>
+  <div class="wrap">
 
     {news.length > 0 && (
       <>
@@ -41,6 +48,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       </>
     )}
 
+    <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB gear picks in my Amazon storefront →</a>
     <div class="read"><Newsletter /></div>
   </div>
 </Base>

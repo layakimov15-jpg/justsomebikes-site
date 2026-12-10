@@ -26,7 +26,8 @@ const path = Astro.url.pathname;
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#0a0a0e" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/img/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/img/logo.png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:site_name" content={SITE.name} />
@@ -40,9 +41,10 @@ const path = Astro.url.pathname;
   <!-- Cloudflare Web Analytics (cookie-less): paste the beacon snippet here once the site is on Cloudflare Pages. -->
 </head>
 <body>
+  <div class="strip">New on JSB: every reel, explained · <a href={SITE.instagram} rel="noopener">Follow @justsomebikes</a> · <a href="/es/">Español</a></div>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href="/">JUST<b>SOME</b>BIKES</a>
+      <a class="logo" href="/"><img src="/img/logo.png" alt="JSB logo" width="42" height="42" /><span>JUST<b>SOME</b>BIKES</span></a>
       <nav class="nav" aria-label="Main">
         {SECTIONS.map((s) => <a href={s.href} aria-current={path.startsWith(s.href) ? 'page' : undefined}>{s.label}</a>)}
       </nav>
@@ -53,7 +55,7 @@ const path = Astro.url.pathname;
     <div class="wrap">
       <div class="cols">
         <div style="max-width:340px">
-          <div class="logo">JUST<b>SOME</b>BIKES</div>
+          <div class="logo"><img src="/img/logo.png" alt="" width="42" height="42" /><span>JUST<b>SOME</b>BIKES</span></div>
           <p>{SITE.tagline} Web companion to <a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
         </div>
         <div>

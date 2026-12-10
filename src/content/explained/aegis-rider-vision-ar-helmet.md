@@ -4,15 +4,21 @@ description: "Swiss start-up Aegis Rider built an AR helmet on the Nexx X.WST3. 
 date: 2026-12-10
 brand: Aegis Rider
 tags: [smart-helmet, augmented-reality, hud, rider-assist]
-hero: /img/aegis-rider-vision-ar-helmet/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Aegis Rider Vision AR helmet"
+hero: /img/aegis-rider-vision-ar-helmet/photo.webp
+hero_credit: "Photo: Aegis Rider (rider's view through the Vision AR display)"
+hero_source: "https://www.aegisrider.com/"
+hero_alt: "View through the Aegis Rider Vision helmet with the AR display over the road"
 sources:
   - { name: "New Atlas: Aegis Rider AR helmet", url: "https://newatlas.com/motorcycles/aegis-rider-ar-helmet/" }
   - { name: "Yanko Design: Navigation without looking down, Aegis Rider's AR helmet", url: "https://www.yankodesign.com/2026/11/03/navigation-without-looking-down-aegis-riders-ar-helmet/" }
   - { name: "Core77: Aegis Rider fixes a major UX problem for HUDs", url: "https://www.core77.com/posts/145825/Aegis-Rider-Fixes-a-Major-UX-Problem-for-HUDs-for-Motorcyclists" }
   - { name: "RideApart: This augmented reality motorcycle helmet looks... unsafe", url: "https://www.rideapart.com/news/813114/aegis-rider-vision-headsup-display-augment-reality-motorcycle-helmet/" }
   - { name: "Motorrad: Mit AR-Technologie aus der Luftfahrt, Aegis Rider Vision", url: "https://www.motorradonline.de/bekleidung/smarter-motorradhelm-aegis-rider-vision/" }
+es_title: "Aegis Rider Vision: el casco de realidad aumentada que fija la pantalla a tu moto"
+es_summary:
+  - "Casco suizo basado en el Nexx X.WST3 de carbono (ECE 22.06) con pantalla de realidad aumentada."
+  - "La información queda 'anclada' delante de la moto: si giras la cabeza, no te tapa la vista."
+  - "Precio en Reino Unido: de 849 £ a 1.399 £. El aviso de ángulo muerto trasero aún está en desarrollo."
 ---
 
 <div class="tldr hud">

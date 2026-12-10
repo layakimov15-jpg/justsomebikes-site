@@ -4,15 +4,21 @@ description: "Shoei and EyeLights put a nano-OLED HUD into the GT-Air 3 visor. W
 date: 2026-12-10
 brand: Shoei
 tags: [smart-helmet, hud, augmented-reality, touring]
-hero: /img/shoei-gt-air-3-smart/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Shoei GT-Air 3 Smart, HUD projected about 3 m ahead"
+hero: /img/shoei-gt-air-3-smart/photo.webp
+hero_credit: "Photo: Shoei / EyeLights"
+hero_source: "https://www.shoei-europe.com/products/gt-air-3-smart/"
+hero_alt: "Shoei GT-Air 3 Smart helmet with the EyeLights HUD in the visor"
 sources:
   - { name: "Shoei Europe: GT-Air 3 SMART product page", url: "https://www.shoei-europe.com/products/gt-air-3-smart/" }
   - { name: "New Atlas: Shoei GT-Air 3 Smart helmet drops with built-in AR for $1,500", url: "https://newatlas.com/motorcycles/shoei-gt-air-3-smart-helmet/" }
   - { name: "RideApart: Shoei's GT-Air 3 Smart AR helmet is finally here", url: "https://www.rideapart.com/news/779974/shoei-gt-3-air-smart-helmet-specs-price/" }
   - { name: "Man of Many: GT-Air 3 Smart is the first fully integrated AR helmet", url: "https://manofmany.com/auto/motorcycles/shoei-gt-air-3-smart-ar-helmet" }
   - { name: "AGV Sport: Shoei GT-Air 3 Smart first look", url: "https://agvsport.com/blog/helmets/shoei-gt-air-3-smart-helmet-review.html" }
+es_title: "Shoei GT-Air 3 Smart: pantalla HUD dentro de la visera"
+es_summary:
+  - "Shoei y EyeLights integran una pantalla nano-OLED que proyecta velocidad, navegación y llamadas a unos 3 metros por delante."
+  - "Ojo: los avisos de 'radar' son de radares de velocidad (GPS), no detectan coches detrás de ti."
+  - "Casco y HUD se venden por separado: unos 1.500 $ en total."
 ---
 
 <div class="tldr hud">

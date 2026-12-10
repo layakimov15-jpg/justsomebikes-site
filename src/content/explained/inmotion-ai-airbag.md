@@ -4,9 +4,10 @@ description: "In&motion's In&box reads rider movement 1,000 times per second and
 date: 2026-12-10
 brand: In&motion
 tags: [airbag, safety-gear, ai, protection]
-hero: /img/inmotion-ai-airbag/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: In&motion AI airbag, under 60 ms"
+hero: /img/inmotion-ai-airbag/photo.webp
+hero_credit: "Photo: In&motion (the In&box detection unit)"
+hero_source: "https://www.inemotion.com/en-gb/inemotion-technology/protecting-the-human-body-inmotions-core-expertise/"
+hero_alt: "Hand holding the In&motion In&box airbag control unit"
 affiliate: true
 sources:
   - { name: "In&motion: technology, protecting the human body", url: "https://www.inemotion.com/en-gb/inemotion-technology/protecting-the-human-body-inmotions-core-expertise/" }
@@ -14,6 +15,11 @@ sources:
   - { name: "iXS: Airbag Ready, IPRO 1.0", url: "https://www.ixs.com/en/pages/airbag-ready" }
   - { name: "Sportsbikeshop: Introducing the KLIM Ai-1 airbag vest", url: "https://www.sportsbikeshop.co.uk/articles/news/introducing-klim-ai-1-airbag-vest" }
   - { name: "KLIM Ai-1 user manual (ManualsLib)", url: "https://www.manualslib.com/manual/3058582/Klim-Ai-1.html?page=17" }
+es_title: "Airbag In&motion: 1.000 lecturas por segundo, inflado en menos de 60 ms"
+es_summary:
+  - "El In&box analiza tus movimientos 1.000 veces por segundo y detecta una caída sin cable a la moto."
+  - "Infla el airbag en menos de 60 ms (dato del fabricante) y protege cuello, columna, pecho y abdomen."
+  - "Se usa en chalecos de KLIM e iXS. La detección se activa como servicio."
 ---
 
 <div class="tldr hud">
@@ -71,4 +77,15 @@ In&motion is the most widely adopted electronic airbag "brain" on the market for
 
 ## Related gear
 
-- **KLIM Ai-1 airbag vest** (uses In&motion detection; the In&box service must be activated): <a href="https://www.amazon.com/dp/B084SVB8XN?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">check price on Amazon</a>. Wear it under a jacket with enough room to inflate; KLIM recommends measuring chest and waist first.
+<div class="product">
+  <img src="/img/inmotion-ai-airbag/klim-ai-1.webp" alt="KLIM Ai-1 airbag vest with In&motion" loading="lazy" />
+  <div class="pbody">
+    <span class="pnum">JSB pick · Airbag</span>
+    <h3>KLIM Ai-1 airbag vest</h3>
+    <p><strong>Why it's in:</strong> the easiest way to get In&motion protection: a self-contained vest you wear under your own jacket, no cable to the bike.</p>
+    <p><strong>Who it's for:</strong> road riders who want spine, neck and chest protection without buying a whole new jacket.</p>
+    <p><strong>Drawback:</strong> the In&box detection service must be activated (extra cost), and your jacket needs room for the airbag to inflate. Measure chest and waist first.</p>
+    <a class="cta" href="https://www.amazon.com/dp/B084SVB8XN?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">Click here → see it on Amazon<small>Opens Amazon · we may earn a commission</small></a>
+    <p class="pmeta">Photo: KLIM</p>
+  </div>
+</div>

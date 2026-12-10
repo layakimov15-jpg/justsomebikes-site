@@ -119,3 +119,66 @@ h3 { font-size: 21px; margin: 1.4em 0 .4em; }
 .home-hero { padding: 44px 0 20px; }
 .home-hero h1 { font-size: clamp(40px, 8vw, 86px); margin: 0; }
 .home-hero h1 span { color: var(--y); }
+
+/* ===== v2: brighter look ===== */
+:root { --bg2: #17171f; --bg3: #22222d; --line: #30303d; --ink: #0a0a0e; }
+.strip { background: var(--y); color: var(--ink); font-family: 'Bebas Neue', sans-serif; letter-spacing: 1.5px; font-size: 16px; text-align: center; padding: 6px 12px 4px; }
+.strip a { color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo img { width: 42px; height: 42px; display: block; }
+.top .wrap { height: 66px; }
+
+/* yellow hero */
+.home-hero-band { background: var(--y); color: var(--ink); position: relative; overflow: hidden; }
+.home-hero-band .wrap { display: flex; align-items: center; gap: 30px; padding-top: 46px; padding-bottom: 46px; }
+.home-hero-band h1 { color: var(--ink); font-size: clamp(42px, 8vw, 92px); margin: .1em 0 .25em; }
+.home-hero-band .label { color: var(--ink); opacity: .75; }
+.home-hero-band p { color: #2a2a2a; font-size: 19px; max-width: 600px; }
+.home-hero-band a:not(.btn) { color: var(--ink); }
+.home-hero-band .big-logo { flex: 0 0 auto; width: clamp(140px, 22vw, 260px); filter: brightness(0); opacity: .9; }
+.btn.dark { background: var(--ink); color: var(--y); }
+.btn.dark:hover { background: #fff; color: var(--ink); }
+@media (max-width: 700px) { .home-hero-band .big-logo { display: none; } }
+
+.section-head { border-bottom: 4px solid var(--y); padding-bottom: 8px; }
+.card { background: var(--bg2); }
+.card:hover { box-shadow: 0 0 0 2px var(--y), 0 10px 30px rgba(255, 204, 0, .15); }
+.card .label { display: inline-block; background: var(--y); color: var(--ink); padding: 2px 8px 0; font-size: 14px; }
+
+/* bright content boxes */
+.tldr { background: var(--y) !important; color: var(--ink); }
+.tldr p, .tldr li, .tldr strong { color: var(--ink) !important; }
+.tldr.hud::before, .tldr.hud::after { border-color: var(--ink); }
+.es-box { background: #fff; color: var(--ink); border-left: 8px solid var(--y); padding: 18px 22px; margin: 22px 0; }
+.es-box .label { color: var(--ink); font-size: 18px; }
+.es-box h3 { color: var(--ink); margin: .2em 0 .4em; font-size: 22px; }
+.es-box li { color: #222; }
+.es-box a { color: #8a6d00; }
+
+.nl { background: var(--y) !important; color: var(--ink); }
+.nl h2, .nl p, .nl .label, .nl .muted { color: var(--ink) !important; }
+.nl h2::before { background: var(--ink); }
+.nl.hud::before, .nl.hud::after { border-color: var(--ink); }
+.nl input[type=email] { background: #fff; color: var(--ink); border-color: var(--ink); }
+.nl .btn { background: var(--ink); color: var(--y); }
+.nl .btn.ghost { background: transparent; color: var(--ink); outline-color: var(--ink); }
+.nl a { color: var(--ink); }
+
+.credit a { color: var(--mut); }
+
+/* product boxes (affiliate) */
+.product { background: #fff; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr); margin: 26px 0; border: 3px solid var(--y); }
+.product img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #fff; border-bottom: 3px solid var(--y); }
+.product .pbody { padding: 18px 22px 22px; }
+.product .pnum { display: inline-block; background: var(--ink); color: var(--y); font-family: 'Bebas Neue', sans-serif; font-size: 18px; padding: 2px 10px 0; letter-spacing: 1px; }
+.product h3 { color: var(--ink); margin: .35em 0 .3em; font-size: 26px; }
+.product p, .product li { color: #222 !important; font-size: 16px; }
+.product strong { color: var(--ink) !important; }
+.product .pmeta { font-size: 13px; color: #666 !important; }
+.product .cta { display: block; text-align: center; background: var(--y); color: var(--ink) !important; font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 1px; text-decoration: none; padding: 14px 10px 12px; margin-top: 14px; border: 3px solid var(--ink); text-transform: uppercase; }
+.product .cta:hover { background: var(--ink); color: var(--y) !important; }
+.product .cta small { display: block; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; opacity: .75; }
+@media (min-width: 720px) { .product { grid-template-columns: 300px 1fr; } .product img { height: 100%; aspect-ratio: auto; object-fit: cover; border-bottom: 0; border-right: 3px solid var(--y); } }
+
+.shopall { display: block; text-align: center; background: var(--ink); color: var(--y) !important; font-family: Anton, Impact, sans-serif; font-size: 28px; text-transform: uppercase; text-decoration: none; padding: 18px; border: 4px solid var(--y); margin: 30px 0; }
+.shopall:hover { background: var(--y); color: var(--ink) !important; }

@@ -12,6 +12,11 @@ sources:
   - { name: "Motorrad: Neue BMW S 1000 RR auf der Nordschleife (27 Jul 2026)", url: "https://www.motorradonline.de/supersportler/ueberraschung-auf-der-nordschleife-die-neue-bmw-s-1000-rr-2027/" }
   - { name: "Motorcycles.News: Patent image shows production model with 215 hp", url: "https://www.motorcycles.news/en/bmw-s-1000-rr-2027-patent-image-215-hp/" }
   - { name: "Motorrad & Reisen: Serienstart für das Superbike Concept RR rückt näher", url: "https://www.motorradundreisen.de/motorraeder/bmw-s-1000-rr-erwischt-superbike-concept-rr-bald-serie/11412/" }
+es_title: "Filtración BMW S 1000 RR 2027: 215 CV y estilo Concept RR"
+es_summary:
+  - "Según filtraciones, la próxima S 1000 RR tendría 215 CV, 5 más que la actual. BMW no lo ha confirmado."
+  - "Los prototipos en Nürburgring muestran el diseño del Concept RR: alerones, nueva cara LED y toma de aire central."
+  - "La producción empezaría en mayo de 2027 y llegaría a los concesionarios en verano (no confirmado)."
 ---
 
 <div class="notice warn"><span class="label">Unconfirmed</span> Everything in this article about the next S 1000 RR is based on leaks, a reported patent filing and spy photos. BMW has not confirmed the power figure or the timeline.</div>

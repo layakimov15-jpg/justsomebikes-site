@@ -4,14 +4,20 @@ description: "The INNOVV RC6 combines a 2K front + 1080p rear motorcycle dashcam
 date: 2026-12-10
 brand: INNOVV
 tags: [radar, blind-spot, dashcam, rider-assist]
-hero: /img/innovv-rc6-radar-dashcam/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: INNOVV RC6, 77 GHz rear radar"
+hero: /img/innovv-rc6-radar-dashcam/photo.webp
+hero_credit: "Photo: INNOVV (RC6 kit)"
+hero_source: "https://innovv.com/products/rc6-with-dashcam-thirdeye"
+hero_alt: "INNOVV RC6 kit: cameras, radar unit and mirror alert lights"
 affiliate: true
 sources:
   - { name: "INNOVV: RC6 BikeGuard (Dashcam + ThirdEYE)", url: "https://innovv.com/products/rc6-with-dashcam-thirdeye" }
   - { name: "INNOVV: ThirdEYE collection (specs)", url: "https://innovv.com/collections/thirdeye" }
   - { name: "Sportsbikeshop: INNOVV RC6 BikeGuard", url: "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2675919" }
+es_title: "INNOVV RC6: radar trasero de 77 GHz y doble cámara en un solo kit"
+es_summary:
+  - "Combina cámara delantera 2K, trasera 1080p y un radar de ángulo muerto de 77 GHz."
+  - "El radar cubre 150°, sigue hasta 64 objetivos a 50 m y te avisa con luz y sonido."
+  - "Se instala en casi cualquier moto. Las opiniones sobre la app son mixtas."
 ---
 
 <div class="tldr hud">
@@ -74,4 +80,15 @@ Radar plus dashcam in one kit is a smart combination, and the 77 GHz spec is rig
 
 ## Related gear
 
-- **INNOVV RC6** (radar + dual dashcam): <a href="https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">check price on Amazon</a>.
+<div class="product">
+  <img src="/img/innovv-rc6-radar-dashcam/photo.webp" alt="INNOVV RC6 radar and dashcam kit" loading="lazy" />
+  <div class="pbody">
+    <span class="pnum">JSB pick · Radar</span>
+    <h3>INNOVV RC6 (radar + dual dashcam)</h3>
+    <p><strong>Why it's in:</strong> 77 GHz blind-spot radar plus front and rear cameras in one kit, for almost any bike.</p>
+    <p><strong>Who it's for:</strong> commuters and highway riders who want rear warnings and video evidence.</p>
+    <p><strong>Drawback:</strong> the Wi-Fi app gets mixed reviews, and installation takes patience.</p>
+    <a class="cta" href="https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">Click here → see it on Amazon<small>Opens Amazon · we may earn a commission</small></a>
+    <p class="pmeta">Photo: INNOVV</p>
+  </div>
+</div>

@@ -4,15 +4,21 @@ description: "Ride Vision uses two wide-angle cameras and AI to warn riders abou
 date: 2026-12-10
 brand: Ride Vision
 tags: [rider-assist, ai, cameras, blind-spot]
-hero: /img/ride-vision-ai-cameras/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Ride Vision AI cameras for any bike"
+hero: /img/ride-vision-ai-cameras/photo.webp
+hero_credit: "Image: Ride Vision (camera placement on a scooter)"
+hero_source: "https://ride.vision/"
+hero_alt: "Ride Vision render showing camera placement on a scooter"
 sources:
   - { name: "Ride Vision user manual (v11.1): alert types and LED behaviour", url: "https://cdn.shopify.com/s/files/1/0830/7300/7892/files/MANUAL-RIDEVISION-11.1.pdf" }
   - { name: "TechCrunch: Ride Vision raises $7M for its AI-based motorcycle safety system", url: "https://techcrunch.com/?p=2074540" }
   - { name: "VentureBeat: Ride Vision raises $7 million", url: "https://venturebeat.com/technology/ride-vision-raises-7-million-for-ai-that-alerts-motorcycle-riders-to-collision-threats" }
   - { name: "MCN: Bolt-on camera tech could make biking safer", url: "https://motorcyclenews.com/news/new-tech/motorcycle-safety-cameras" }
   - { name: "Design News: ADAS tech hops onto the motorcycle", url: "https://www.designnews.com/sensors/adas-tech-hops-onto-the-motorcycle-to-improve-cyclist-safety" }
+es_title: "Ride Vision: cámaras con IA que dan avisos de colisión a cualquier moto"
+es_summary:
+  - "Dos cámaras gran angular (delante y detrás) y un ordenador con IA que reconoce coches, camiones y motos."
+  - "Avisa con LEDs en los espejos: colisión frontal, distancia, ángulo muerto y adelantamientos peligrosos."
+  - "Se instala en casi cualquier moto o scooter y también graba el trayecto."
 ---
 
 <div class="tldr hud">

@@ -30,15 +30,16 @@ const jsonld = {
         <span>{fmtDate(d.date)}</span>
         {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
         <span>By the JSB desk</span>
+        {d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
       </div>
       {d.affiliate && (
-        <p class="notice"><span class="label">#ad</span> As an Amazon Associate I earn from qualifying purchases. Links marked “on Amazon” are affiliate links; prices are approximate at the time of writing.</p>
+        <p class="notice"><span class="label">#ad</span> As an Amazon Associate I earn from qualifying purchases. Links to Amazon are affiliate links. Prices change, so check Amazon for the current price.</p>
       )}
     </div>
     {d.hero && (
       <figure class="read hero">
         <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" />
-        {d.hero_credit && <figcaption class="credit">{d.hero_credit}</figcaption>}
+        {d.hero_credit && <figcaption class="credit">{d.hero_credit}{d.hero_source && <> · <a href={d.hero_source} rel="noopener nofollow" target="_blank">source</a></>}</figcaption>}
       </figure>
     )}
     <div class="read">
@@ -49,6 +50,20 @@ const jsonld = {
         </a>
       )}
       <div class="prose"><slot /></div>
+
+      {d.affiliate && (
+        SITE.storefront
+          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB picks in my Amazon storefront →</a>
+          : <a class="shopall" href="/gear/">🛒 See all JSB gear picks →</a>
+      )}
+
+      {d.es_summary.length > 0 && (
+        <section class="es-box" id="es" lang="es">
+          <div class="label">🇪🇸 En español</div>
+          {d.es_title && <h3>{d.es_title}</h3>}
+          <ul>{d.es_summary.map((x: string) => <li>{x}</li>)}</ul>
+        </section>
+      )}
 
       {d.sources.length > 0 && (
         <section>

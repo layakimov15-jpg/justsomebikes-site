@@ -4,15 +4,21 @@ description: "Honda showed the planned production V3R 900 E-Compressor at EICMA 
 date: 2026-12-10
 brand: Honda
 tags: [engines, forced-induction, new-bikes, naked]
-hero: /img/honda-v3r-900-e-compressor/hero.webp
-hero_credit: "Illustration: JSB"
-hero_alt: "Illustration card: Honda V3R 900 E-Compressor, 900cc V3"
+hero: /img/honda-v3r-900-e-compressor/photo.webp
+hero_credit: "Photo: Honda (V3R 900 E-Compressor planned production model)"
+hero_source: "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/592894/honda-brings-major-upgrades-and-new-members-to-flagship-africa-twin-and-fireblade-families-introduce"
+hero_alt: "Honda V3R 900 E-Compressor planned production model, studio photo"
 sources:
   - { name: "Motorcycle.com: EICMA Honda V3R 900 E-Compressor quick look", url: "https://www.motorcycle.com/bikes/new-model-preview/eicma-honda-v3r900-e-compressor-quick-look-44673535" }
   - { name: "Young Machine: V3R 900 E-Compressor planned production model (spec table)", url: "https://young-machine.com/2026/11/04/764748/" }
   - { name: "1000PS: Honda V3R 900 E-Compressor, this is the production version", url: "https://www.1000ps.com/en-gb/amp/articledetail/3014962" }
   - { name: "Motorrad: Die Kompressor-Honda kommt 2027", url: "https://www.motorradonline.de/naked-bike/die-neue-kompressor-honda-kommt-2027-honda-v3r-900-e-compressor-finales-serienmodell/" }
   - { name: "Honda (global newsroom): V3R 900 E-Compressor Prototype at EICMA 2025", url: "https://global.honda/en/newsroom/news/2025/c251104ceng.html" }
+es_title: "Honda V3R 900 E-Compressor: el V3 con compresor eléctrico llega a producción"
+es_summary:
+  - "Honda mostró en EICMA 2026 la versión de producción prevista de la V3R 900: un V3 a 75° de 900 cc con compresor de accionamiento eléctrico."
+  - "El objetivo es rendimiento de moto grande con un motor más pequeño. Depósito y escape de titanio."
+  - "Potencia, par, precio y fecha de lanzamiento: todavía sin anunciar."
 ---
 
 <div class="tldr hud">
