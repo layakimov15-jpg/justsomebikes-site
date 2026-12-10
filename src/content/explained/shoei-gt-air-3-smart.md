@@ -1,5 +1,6 @@
 ---
 title: "Shoei GT-Air 3 Smart Explained: A HUD Inside the Visor (and What 'Radar' Really Means)"
+seo_title: "Shoei GT-Air 3 Smart HUD Helmet: Features & Price"
 description: "Shoei and EyeLights put a nano-OLED HUD into the GT-Air 3 visor. What it shows, why its 'radar alerts' are speed cameras, and the real all-in price."
 date: 2026-12-10
 brand: Shoei
@@ -19,6 +20,13 @@ es_summary:
   - "Shoei y EyeLights integran una pantalla nano-OLED que proyecta velocidad, navegación y llamadas a unos 3 metros por delante."
   - "Ojo: los avisos de 'radar' son de radares de velocidad (GPS), no detectan coches detrás de ti."
   - "Casco y HUD se venden por separado: unos 1.500 $ en total."
+faq:
+  - q: "Does the Shoei GT-Air 3 Smart detect cars behind you?"
+    a: "No. Its 'radar' alerts are speed-camera and enforcement-zone warnings from GPS data. It has no radar sensor."
+  - q: "What does the GT-Air 3 Smart display?"
+    a: "Speed, turn-by-turn navigation and mini maps, calls, music and notifications, projected about 3 m ahead on a nano-OLED visor HUD by EyeLights."
+  - q: "Is the HUD included with the helmet?"
+    a: "No. Shoei sells the GT-Air 3 Smart helmet and the EyeLights HUD separately."
 ---
 
 <div class="tldr hud">

@@ -1,5 +1,6 @@
 ---
 title: "Aegis Rider Vision Explained: The AR Helmet That Locks Its Display to Your Bike"
+seo_title: "Aegis Rider Vision AR Helmet: How It Works, Price"
 description: "Swiss start-up Aegis Rider built an AR helmet on the Nexx X.WST3. How its bike-anchored display works, the cameras, prices and what's still in development."
 date: 2026-12-10
 brand: Aegis Rider

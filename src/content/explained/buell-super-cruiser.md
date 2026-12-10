@@ -1,5 +1,6 @@
 ---
 title: "Buell Super Cruiser Explained: 175 hp in a Cruiser, Rider's 2026 Motorcycle of the Year"
+seo_title: "Buell Super Cruiser: 175 hp Specs, Price & Award"
 description: "The Buell Super Cruiser packs a 1190cc 72° V-twin with 175 hp into an FXR-style cruiser. Specs, 2027 Base vs Premium prices, and why Rider picked it."
 date: 2026-12-10
 brand: Buell

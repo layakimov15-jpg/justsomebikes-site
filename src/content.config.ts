@@ -6,6 +6,7 @@ const source = z.object({ name: z.string(), url: z.string() });
 
 const base = z.object({
   title: z.string(),
+  seo_title: z.string().max(65).optional(),
   description: z.string().max(170),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
@@ -21,6 +22,7 @@ const base = z.object({
   reel: z.string().optional(),
   sources: z.array(source).default([]),
   draft: z.boolean().default(false),
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 });
 
 export const collections = {

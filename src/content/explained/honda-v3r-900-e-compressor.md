@@ -1,5 +1,6 @@
 ---
 title: "Honda V3R 900 E-Compressor Explained: The Electric-Supercharged V3 Is Going Into Production"
+seo_title: "Honda V3R 900 E-Compressor: Specs, Tech & Release"
 description: "Honda showed the planned production V3R 900 E-Compressor at EICMA 2026. How an electric compressor works, what's confirmed and what's still secret."
 date: 2026-12-10
 brand: Honda

@@ -1,5 +1,6 @@
 ---
 title: "In&motion AI Airbag Explained: 1,000 Checks a Second, Full Inflation in Under 60 ms"
+seo_title: "In&motion Airbag Explained: How the AI Airbag Works"
 description: "In&motion's In&box reads rider movement 1,000 times per second and inflates the airbag in under 60 ms. How it works, which vests use it, and the subscription catch."
 date: 2026-12-10
 brand: In&motion
@@ -20,6 +21,13 @@ es_summary:
   - "El In&box analiza tus movimientos 1.000 veces por segundo y detecta una caída sin cable a la moto."
   - "Infla el airbag en menos de 60 ms (dato del fabricante) y protege cuello, columna, pecho y abdomen."
   - "Se usa en chalecos de KLIM e iXS. La detección se activa como servicio."
+faq:
+  - q: "How fast does the In&motion airbag inflate?"
+    a: "In&motion says the full sequence takes under 60 milliseconds, about 30 ms of which is inflating the bag."
+  - q: "Does the In&motion airbag need a cable to the bike?"
+    a: "No. The In&box detects a crash with its own sensors and algorithm, so there is no tether."
+  - q: "Which vests use In&motion?"
+    a: "Partner brands including the KLIM Ai-1 and the iXS IPRO airbag range."
 ---
 
 <div class="tldr hud">

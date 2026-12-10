@@ -1,5 +1,6 @@
 ---
 title: "Ride Vision Explained: AI Cameras That Give Any Motorcycle Collision Warnings"
+seo_title: "Ride Vision: AI Collision Warning for Any Motorcycle"
 description: "Ride Vision uses two wide-angle cameras and AI to warn riders about forward collisions, blind spots and dangerous overtakes through LEDs on the mirrors."
 date: 2026-12-10
 brand: Ride Vision

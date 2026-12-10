@@ -1,5 +1,6 @@
 ---
 title: "INNOVV RC6 Explained: 77 GHz Rear Radar and a Dual Dashcam in One Kit"
+seo_title: "INNOVV RC6 Explained: Motorcycle Radar + Dashcam Kit"
 description: "The INNOVV RC6 combines a 2K front + 1080p rear motorcycle dashcam with a 77 GHz blind-spot radar that tracks 64 targets up to 50 m. How it works and the trade-offs."
 date: 2026-12-10
 brand: INNOVV

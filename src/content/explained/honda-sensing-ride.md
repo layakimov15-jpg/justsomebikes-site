@@ -1,5 +1,6 @@
 ---
 title: "Honda Sensing Ride Explained: The Motorcycle That Brakes and Follows by Itself"
+seo_title: "Honda Sensing Ride Explained: Radar ACC, 10 Functions"
 description: "Honda Sensing Ride uses front and rear radar for 10 rider-assist functions, including ACC Stop & Go with DCT and Group Ride Assist. How it works."
 date: 2026-12-10
 brand: Honda
@@ -18,6 +19,13 @@ es_summary:
   - "Honda presentó en EICMA 2026 su primer sistema de asistencia con radar para motos: dos radares de ondas milimétricas, delante y detrás."
   - "Incluye 10 funciones: control de crucero adaptativo con Stop & Go (gracias al cambio DCT), asistente para rodar en grupo y aviso de ángulo muerto."
   - "Debuta en la Africa Twin Adventure Sports 2027. Precio y fechas por mercado aún sin anunciar."
+faq:
+  - q: "What is Honda Sensing Ride?"
+    a: "Honda's radar-based rider-assist package for motorcycles, launched at EICMA 2026. It uses a front and a rear millimetre-wave radar to run 10 functions, including adaptive cruise control and blind spot information."
+  - q: "Which Honda has Sensing Ride first?"
+    a: "The 2027 CRF1150L Africa Twin Adventure Sports, in a Sensing Ride version with DCT. Honda says more models will follow."
+  - q: "Can Honda Sensing Ride stop the bike by itself?"
+    a: "Yes, in traffic: ACC with Stop & Go can slow the bike to a stop behind a vehicle and pull away again, which works because of the DCT automatic gearbox."
 ---
 
 <div class="tldr hud">

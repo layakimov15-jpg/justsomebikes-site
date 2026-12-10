@@ -1,5 +1,6 @@
 ---
 title: "6 Small Things Every Rider Should Own (Gear That Actually Gets Used)"
+seo_title: "6 Motorcycle Essentials Every Rider Should Own"
 description: "Earplugs, a battery tender, bike cleaner, chain care, a phone mount and luggage straps: 6 small motorcycle essentials from established brands, with honest drawbacks."
 date: 2026-12-10
 tags: [gear, essentials, maintenance, winter-storage]

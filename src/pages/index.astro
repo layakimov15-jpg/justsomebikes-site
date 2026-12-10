@@ -10,9 +10,12 @@ const news = sort(await getCollection('news')).slice(0, 3);
 const explained = sort(await getCollection('explained'));
 const guides = sort(await getCollection('guides')).slice(0, 2);
 const gear = sort(await getCollection('gear')).slice(0, 3);
-const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString() };
+const site = Astro.site!.toString().replace(/\/$/, '');
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
+const TRENDING = ['livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser', 'honda-v3r-900-e-compressor', 'bmw-s-1000-rr-2027-leak'];
+const trending = TRENDING.map((id) => explained.find((e) => e.id === id)).filter(Boolean);
 ---
-<Base title={SITE.name} description="Motorcycle news, rider tech explained and gear guides. The web companion to @justsomebikes: radar bikes, AI helmets, airbags, new bikes and the real numbers behind them." jsonld={jsonld}>
+<Base title={SITE.name} description="Motorcycle tech explained: radar bikes, AI helmets, airbag vests, new bikes and gear picks with real numbers and sources. English and Spanish." jsonld={jsonld} preloadImage="/img/logo.png">
   <div class="wrap">
     </div>
   <section class="home-hero-band">
@@ -27,6 +30,18 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     </div>
   </section>
   <div class="wrap">
+
+    <div class="section-head"><h2>🔥 Trending now</h2><a class="label" href="/explained/motorcycle-rider-assistance-guide/">Rider tech guide →</a></div>
+    <div class="trending">{trending.map((e: any) => <a href={`/explained/${e.id}/`}>{e.data.title.split(':')[0].replace(/ Explained$/, '')}</a>)}</div>
+    <div class="chips">
+      <a class="chip" href="/explained/motorcycle-rider-assistance-guide/">Radar & rider assist</a>
+      <a class="chip" href="/explained/inmotion-ai-airbag/">Airbags</a>
+      <a class="chip" href="/explained/shoei-gt-air-3-smart/">Smart helmets</a>
+      <a class="chip" href="/explained/buell-super-cruiser/">New bikes</a>
+      <a class="chip" href="/gear/">Gear picks</a>
+      <a class="chip" href="/guides/">Rider guides</a>
+      <a class="chip" href="/es/">🇪🇸 Español</a>
+    </div>
 
     {news.length > 0 && (
       <>

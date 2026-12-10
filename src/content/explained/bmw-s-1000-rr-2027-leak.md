@@ -1,5 +1,6 @@
 ---
 title: "2027 BMW S 1000 RR Leak Explained: 215 PS, Concept RR Looks, and What's Real"
+seo_title: "2027 BMW S 1000 RR Leak: 215 PS, Design & Release"
 description: "The next BMW S 1000 RR reportedly makes 215 PS and looks like the Concept RR. What leaked, what BMW has confirmed (nothing yet), and when it may arrive."
 date: 2026-12-10
 brand: BMW

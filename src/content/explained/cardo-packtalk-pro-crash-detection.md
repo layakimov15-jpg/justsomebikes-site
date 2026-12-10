@@ -1,5 +1,6 @@
 ---
 title: "Cardo PACKTALK PRO Explained: The Intercom That Calls for Help After a Crash"
+seo_title: "Cardo PACKTALK PRO Crash Detection: How It Works"
 description: "How the Cardo PACKTALK PRO's crash detection works (unit, phone and cloud), what it needs to function, plus its mesh intercom, JBL audio and auto on/off."
 date: 2026-12-10
 brand: Cardo

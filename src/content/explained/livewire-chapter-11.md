@@ -1,5 +1,6 @@
 ---
 title: "LiveWire Chapter 11 Explained: Why Harley's Electric Brand Filed, and What Happens Next"
+seo_title: "LiveWire Chapter 11: Why It Filed and What Happens Next"
 description: "LiveWire filed for Chapter 11 on 9 Dec 2026. The numbers behind it, Harley's $25M credit bid, and what it means for LiveWire owners."
 date: 2026-12-10
 brand: LiveWire

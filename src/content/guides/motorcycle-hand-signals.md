@@ -1,5 +1,6 @@
 ---
 title: "Motorcycle Hand Signals: The 10 Every Group Rider Should Know"
+seo_title: "Motorcycle Hand Signals: 10 Group Riding Signals"
 description: "The standard MSF motorcycle hand signals for group rides: stop, slow down, speed up, follow me, single and double file, hazard, fuel, comfort stop and more."
 date: 2026-12-10
 tags: [group-riding, safety, beginners, how-to]

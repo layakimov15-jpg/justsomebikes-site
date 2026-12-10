@@ -1,5 +1,6 @@
 ---
 title: "Which Engine Is in Your Bike? Motorcycle Engine Layouts Explained"
+seo_title: "Motorcycle Engine Types Explained: Twin, V-Twin, I4, V4"
 description: "Single, parallel twin, V-twin, boxer, triple, inline-four and V4: how each motorcycle engine layout works, how it feels, and which bikes use it."
 date: 2026-12-10
 tags: [engines, beginners, tech-explained, how-it-works]

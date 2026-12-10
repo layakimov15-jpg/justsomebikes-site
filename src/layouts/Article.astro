@@ -6,29 +6,59 @@ import { SITE, fmtDate } from '../site';
 interface Props { entry: any; kind: 'explained' | 'news' | 'gear' | 'guides'; related?: any[] }
 const { entry, kind, related = [] } = Astro.props;
 const d = entry.data;
-const url = new URL(Astro.url.pathname, Astro.site).toString();
+const site = Astro.site!.toString().replace(/\/$/, '');
+const url = `${site}${Astro.url.pathname}`;
 const kicker = { explained: 'Explained', news: 'News', gear: 'Gear guide', guides: 'Guide' }[kind];
-const jsonld = {
+const words = (entry.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+const heroAbs = d.hero ? `${site}${d.hero}` : undefined;
+
+const article = {
   '@context': 'https://schema.org',
   '@type': kind === 'news' ? 'NewsArticle' : 'Article',
-  headline: d.title,
+  headline: d.title.slice(0, 110),
   description: d.description,
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
-  image: d.hero ? [new URL(d.hero, Astro.site).toString()] : undefined,
-  author: { '@type': 'Organization', name: SITE.name, url: Astro.site?.toString() },
-  publisher: { '@type': 'Organization', name: SITE.name },
-  mainEntityOfPage: url,
+  image: heroAbs ? [heroAbs] : undefined,
+  author: { '@type': 'Organization', name: 'JSB desk', url: `${site}/about/` },
+  publisher: { '@id': `${site}/#org` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  inLanguage: 'en',
+  wordCount: words,
+  keywords: d.tags.join(', '),
+  isAccessibleForFree: true,
+  citation: d.sources.map((s: any) => s.url),
 };
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: kicker, item: `${site}/${kind}/` },
+    { '@type': 'ListItem', position: 3, name: d.title, item: url },
+  ],
+};
+const ld: object[] = [article, crumbs];
+if (d.faq.length) ld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: d.faq.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const share = encodeURIComponent(url);
+const shareText = encodeURIComponent(d.title);
 ---
-<Base title={d.title} description={d.description} image={d.hero} type="article" jsonld={jsonld}>
+<Base title={d.title} seoTitle={d.seo_title} description={d.description} image={d.hero} imageAlt={d.hero_alt} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
+  <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
   <article class="wrap">
     <div class="read article-head">
-      <div class="label"><a href={`/${kind}/`} style="text-decoration:none">{kicker}</a>{d.brand && ` · ${d.brand}`}</div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/${kind}/`}>{kicker}</a></nav>
+      <div class="label">{kicker}{d.brand && ` · ${d.brand}`}</div>
       <h1>{d.title}</h1>
+      <p class="dek">{d.description}</p>
       <div class="meta">
         <span>{fmtDate(d.date)}</span>
         {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
+        <span>⏱ {minutes} min read</span>
         <span>By the JSB desk</span>
         {d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
       </div>
@@ -38,7 +68,7 @@ const jsonld = {
     </div>
     {d.hero && (
       <figure class="read hero">
-        <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" />
+        <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" fetchpriority="high" decoding="async" />
         {d.hero_credit && <figcaption class="credit">{d.hero_credit}{d.hero_source && <> · <a href={d.hero_source} rel="noopener nofollow" target="_blank">source</a></>}</figcaption>}
       </figure>
     )}
@@ -50,6 +80,13 @@ const jsonld = {
         </a>
       )}
       <div class="prose"><slot /></div>
+
+      {d.faq.length > 0 && (
+        <section class="faq">
+          <h2>FAQ</h2>
+          {d.faq.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      )}
 
       {d.affiliate && (
         SITE.storefront
@@ -65,6 +102,15 @@ const jsonld = {
         </section>
       )}
 
+      <div class="share" aria-label="Share this article">
+        <span class="label">Share</span>
+        <a class="sbtn wa" href={`https://wa.me/?text=${shareText}%20${share}`} rel="noopener" target="_blank">WhatsApp</a>
+        <a class="sbtn" href={`https://x.com/intent/post?text=${shareText}&url=${share}`} rel="noopener" target="_blank">X</a>
+        <a class="sbtn" href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} rel="noopener" target="_blank">Facebook</a>
+        <a class="sbtn" href={`https://www.reddit.com/submit?url=${share}&title=${shareText}`} rel="noopener" target="_blank">Reddit</a>
+        <button class="sbtn" type="button" data-copy={url}>Copy link</button>
+      </div>
+
       {d.sources.length > 0 && (
         <section>
           <h2>Sources</h2>
@@ -76,17 +122,36 @@ const jsonld = {
 
       {d.tags.length > 0 && <p style="margin-top:24px">{d.tags.map((t: string) => <span class="tag">#{t}</span>)}</p>}
 
-      <Newsletter />
-      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p>
-
       {related.length > 0 && (
-        <section>
+        <section class="related">
           <h2>Keep reading</h2>
-          <ul class="prose">
-            {related.map((r: any) => <li><a href={r.href}>{r.title}</a></li>)}
-          </ul>
+          <div class="rel-grid">
+            {related.map((r: any) => (
+              <a class="rel" href={r.href}>
+                {r.hero && <img src={r.hero} alt="" loading="lazy" width="320" height="180" />}
+                <span>{r.title}</span>
+              </a>
+            ))}
+          </div>
         </section>
       )}
+
+      <Newsletter />
+      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p>
     </div>
   </article>
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('pbar');
+      if (bar) addEventListener('scroll', function () {
+        var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      }, { passive: true });
+      document.querySelectorAll('[data-copy]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { navigator.clipboard.writeText(b.getAttribute('data-copy')); b.textContent = 'Copied ✓'; } catch (e) {}
+        });
+      });
+    })();
+  </script>
 </Base>
