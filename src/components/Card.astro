@@ -1,12 +1,12 @@
 ---
 import { fmtDate } from '../site';
-interface Props { href: string; title: string; description: string; hero?: string; kicker: string; date: Date }
-const { href, title, description, hero, kicker, date } = Astro.props;
+interface Props { href: string; title: string; description: string; hero?: string; kicker: string; date: Date; eager?: boolean }
+const { href, title, description, hero, kicker, date, eager = false } = Astro.props;
 ---
 <a class="card" href={href}>
-  <div class="thumb">{hero && <img src={hero} alt="" loading="lazy" width="800" height="450" />}</div>
+  <div class="thumb">{hero && <img src={hero} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="500" />}</div>
   <div class="body">
-    <div class="label">{kicker} · {fmtDate(date)}</div>
+    <span class="chip-s">{kicker}</span><span class="when">{fmtDate(date)}</span>
     <h3>{title}</h3>
     <p>{description}</p>
   </div>

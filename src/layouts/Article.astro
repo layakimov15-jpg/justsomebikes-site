@@ -49,7 +49,7 @@ const shareText = encodeURIComponent(d.title);
 ---
 <Base title={d.title} seoTitle={d.seo_title} description={d.description} image={d.hero} imageAlt={d.hero_alt} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
   <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
-  <article class="wrap">
+  <article class="wrap" data-pagefind-body>
     <div class="read article-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/${kind}/`}>{kicker}</a></nav>
       <div class="label">{kicker}{d.brand && ` · ${d.brand}`}</div>
@@ -68,7 +68,7 @@ const shareText = encodeURIComponent(d.title);
     </div>
     {d.hero && (
       <figure class="read hero">
-        <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" fetchpriority="high" decoding="async" />
+        <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" fetchpriority="high" decoding="async" data-pagefind-meta="image[src], image_alt[alt]" />
         {d.hero_credit && <figcaption class="credit">{d.hero_credit}{d.hero_source && <> · <a href={d.hero_source} rel="noopener nofollow" target="_blank">source</a></>}</figcaption>}
       </figure>
     )}
@@ -90,7 +90,7 @@ const shareText = encodeURIComponent(d.title);
 
       {d.affiliate && (
         SITE.storefront
-          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 Click here: shop all JSB picks in my Amazon storefront →</a>
+          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>Click here: <b>shop all JSB picks</b> in my Amazon storefront →</span></a>
           : <a class="shopall" href="/gear/">🛒 See all JSB gear picks →</a>
       )}
 
@@ -102,7 +102,7 @@ const shareText = encodeURIComponent(d.title);
         </section>
       )}
 
-      <div class="share" aria-label="Share this article">
+      <div class="share" aria-label="Share this article" data-pagefind-ignore>
         <span class="label">Share</span>
         <a class="sbtn wa" href={`https://wa.me/?text=${shareText}%20${share}`} rel="noopener" target="_blank">WhatsApp</a>
         <a class="sbtn" href={`https://x.com/intent/post?text=${shareText}&url=${share}`} rel="noopener" target="_blank">X</a>
@@ -123,21 +123,21 @@ const shareText = encodeURIComponent(d.title);
       {d.tags.length > 0 && <p style="margin-top:24px">{d.tags.map((t: string) => <span class="tag">#{t}</span>)}</p>}
 
       {related.length > 0 && (
-        <section class="related">
+        <section class="related" data-pagefind-ignore>
           <h2>Keep reading</h2>
           <div class="rel-grid">
             {related.map((r: any) => (
               <a class="rel" href={r.href}>
-                {r.hero && <img src={r.hero} alt="" loading="lazy" width="320" height="180" />}
-                <span>{r.title}</span>
+                <span class="ri" style={r.hero ? `background-image:url('${r.hero}')` : undefined} aria-hidden="true"></span>
+                <span class="t">{r.title}</span>
               </a>
             ))}
           </div>
         </section>
       )}
 
-      <Newsletter />
-      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p>
+      <div data-pagefind-ignore><Newsletter />
+      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p></div>
     </div>
   </article>
   <script is:inline>

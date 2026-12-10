@@ -32,25 +32,168 @@ Two bikes with the same engine size can feel completely different. A 900cc twin 
 
 ## The 7 layouts
 
-<figure>
-<svg viewBox="0 0 800 220" role="img" aria-label="Simplified cylinder layouts: single, parallel twin, V-twin, boxer, triple, inline-four, V4">
-  <rect width="800" height="220" fill="#13131A"/>
-  <g fill="#FFCC00">
-    <rect x="45" y="60" width="26" height="60"/>
-    <rect x="140" y="60" width="26" height="60"/><rect x="172" y="60" width="26" height="60"/>
-    <rect x="265" y="60" width="26" height="60" transform="rotate(-25 278 120)"/><rect x="290" y="60" width="26" height="60" transform="rotate(25 303 120)"/>
-    <rect x="360" y="95" width="60" height="26"/><rect x="430" y="95" width="60" height="26"/>
-    <rect x="520" y="60" width="22" height="60"/><rect x="546" y="60" width="22" height="60"/><rect x="572" y="60" width="22" height="60"/>
-    <rect x="625" y="60" width="18" height="60"/><rect x="647" y="60" width="18" height="60"/><rect x="669" y="60" width="18" height="60"/><rect x="691" y="60" width="18" height="60"/>
+<div class="engine-grid">
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated single-cylinder engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(0 120 150)">
+  <rect x="101.0" y="46" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="105.0" y="62" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="105.0" y="66" width="30" height="3" fill="#8E91A0"/><rect x="105.0" y="72" width="30" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="86" x2="120" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <g fill="#fff" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle">
-    <text x="58" y="160">SINGLE</text><text x="169" y="160">PARALLEL TWIN</text><text x="290" y="160">V-TWIN</text>
-    <text x="425" y="160">BOXER</text><text x="557" y="160">TRIPLE</text><text x="667" y="160">INLINE-4</text>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>Single</b><span>1 cylinder · thump</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated parallel-twin engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(0 120 150)">
+  <rect x="77.0" y="46" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="96" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="81.0" y="62" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="81.0" y="66" width="30" height="3" fill="#8E91A0"/><rect x="81.0" y="72" width="30" height="3" fill="#8E91A0"/>
+    <line x1="96" y1="86" x2="96" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <text x="400" y="200" fill="#A3A3B2" font-family="Inter, sans-serif" font-size="14" text-anchor="middle">V4 = two pairs of cylinders in a V (like two V-twins side by side)</text>
-</svg>
-<figcaption>Illustration: JSB. Simplified, not to scale.</figcaption>
-</figure>
+</g><g transform="rotate(0 120 150)">
+  <rect x="125.0" y="46" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="144" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.75s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.75s" repeatCount="indefinite"/>
+    <rect x="129.0" y="62" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="129.0" y="66" width="30" height="3" fill="#8E91A0"/><rect x="129.0" y="72" width="30" height="3" fill="#8E91A0"/>
+    <line x1="144" y1="86" x2="144" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>Parallel twin</b><span>2 cylinders, 270° crank</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated V-twin engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(-38 120 150)">
+  <rect x="101.0" y="50" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="105.0" y="66" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="105.0" y="70" width="30" height="3" fill="#8E91A0"/><rect x="105.0" y="76" width="30" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="90" x2="120" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(38 120 150)">
+  <rect x="101.0" y="50" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.21s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.21s" repeatCount="indefinite"/>
+    <rect x="105.0" y="66" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="105.0" y="70" width="30" height="3" fill="#8E91A0"/><rect x="105.0" y="76" width="30" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="90" x2="120" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>V-twin</b><span>2 cylinders in a V</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated boxer engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(-90 120 150)">
+  <rect x="101.0" y="48" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="56" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="105.0" y="64" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="105.0" y="68" width="30" height="3" fill="#8E91A0"/><rect x="105.0" y="74" width="30" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="88" x2="120" y2="118" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(90 120 150)">
+  <rect x="101.0" y="48" width="38" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="56" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-1.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="105.0" y="64" width="30" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="105.0" y="68" width="30" height="3" fill="#8E91A0"/><rect x="105.0" y="74" width="30" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="88" x2="120" y2="118" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>Boxer</b><span>flat twin, pistons punch out</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated inline-triple engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(0 120 150)">
+  <rect x="63.0" y="46" width="34" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="80" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="67.0" y="62" width="26" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="67.0" y="66" width="26" height="3" fill="#8E91A0"/><rect x="67.0" y="72" width="26" height="3" fill="#8E91A0"/>
+    <line x1="80" y1="86" x2="80" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(0 120 150)">
+  <rect x="103.0" y="46" width="34" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="120" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.3333333333333333s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.3333333333333333s" repeatCount="indefinite"/>
+    <rect x="107.0" y="62" width="26" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="107.0" y="66" width="26" height="3" fill="#8E91A0"/><rect x="107.0" y="72" width="26" height="3" fill="#8E91A0"/>
+    <line x1="120" y1="86" x2="120" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(0 120 150)">
+  <rect x="143.0" y="46" width="34" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="160" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.6666666666666666s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.6666666666666666s" repeatCount="indefinite"/>
+    <rect x="147.0" y="62" width="26" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="147.0" y="66" width="26" height="3" fill="#8E91A0"/><rect x="147.0" y="72" width="26" height="3" fill="#8E91A0"/>
+    <line x1="160" y1="86" x2="160" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>Triple</b><span>3 cylinders, 120° apart</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated inline-four engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(0 120 150)">
+  <rect x="54.0" y="46" width="30" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="69" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="58.0" y="62" width="22" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="58.0" y="66" width="22" height="3" fill="#8E91A0"/><rect x="58.0" y="72" width="22" height="3" fill="#8E91A0"/>
+    <line x1="69" y1="86" x2="69" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(0 120 150)">
+  <rect x="88.0" y="46" width="30" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="103" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.25s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.5s" repeatCount="indefinite"/>
+    <rect x="92.0" y="62" width="22" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="92.0" y="66" width="22" height="3" fill="#8E91A0"/><rect x="92.0" y="72" width="22" height="3" fill="#8E91A0"/>
+    <line x1="103" y1="86" x2="103" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(0 120 150)">
+  <rect x="122.0" y="46" width="30" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="137" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.75s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.5s" repeatCount="indefinite"/>
+    <rect x="126.0" y="62" width="22" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="126.0" y="66" width="22" height="3" fill="#8E91A0"/><rect x="126.0" y="72" width="22" height="3" fill="#8E91A0"/>
+    <line x1="137" y1="86" x2="137" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(0 120 150)">
+  <rect x="156.0" y="46" width="30" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="171" cy="54" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.5s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="160.0" y="62" width="22" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="160.0" y="66" width="22" height="3" fill="#8E91A0"/><rect x="160.0" y="72" width="22" height="3" fill="#8E91A0"/>
+    <line x1="171" y1="86" x2="171" y2="116" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>Inline-four</b><span>4 in a row, revs high</span></div>
+<div class="eng"><svg viewBox="0 0 240 200" role="img" aria-label="Animated V4 engine"><rect width="240" height="200" rx="14" fill="#0B0B10"/><g transform="rotate(-38 120 150)">
+  <rect x="93.0" y="50" width="26" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="106" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="0.0s" repeatCount="indefinite"/>
+    <rect x="97.0" y="66" width="18" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="97.0" y="70" width="18" height="3" fill="#8E91A0"/><rect x="97.0" y="76" width="18" height="3" fill="#8E91A0"/>
+    <line x1="106" y1="90" x2="106" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(-38 120 150)">
+  <rect x="121.0" y="50" width="26" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="134" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.75s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.5s" repeatCount="indefinite"/>
+    <rect x="125.0" y="66" width="18" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="125.0" y="70" width="18" height="3" fill="#8E91A0"/><rect x="125.0" y="76" width="18" height="3" fill="#8E91A0"/>
+    <line x1="134" y1="90" x2="134" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(38 120 150)">
+  <rect x="93.0" y="50" width="26" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="106" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.25s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.25s" repeatCount="indefinite"/>
+    <rect x="97.0" y="66" width="18" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="97.0" y="70" width="18" height="3" fill="#8E91A0"/><rect x="97.0" y="76" width="18" height="3" fill="#8E91A0"/>
+    <line x1="106" y1="90" x2="106" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g transform="rotate(38 120 150)">
+  <rect x="121.0" y="50" width="26" height="78" rx="6" fill="#2A2B35" stroke="#454756" stroke-width="2"/>
+  <circle cx="134" cy="58" r="9" fill="#FFCC00" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.22;.25;.32;1" dur="2.0s" begin="-0.5s" repeatCount="indefinite"/></circle>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 30;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.0s" begin="-0.75s" repeatCount="indefinite"/>
+    <rect x="125.0" y="66" width="18" height="24" rx="4" fill="#C9CBD4"/>
+    <rect x="125.0" y="70" width="18" height="3" fill="#8E91A0"/><rect x="125.0" y="76" width="18" height="3" fill="#8E91A0"/>
+    <line x1="134" y1="90" x2="134" y2="120" stroke="#C9CBD4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g><g><animateTransform attributeName="transform" type="rotate" from="0 120 150" to="360 120 150" dur="1.0s" repeatCount="indefinite"/>
+  <circle cx="120" cy="150" r="24" fill="#1C1D26" stroke="#454756" stroke-width="2"/><circle cx="120" cy="136" r="5" fill="#FFCC00"/><circle cx="120" cy="150" r="4" fill="#C9CBD4"/></g></svg><b>V4</b><span>2 + 2 cylinders in a V</span></div>
+</div>
+<p class="muted" style="font-size:13px">Animated illustrations: JSB. Simplified and slowed down: pistons, crank and firing (yellow flash) only. Firing orders are simplified.</p>
+
 
 ### 1. Single
 One cylinder. Light, simple, cheap and fuel-efficient, with strong low-down pull. It vibrates more as it revs, so most singles are small (125–700cc).

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -14,6 +14,8 @@
     "@fontsource/anton": "^5.3.1",
     "@fontsource/bebas-neue": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
-    "astro": "^7.5.0"
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.0",
+    "pagefind": "^1.6.0"
   }
 }
