@@ -22,13 +22,14 @@ const TRENDING = ['livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-s
 const trending = TRENDING.map((id) => explained.find((e) => e.id === id)).filter(Boolean);
 const short = (s: string) => s.split(':')[0].replace(/ Explained$/, '');
 const A = 'https://www.amazon.com/s?tag=lachezaryakim-20&k=';
+const W = '/img/winter-riding-kit/';
 const SHOP = [
-  { n: 'Battery Tender Junior', img: '/img/rider-essentials/battery-tender-junior.webp', u: A + 'Battery+Tender+Junior+021-0123' },
-  { n: 'Alpine MotoSafe Tour earplugs', img: '/img/rider-essentials/alpine-motosafe-tour.webp', u: A + 'Alpine+MotoSafe+Tour+earplugs' },
-  { n: 'Muc-Off Motorcycle Cleaner', img: '/img/rider-essentials/muc-off-motorcycle-cleaner.webp', u: A + 'Muc-Off+Motorcycle+Cleaner+1L' },
-  { n: 'Quad Lock handlebar mount', img: '/img/rider-essentials/quad-lock-handlebar-mount.webp', u: A + 'Quad+Lock+Motorcycle+Handlebar+Mount' },
-  { n: 'Cardo PACKTALK PRO', img: '/img/cardo-packtalk-pro-crash-detection/photo.webp', u: A + 'Cardo+PACKTALK+PRO' },
-  { n: 'INNOVV RC6 radar + dashcam', img: '/img/innovv-rc6-radar-dashcam/photo.webp', u: 'https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20' },
+  { n: 'Gerbing heated gloves (12V)', img: W + 'gerbing-heated-gloves.webp', u: A + 'Gerbing+Hero+Heated+Gloves+12V+Motorcycle' },
+  { n: 'Gerbing heated vest liner', img: W + 'gerbing-heated-vest.webp', u: A + 'Gerbing+Heated+Vest+Liner+12V+Motorcycle' },
+  { n: 'Frogg Toggs Road Toad jacket', img: W + 'frogg-toggs-road-toad.webp', u: A + 'Frogg+Toggs+Mens+Road+Toad+Reflective+Jacket' },
+  { n: 'Viking 15L tail bag', img: W + 'viking-straddle-tail-bag.webp', u: A + 'Viking+Bags+Straddle+15L+Medium+Motorcycle+Tail+Bag' },
+  { n: 'Gerbing heated insoles', img: W + 'gerbing-heated-insoles.webp', u: A + 'Gerbing+12V+Motorcycle+Heated+Insoles' },
+  { n: 'Cardo Spirit HD intercom', img: W + 'cardo-spirit-hd.webp', u: A + 'Cardo+Spirit+HD+intercom' },
 ];
 const site = Astro.site!.toString().replace(/\/$/, '');
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
@@ -79,7 +80,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     <div class="section-head"><h2>Explained</h2><a class="label" href="/explained/">All Explained →</a></div>
     <div class="grid">{[...explained].sort(byDate).slice(0, 6).map((e) => <Card href={e.href} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Explained" date={e.data.date} />)}</div>
 
-    <div class="section-head"><h2>🛒 Shop our rider picks</h2><a class="label" href="/gear/">Why we picked them →</a></div>
+    <div class="section-head"><h2>🥶 Shop the winter riding kit</h2><a class="label" href="/gear/winter-riding-kit/">Why we picked them →</a></div>
     <div class="shopstrip">{SHOP.map((p) => (
       <a href={p.u} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt={p.n} loading="lazy" /><b>{p.n}</b><span>Click here →</span></a>
     ))}</div>
