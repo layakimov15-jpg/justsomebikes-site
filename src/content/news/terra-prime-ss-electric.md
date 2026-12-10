@@ -5,9 +5,10 @@ description: "Terra Motors' Prime SS pairs a 120 Ah battery with a 22.1 kW peak 
 date: 2026-12-10T17:00:00Z
 brand: Terra Motors
 tags: [electric, new-bikes, "2027", lightweight]
-hero: /img/news-terra-prime-ss/hero.webp
-hero_credit: "Illustration: JSB Media"
-hero_alt: "JSB Media graphic: Terra Prime SS, 120 Ah battery"
+hero: /img/terra-prime-ss-electric/photo.webp
+hero_credit: "Photo: Terra Motors, via Cycle News"
+hero_source: "https://www.cyclenews.com/2026/12/article/2026-terra-prime-ss-specs-and-price/"
+hero_alt: "Terra Prime SS electric motorcycle at sunset"
 affiliate: false
 sources:
   - { name: "Cycle News: 2026 Terra Prime SS specs and price", url: "https://www.cyclenews.com/2026/12/article/2026-terra-prime-ss-specs-and-price/" }

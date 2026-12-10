@@ -5,9 +5,10 @@ description: "Harley is recalling 21,643 MY2026 Street Glide and Road Glide mode
 date: 2026-12-10T19:00:00Z
 brand: Harley-Davidson
 tags: [recall, harley-davidson, safety, touring]
-hero: /img/news-recall-roundup-dec-2026/hero.webp
-hero_credit: "Illustration: JSB Media"
-hero_alt: "JSB Media graphic: Harley recall, 21,643 touring bikes"
+hero: /img/harley-recall-gear-indicator/photo.webp
+hero_credit: "Photo: Harley-Davidson (Street Glide, shown for reference)"
+hero_source: "https://www.harley-davidson.com/us/en/motorcycles/street-glide.html"
+hero_alt: "Harley-Davidson Street Glide touring motorcycle, side view"
 affiliate: false
 sources:
   - { name: "NHTSA Part 573 recall report 26V730", url: "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V730-3248.pdf" }

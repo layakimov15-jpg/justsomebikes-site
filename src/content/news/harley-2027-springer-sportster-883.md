@@ -5,9 +5,10 @@ description: "An updated NHTSA VIN decoder adds a Thirty-Six Springer cruiser, t
 date: 2026-12-10T18:00:00Z
 brand: Harley-Davidson
 tags: [harley-davidson, new-bikes, "2027", cruiser, leak]
-hero: /img/news-harley-2027-springer-sportster/hero.webp
-hero_credit: "Illustration: JSB Media"
-hero_alt: "JSB Media graphic: Harley 2027, Springer returns"
+hero: /img/harley-2027-springer-sportster-883/photo.webp
+hero_credit: "Photo: Harley-Davidson (Heritage Classic with the Milwaukee-Eight 117 Classic, shown for reference)"
+hero_source: "https://www.harley-davidson.com/us/en/motorcycles/heritage-classic.html"
+hero_alt: "Harley-Davidson Heritage Classic Softail cruiser"
 affiliate: false
 sources:
   - { name: "Motorcycle.com: New Harley-Davidson Thirty-Six Springer coming for 2027", url: "https://www.motorcycle.com/bikes/new-model-preview/new-harley-davidson-thirty-six-springer-coming-for-2027-44674198" }
