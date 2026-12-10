@@ -10,6 +10,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   ogSize?: [number, number];
+  lang?: 'en' | 'es';
+  alternates?: { en: string; es: string };
   type?: 'website' | 'article';
   jsonld?: object | object[];
   noindex?: boolean;
@@ -17,7 +19,7 @@ interface Props {
   modified?: Date;
   preloadImage?: string;
 }
-const { title, seoTitle, description, image = '/og/home.jpg', ogSize = [1200, 630], imageAlt, type = 'website', jsonld, noindex = false, published, modified, preloadImage } = Astro.props;
+const { lang = 'en', alternates, title, seoTitle, description, image = '/og/home.jpg', ogSize = [1200, 630], imageAlt, type = 'website', jsonld, noindex = false, published, modified, preloadImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // front-page cards change daily: version the URL so chat apps fetch the fresh preview
 const ogV = /^\/og\/[a-z]+\.jpg$/.test(image) ? `?v=${new Date().toISOString().slice(0, 13).replace(/\D/g, '')}` : '';
@@ -45,13 +47,18 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
   .sort((a, b) => b.d.valueOf() - a.d.valueOf()).slice(0, 10);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates && <>
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+  </>}
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <meta name="theme-color" content="#0A0A0E" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -62,8 +69,8 @@ const tick = [...(await getCollection('news', ({ data }) => !data.draft)).map((e
   <link rel="sitemap" href="/sitemap-index.xml" />
   {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
   <meta property="og:site_name" content={SITE.name} />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+  <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />

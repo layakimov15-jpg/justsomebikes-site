@@ -3,12 +3,34 @@ import Base from './Base.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE, fmtDate } from '../site';
 
-interface Props { entry: any; kind: 'explained' | 'news' | 'gear' | 'guides'; related?: any[] }
-const { entry, kind, related = [] } = Astro.props;
+interface Props { entry: any; kind: 'explained' | 'news' | 'gear' | 'guides'; related?: any[]; lang?: 'en' | 'es'; esHref?: string; enHref?: string }
+const { entry, kind, related = [], lang = 'en', esHref, enHref } = Astro.props;
+const ES = lang === 'es';
+const L10N = ES ? {
+  home: 'Inicio', updated: 'Actualizado', read: 'min de lectura', by: 'Por la redacción de JSB',
+  ad: 'Como Afiliado de Amazon, ganamos con las compras que cumplen los requisitos. Los enlaces a Amazon son de afiliado. Los precios cambian, consulta el precio actual en Amazon.',
+  source: 'fuente', pick: '🔥 Nuestra elección para esta noticia', pickGo: 'Haz clic aquí: míralo en Amazon →',
+  reel: 'Mira la versión de 30 segundos', reel2: 'El reel original en @justsomebikes', faq: 'Preguntas frecuentes',
+  shopall: ['Haz clic aquí: ', 'todas las elecciones de JSB', ' en nuestra tienda de Amazon →'], gearall: '🛒 Ver todo el equipo recomendado por JSB →',
+  share: 'Compartir', copy: 'Copiar enlace', copied: 'Copiado ✓', next: '▶ Lee a continuación', more: 'Leer la noticia completa',
+  sources: 'Fuentes', keep: 'Sigue leyendo', follow: 'Síguenos en @justsomebikes', sticky: '🛒 Nuestro equipo recomendado', see: 'Míralo en Amazon →', jump: 'Ir a:',
+  kick: { explained: 'Explicado', news: 'Noticias', gear: 'Guía de equipo', guides: 'Guía' },
+} : {
+  home: 'Home', updated: 'Updated', read: 'min read', by: 'By the JSB desk',
+  ad: 'As an Amazon Associate, we earn from qualifying purchases. Links to Amazon are affiliate links. Prices change, so check Amazon for the current price.',
+  source: 'source', pick: '🔥 Our pick for this story', pickGo: 'Click here: see it on Amazon →',
+  reel: 'Watch the 30-second version', reel2: 'The original reel on @justsomebikes', faq: 'FAQ',
+  shopall: ['Click here: ', 'shop all JSB picks', ' in our Amazon storefront →'], gearall: '🛒 See all JSB gear picks →',
+  share: 'Share', copy: 'Copy link', copied: 'Copied ✓', next: '▶ Read next', more: 'Read the full story',
+  sources: 'Sources', keep: 'Keep reading', follow: 'Follow @justsomebikes', sticky: '🛒 Our rider gear picks', see: 'See it on Amazon →', jump: 'Jump to:',
+  kick: { explained: 'Explained', news: 'News', gear: 'Gear guide', guides: 'Guide' },
+};
+const fmt = (x: Date) => ES ? x.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : fmtDate(x);
+const secHref = ES ? '/es/' : `/${kind}/`;
 const d = entry.data;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const url = `${site}${Astro.url.pathname}`;
-const kicker = { explained: 'Explained', news: 'News', gear: 'Gear guide', guides: 'Guide' }[kind];
+const kicker = L10N.kick[kind];
 const words = (entry.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 230));
 const heroAbs = d.hero ? `${site}${d.hero}` : undefined;
@@ -24,7 +46,7 @@ const article = {
   author: { '@type': 'Organization', name: 'JSB desk', url: `${site}/about/` },
   publisher: { '@id': `${site}/#org` },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-  inLanguage: 'en',
+  inLanguage: lang,
   wordCount: words,
   keywords: d.tags.join(', '),
   isAccessibleForFree: true,
@@ -34,8 +56,8 @@ const crumbs = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
-    { '@type': 'ListItem', position: 2, name: kicker, item: `${site}/${kind}/` },
+    { '@type': 'ListItem', position: 1, name: L10N.home, item: `${site}${ES ? '/es/' : '/'}` },
+    { '@type': 'ListItem', position: 2, name: kicker, item: `${site}${secHref}` },
     { '@type': 'ListItem', position: 3, name: d.title, item: url },
   ],
 };
@@ -47,29 +69,29 @@ if (d.faq.length) ld.push({
 const share = encodeURIComponent(url);
 const shareText = encodeURIComponent(d.title);
 ---
-<Base title={d.title} seoTitle={d.seo_title} description={d.description} image={`/og/a/${entry.id}.jpg`} ogSize={[1200, 630]} imageAlt={d.hero_alt} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
+<Base title={d.title} seoTitle={d.seo_title} description={d.description} image={`/og/a/${entry.id}.jpg`} ogSize={[1200, 630]} imageAlt={d.hero_alt} type="article" lang={lang} alternates={esHref ? { en: `/${kind}/${entry.id}/`, es: esHref } : enHref ? { en: enHref, es: Astro.url.pathname } : undefined} jsonld={ld} published={d.date} modified={d.updated ?? d.date} preloadImage={d.hero}>
   <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
   <article class="wrap" data-pagefind-body>
     <div class="read article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/${kind}/`}>{kicker}</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={ES ? "/es/" : "/"}>{L10N.home}</a> › <a href={secHref}>{kicker}</a></nav>
       <div class="label">{kicker}{d.brand && ` · ${d.brand}`}</div>
       <h1>{d.title}</h1>
       <p class="dek">{d.description}</p>
       <div class="meta">
-        <span>{fmtDate(d.date)}</span>
-        {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
-        <span>⏱ {minutes} min read</span>
-        <span>By the JSB desk</span>
-        {d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
+        <span>{fmt(d.date)}</span>
+        {d.updated && <span>{L10N.updated} {fmt(d.updated)}</span>}
+        <span>⏱ {minutes} {L10N.read}</span>
+        <span>{L10N.by}</span>
+        {esHref ? <a class="langsw" href={esHref} hreflang="es">🇪🇸 Leer en español</a> : enHref ? <a class="langsw" href={enHref} hreflang="en">🇬🇧 Read in English</a> : d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
       </div>
       {d.affiliate && (
-        <p class="notice"><span class="label">#ad</span> As an Amazon Associate, we earn from qualifying purchases. Links to Amazon are affiliate links. Prices change, so check Amazon for the current price.</p>
+        <p class="notice"><span class="label">#ad</span> {L10N.ad}</p>
       )}
     </div>
     {d.hero && (
       <figure class="read hero">
         <img src={d.hero} alt={d.hero_alt ?? d.title} width="1600" height="900" fetchpriority="high" decoding="async" data-pagefind-meta="image[src], image_alt[alt]" />
-        {d.hero_credit && <figcaption class="credit">{d.hero_credit}{d.hero_source && <> · <a href={d.hero_source} rel="noopener nofollow" target="_blank">source</a></>}</figcaption>}
+        {d.hero_credit && <figcaption class="credit">{d.hero_credit}{d.hero_source && <> · <a href={d.hero_source} rel="noopener nofollow" target="_blank">{L10N.source}</a></>}</figcaption>}
       </figure>
     )}
     <div class="read">
@@ -77,31 +99,31 @@ const shareText = encodeURIComponent(d.title);
       {d.pick && (
         <a class={`pick ${d.pick.img ? "" : "noimg"}`} href={d.pick.url} rel="sponsored nofollow noopener" target="_blank" data-pagefind-ignore>
           {d.pick.img && <img src={d.pick.img} alt={d.pick.name} loading="eager" />}
-          <span><span class="pk">🔥 Our pick for this story</span><b>{d.pick.name}</b><p>{d.pick.why}</p><span class="go">Click here: see it on Amazon →</span></span>
+          <span><span class="pk">{L10N.pick}</span><b>{d.pick.name}</b><p>{d.pick.why}</p><span class="go">{L10N.pickGo}</span></span>
         </a>
       )}
       {d.reel && (
         <a class="reel" href={d.reel} rel="noopener" target="_blank">
           <span class="play" aria-hidden="true"></span>
-          <span><span class="label">Watch the 30-second version</span><br />The original reel on @justsomebikes</span>
+          <span><span class="label">{L10N.reel}</span><br />{L10N.reel2}</span>
         </a>
       )}
       <div class="prose"><slot /></div>
 
       {d.faq.length > 0 && (
         <section class="faq">
-          <h2>FAQ</h2>
+          <h2>{L10N.faq}</h2>
           {d.faq.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </section>
       )}
 
       {d.affiliate && (
         SITE.storefront
-          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>Click here: <b>shop all JSB picks</b> in our Amazon storefront →</span></a>
-          : <a class="shopall" href="/gear/">🛒 See all JSB gear picks →</a>
+          ? <a class="shopall" href={SITE.storefront} rel="sponsored nofollow noopener" target="_blank">🛒 <span>{L10N.shopall[0]}<b>{L10N.shopall[1]}</b>{L10N.shopall[2]}</span></a>
+          : <a class="shopall" href="/gear/">{L10N.gearall}</a>
       )}
 
-      {d.es_summary.length > 0 && (
+      {!ES && d.es_summary.length > 0 && (
         <section class="es-box" id="es" lang="es">
           <div class="label">🇪🇸 En español</div>
           {d.es_title && <h3>{d.es_title}</h3>}
@@ -110,24 +132,24 @@ const shareText = encodeURIComponent(d.title);
       )}
 
       <div class="share" aria-label="Share this article" data-pagefind-ignore>
-        <span class="label">Share</span>
+        <span class="label">{L10N.share}</span>
         <a class="sbtn wa" href={`https://wa.me/?text=${shareText}%20${share}`} rel="noopener" target="_blank">WhatsApp</a>
         <a class="sbtn" href={`https://x.com/intent/post?text=${shareText}&url=${share}`} rel="noopener" target="_blank">X</a>
         <a class="sbtn" href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} rel="noopener" target="_blank">Facebook</a>
         <a class="sbtn" href={`https://www.reddit.com/submit?url=${share}&title=${shareText}`} rel="noopener" target="_blank">Reddit</a>
-        <button class="sbtn" type="button" data-copy={url}>Copy link</button>
+        <button class="sbtn" type="button" data-copy={url} data-done={L10N.copied}>{L10N.copy}</button>
       </div>
 
       {related[0] && (
         <a class="upnext" href={related[0].href} data-pagefind-ignore>
           {related[0].hero && <img src={related[0].hero} alt="" loading="lazy" />}
-          <div><small>▶ Read next</small><b>{related[0].title.split(':')[0]}</b><span class="readmore" style="color:#0A0A0E">Read the full story</span></div>
+          <div><small>{L10N.next}</small><b>{related[0].title.split(':')[0]}</b><span class="readmore" style="color:#0A0A0E">{L10N.more}</span></div>
         </a>
       )}
 
       {d.sources.length > 0 && (
         <section>
-          <h2>Sources</h2>
+          <h2>{L10N.sources}</h2>
           <ol class="prose">
             {d.sources.map((s: any) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a></li>)}
           </ol>
@@ -138,7 +160,7 @@ const shareText = encodeURIComponent(d.title);
 
       {related.length > 0 && (
         <section class="related" data-pagefind-ignore>
-          <h2>Keep reading</h2>
+          <h2>{L10N.keep}</h2>
           <div class="rel-grid">
             {related.map((r: any) => (
               <a class="rel" href={r.href}>
@@ -151,18 +173,18 @@ const shareText = encodeURIComponent(d.title);
       )}
 
       <div data-pagefind-ignore><Newsletter />
-      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">Follow @justsomebikes</a></p></div>
+      <p style="text-align:center"><a class="btn ghost" href={SITE.instagram} rel="noopener">{L10N.follow}</a></p></div>
     </div>
   </article>
   {(d.pick || d.affiliate) && (
     <a class="stickyshop" id="stickyshop" href={d.pick ? d.pick.url : SITE.storefront} rel="sponsored nofollow noopener" target="_blank" data-pagefind-ignore>
-      <span>{d.pick ? `🔥 ${d.pick.name}` : '🛒 Our rider gear picks'}</span><span class="b">See it on Amazon →</span>
+      <span>{d.pick ? `🔥 ${d.pick.name}` : '🛒 Our rider gear picks'}</span><span class="b">{L10N.see}</span>
     </a>
   )}
   <script is:inline>
     (function () {
       var j = document.getElementById('jump'), hs = document.querySelectorAll('.prose h2');
-      if (j && hs.length > 2) { j.innerHTML = '<span class="label">Jump to:</span>'; hs.forEach(function (h, i) { if (!h.id) h.id = 's' + i; var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; j.appendChild(a); }); } else if (j) j.remove();
+      if (j && hs.length > 2) { j.innerHTML = '<span class="label">' + (document.documentElement.lang === 'es' ? 'Ir a:' : 'Jump to:') + '</span>'; hs.forEach(function (h, i) { if (!h.id) h.id = 's' + i; var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; j.appendChild(a); }); } else if (j) j.remove();
       var ss = document.getElementById('stickyshop');
       if (ss) addEventListener('scroll', function () { var on = scrollY > 700; ss.classList.toggle('on', on); document.body.classList.toggle('has-sticky', on); }, { passive: true });
       var bar = document.getElementById('pbar');
@@ -172,7 +194,7 @@ const shareText = encodeURIComponent(d.title);
       }, { passive: true });
       document.querySelectorAll('[data-copy]').forEach(function (b) {
         b.addEventListener('click', function () {
-          try { navigator.clipboard.writeText(b.getAttribute('data-copy')); b.textContent = 'Copied ✓'; } catch (e) {}
+          try { navigator.clipboard.writeText(b.getAttribute('data-copy')); b.textContent = b.getAttribute('data-done') || 'Copied ✓'; } catch (e) {}
         });
       });
     })();

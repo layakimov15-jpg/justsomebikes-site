@@ -2,13 +2,14 @@
 import { fmtDate } from '../site';
 interface Props { href: string; title: string; description: string; hero?: string; kicker: string; date: Date; eager?: boolean }
 const { href, title, description, hero, kicker, date, eager = false } = Astro.props;
+const es = href.startsWith('/es/');
 ---
 <a class="card" href={href}>
   <div class="thumb">{hero && <img src={hero} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="450" />}</div>
   <div class="body">
-    <div class="label">{kicker} · {fmtDate(date)}</div>
+    <div class="label">{kicker} · {es ? date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : fmtDate(date)}</div>
     <h3>{title}</h3>
     <p>{description}</p>
-    <span class="readmore">Read more</span>
+    <span class="readmore">{es ? 'Leer más' : 'Read more'}</span>
   </div>
 </a>

@@ -1,0 +1,34 @@
+---
+import Article from '../../../layouts/Article.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { relatedFor } from '../../../related';
+import { localizeRelated } from '../../../es';
+export async function getStaticPaths() {
+  const items = await getCollection('es');
+  const out = [];
+  for (const es of items) {
+    const [kind, slug] = es.id.split('/');
+    const en = await getEntry(kind as any, slug);
+    if (en && !en.data.draft) out.push({ params: { kind, slug }, props: { es, en, kind } });
+  }
+  return out;
+}
+const { es, en, kind } = Astro.props as any;
+const { Content } = await render(es);
+const e = es.data;
+const merged = {
+  ...en,
+  body: es.body,
+  data: {
+    ...en.data,
+    title: e.title,
+    seo_title: e.seo_title,
+    description: e.description,
+    hero_alt: e.hero_alt ?? en.data.hero_alt,
+    faq: e.faq.length ? e.faq : [],
+    pick: en.data.pick ? { ...en.data.pick, name: e.pick_name ?? en.data.pick.name, why: e.pick_why ?? en.data.pick.why } : undefined,
+  },
+};
+const related = await localizeRelated(await relatedFor(en, kind));
+---
+<Article entry={merged} kind={kind} related={related} lang="es" enHref={`/${kind}/${en.id}/`}><Content /></Article>

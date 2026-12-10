@@ -32,4 +32,17 @@ export const collections = {
   news: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/news' }), schema: base }),
   gear: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/gear' }), schema: base }),
   guides: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/guides' }), schema: base }),
+  // Full Spanish translations. File path mirrors the English one: src/content/es/<kind>/<slug>.md
+  es: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/es' }),
+    schema: z.object({
+      title: z.string(),
+      seo_title: z.string().max(70).optional(),
+      description: z.string().max(200),
+      hero_alt: z.string().optional(),
+      pick_name: z.string().optional(),
+      pick_why: z.string().optional(),
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    }),
+  }),
 };

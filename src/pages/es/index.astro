@@ -1,27 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { getCollection } from 'astro:content';
-import { fmtDate } from '../../site';
+import { getCollection, getEntry } from 'astro:content';
+const KICK: Record<string, string> = { explained: 'Explicado', news: 'Noticias', gear: 'Equipo', guides: 'Guía' };
 const items: any[] = [];
-for (const k of ['explained', 'guides', 'gear', 'news'] as const) {
-  for (const e of await getCollection(k, ({ data }) => !data.draft && data.es_summary.length > 0)) items.push({ k, e });
+for (const es of await getCollection('es')) {
+  const [kind, slug] = es.id.split('/');
+  const en: any = await getEntry(kind as any, slug);
+  if (en && !en.data.draft) items.push({ kind, es, en, href: `/es/${kind}/${slug}/`, t: (en.data.updated ?? en.data.date).valueOf() });
 }
-items.sort((a, b) => b.e.data.date.valueOf() - a.e.data.date.valueOf());
+items.sort((a, b) => b.t - a.t);
+const news = items.filter((i) => i.kind === 'news');
+const rest = items.filter((i) => i.kind !== 'news');
 ---
-<Base title="En español" description="Resúmenes en español de JUSTSOMEBIKES: tecnología para motoristas, noticias de motos y guías de equipo.">
-  <div class="wrap"><div class="read article-head" lang="es">
-    <div class="label">JSB · Español</div>
-    <h1>JSB en español</h1>
-    <p class="muted">Resúmenes en español de cada artículo. El artículo completo está en inglés: pulsa el título para leerlo.</p>
-    {items.map(({ k, e }) => (
-      <section class="es-box">
-        <div class="label">{fmtDate(e.data.date)}</div>
-        <h3><a href={`/${k}/${e.id}/`} style="color:#0a0a0e">{e.data.es_title ?? e.data.title}</a></h3>
-        <ul>{e.data.es_summary.map((x: string) => <li>{x}</li>)}</ul>
-        <a href={`/${k}/${e.id}/`}>Leer el artículo completo (inglés) →</a>
-      </section>
-    ))}
+<Base title="JSB en español: noticias y tecnología de motos" description="Noticias de motos, tecnología para motoristas explicada y guías de equipo, en español. Datos reales y fuentes citadas." lang="es">
+  <div class="wrap" lang="es">
+    <div class="article-head">
+      <div class="label">JSB Media · Español</div>
+      <h1>Noticias de motos en español</h1>
+      <p class="dek">Cada artículo de JUSTSOMEBIKES, traducido completo: noticias, tecnología explicada y guías.</p>
+    </div>
+    {news.length > 0 && <>
+      <div class="section-head"><h2>Noticias</h2></div>
+      <div class="grid">{news.map((i) => <Card href={i.href} title={i.es.data.title} description={i.es.data.description} hero={i.en.data.hero} kicker={KICK[i.kind]} date={i.en.data.date} />)}</div>
+    </>}
+    <div class="section-head"><h2>Explicado y guías</h2></div>
+    <div class="grid">{rest.map((i) => <Card href={i.href} title={i.es.data.title} description={i.es.data.description} hero={i.en.data.hero} kicker={KICK[i.kind]} date={i.en.data.date} />)}</div>
     <Newsletter />
-  </div></div>
+  </div>
 </Base>

@@ -399,3 +399,4 @@ main .breaking:hover { background: var(--warn); }
 .band-dark .trending a { color: #f4f4f6; }
 .band-dark .trending a:hover { color: var(--y); }
 .pick.noimg { grid-template-columns: 1fr; padding: 16px 18px; }
+.langsw { background: var(--y); color: #0a0a0e !important; padding: 0 8px; font-weight: 700; text-decoration: none; }
