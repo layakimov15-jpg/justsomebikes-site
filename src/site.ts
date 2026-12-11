@@ -8,7 +8,7 @@ export const SITE = {
   // Amazon storefront URL (amazon.com/shop/...). Empty = storefront buttons hidden.
   storefront: 'https://link.amazon/B09cyg41D',
   // Newsletter: set when Beehiiv/Buttondown is ready. Empty = form shows "coming soon".
-  newsletterAction: '',
+  newsletterAction: 'https://app.kit.com/forms/10318727/subscriptions',
 };
 
 export const SECTIONS = [
