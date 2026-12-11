@@ -7,7 +7,7 @@ const items = (await getCollection('guides', ({ data }) => !data.draft)).sort((a
 ---
 <Base title="Rider guides" description="Evergreen motorcycle guides: hand signals, engine layouts and the basics every rider should know.">
   <div class="wrap">
-    <div class="article-head"><div class="label">JSB</div><h1>Rider guides</h1><p class="muted" style="max-width:640px">Evergreen motorcycle guides: hand signals, engine layouts and the basics every rider should know.</p></div>
+    <div class="article-head"><div class="label">JSB</div><h1>Rider guides</h1><p class="muted" style="max-width:640px">Evergreen motorcycle guides: hand signals, engine layouts and the basics every rider should know.</p><figure class="site-banner" style="margin:18px 0 10px"><img src="/img/site/guides-engine-banner.webp" alt="Exploded blueprint-style view of a twin-cylinder motorcycle engine with highlighted parts" width="1280" height="720" loading="eager" style="width:100%;height:auto;border-radius:6px;display:block" /><figcaption class="muted" style="font-size:.75em;margin-top:4px">Illustration (AI-generated)</figcaption></figure></div>
     {items.length === 0 ? <p class="muted">First stories land soon.</p> : (
       <div class="grid">
         {items.map((e) => <Card href={`/guides/${e.id}/`} title={e.data.title} description={e.data.description} hero={e.data.hero} kicker="Rider guides" date={e.data.date} />)}
