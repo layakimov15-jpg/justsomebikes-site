@@ -18,7 +18,7 @@ const all = [...news, ...explained, ...gear, ...guides].sort(byDate);
 const lead = news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
 const latest = all.filter((e) => e.href !== lead.href).slice(0, 6);
 const label: Record<string, string> = { news: 'News', explained: 'Explained', gear: 'Gear', guides: 'Guide' };
-const TRENDING = ['livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser', 'honda-v3r-900-e-compressor', 'bmw-s-1000-rr-2027-leak'];
+const TRENDING = ['kawasaki-ninja-7-hybrid', 'ducati-v4-cylinder-deactivation', 'livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser'];
 const trending = TRENDING.map((id) => explained.find((e) => e.id === id)).filter(Boolean);
 const short = (s: string) => s.split(':')[0].replace(/ Explained$/, '');
 const A = 'https://www.amazon.com/s?tag=lachezaryakim-20&k=';
