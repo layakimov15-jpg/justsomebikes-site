@@ -3,6 +3,7 @@ export const SITE = {
   short: 'JSB',
   tagline: 'Crazy rider tech, bike news and new bikes — explained.',
   instagram: 'https://www.instagram.com/justsomebikes/',
+  email: 'info@justsomebikes.com',
   amazonTag: 'lachezaryakim-20',
   // Amazon storefront URL (amazon.com/shop/...). Empty = storefront buttons hidden.
   storefront: 'https://link.amazon/B09cyg41D',

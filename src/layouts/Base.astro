@@ -38,6 +38,8 @@ const org = {
   url: `${site}/`,
   logo: { '@type': 'ImageObject', url: `${site}/img/icon-512.png`, width: 512, height: 512 },
   sameAs: [SITE.instagram],
+  email: SITE.email,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'partnerships', email: SITE.email },
 };
 const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
 
@@ -140,6 +142,7 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
         <div>
           <div class="label">{U.about}</div>
           <div><a href="/about/">{U.aboutL}</a></div>
+          <div><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
           <div><a href="/disclosure/">{U.disc}</a></div>
           <div><a href="/privacy/">{U.priv}</a></div>
           <div><a href="/rss.xml">RSS</a></div>
