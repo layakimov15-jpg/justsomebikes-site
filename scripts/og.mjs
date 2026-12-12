@@ -36,7 +36,7 @@ function wrap(text, size, maxW, factor, maxLines) {
 }
 const short = (s) => s.split(':')[0].replace(/ Explained$/i, '');
 const img = (p) => sharp(`public${p}`);
-const logo = await sharp('public/img/logo-badge.svg', { density: 300 }).resize(84, 84).png().toBuffer();
+const logo = await sharp('public/img/logo-badge.png').resize(84, 84).png().toBuffer();
 
 async function photo(p, w, h) {
   return img(p).resize(w, h, { fit: 'cover', position: 'attention' }).toBuffer();

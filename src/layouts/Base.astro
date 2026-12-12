@@ -76,7 +76,6 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
   <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192" />
-  <link rel="icon" href="/img/logo-badge.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
@@ -107,7 +106,7 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
   <div class="strip"><span class="hide-m">{U.strip}</span><a href={SITE.instagram} rel="noopener">{U.follow}</a> · <a href={U.other[0]}>{U.other[1]}</a></div>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href={ES ? "/es/" : "/"} aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
+      <a class="logo" href={ES ? "/es/" : "/"} aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.png" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
       <nav class="nav" aria-label="Main">
         {NAV.map((s) => <a href={s.href} aria-current={path === s.href || (s.href !== "/" && s.href !== "/es/" && path.startsWith(s.href)) ? 'page' : undefined}>{s.label}</a>)}
       </nav>
@@ -130,7 +129,7 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
     <div class="wrap">
       <div class="cols">
         <div style="max-width:340px">
-          <div class="logo"><img src="/img/logo-badge.svg" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></div>
+          <div class="logo"><img src="/img/logo-badge.png" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></div>
           <p>{U.tagline}{U.comp}<a href={SITE.instagram} rel="noopener">@justsomebikes</a> on Instagram.</p>
           <p><a class="btn" href={SITE.instagram} rel="noopener">{U.followBtn}</a></p>
         </div>
