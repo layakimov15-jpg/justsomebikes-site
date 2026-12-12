@@ -21,6 +21,16 @@ es_summary:
   - "Precios en Amazon, que cambian a diario."
 ---
 
+<div class="tldr hud">
+
+**The 3-second version**
+
+- **Buy one thing? The heated vest.** A warm core keeps your hands and feet warmer too. Heated gloves come next.
+- All six picks are from established brands, and each comes with the catch we'd want to know about.
+- **Before you buy:** check that your bike's charging system can power everything you plug in at once.
+
+</div>
+
 Cold doesn't just make riding miserable. Numb fingers are slower on the brake lever and a shivering rider makes worse decisions. These six picks are the ones from our winter storefront carousel, from established brands, each with the catch we'd want to know about.
 
 **Heated gear 101:** the Gerbing items below are **12V** gear. They plug into your motorcycle's electrical system through a wiring harness, so there are no batteries to recharge, but your bike needs enough spare power (most modern bikes have it; check your manual before running several items at once).

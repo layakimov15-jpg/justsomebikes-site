@@ -5,6 +5,16 @@ description: "Guantes, chaleco y plantillas calefactables, chaqueta de lluvia re
 hero_alt: "Kit de invierno: guantes y chaleco calefactables, chaqueta de lluvia, bolsa trasera, plantillas calefactables e intercomunicador"
 ---
 
+<div class="tldr hud">
+
+**La versión de 3 segundos**
+
+- **¿Solo una compra? El chaleco calefactable.** Con el torso caliente, manos y pies aguantan mejor. Después, los guantes.
+- Las seis elecciones son de marcas consolidadas, y cada una lleva la pega que nos gustaría conocer.
+- **Antes de comprar:** comprueba que el sistema de carga de tu moto puede alimentar todo lo que conectes a la vez.
+
+</div>
+
 El frío no solo hace la moto incómoda. Los dedos entumecidos tardan más en accionar el freno y un motorista que tiembla toma peores decisiones. Estas seis elecciones son las de nuestro carrusel de invierno de la tienda, de marcas consolidadas, cada una con la pega que nos gustaría conocer.
 
 **Equipo calefactable, lo básico:** los productos Gerbing de abajo son de **12 V**. Se conectan al sistema eléctrico de la moto mediante un cableado, así que no hay baterías que recargar, pero tu moto necesita potencia de sobra (la mayoría de motos modernas la tienen; consulta el manual antes de usar varias prendas a la vez).

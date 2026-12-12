@@ -179,6 +179,8 @@ h3 { font-size: 21px; margin: 1.4em 0 .4em; }
 .product .cta:hover { background: var(--ink); color: var(--y) !important; }
 .product .cta small { display: block; font-family: Inter, sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; opacity: .75; }
 @media (min-width: 720px) { .product { grid-template-columns: 300px 1fr; } .product img { height: 100%; aspect-ratio: auto; object-fit: cover; border-bottom: 0; border-right: 3px solid var(--y); } }
+.product.noimg { grid-template-columns: minmax(0, 1fr) !important; }
+.product .pnote { font-size: 13px; color: #555 !important; border-left: 3px solid var(--y); padding-left: 8px; }
 
 .shopall { display: block; text-align: center; background: var(--ink); color: var(--y) !important; font-family: Anton, Impact, sans-serif; font-size: 28px; text-transform: uppercase; text-decoration: none; padding: 18px; border: 4px solid var(--y); margin: 30px 0; }
 .shopall:hover { background: var(--y); color: var(--ink) !important; }

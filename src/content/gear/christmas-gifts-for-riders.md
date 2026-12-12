@@ -19,6 +19,16 @@ es_summary:
   - "Consejo: comprueba la talla y la moto del destinatario antes de comprar equipo calefactable."
 ---
 
+<div class="tldr hud">
+
+**The 3-second version**
+
+- **For a rider who rides all year: the heated vest.** It's the gift they'll notice every cold morning.
+- **On a small budget: the Battery Tender Junior.** It's the one they'll actually use all winter.
+- Six gifts from established brands, matched to the kind of rider in the quick guide below.
+
+</div>
+
 Every rider has a drawer of motorcycle keychains and "Live to Ride" mugs. If you want a gift that actually gets used, buy something that makes riding warmer, easier or cheaper to look after. Here are six, all from brands we've already covered in our gear guides.
 
 **Prices change daily, so we don't list them.** Tap the yellow button to see today's price on Amazon.

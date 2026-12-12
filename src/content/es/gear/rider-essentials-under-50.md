@@ -5,6 +5,16 @@ description: "Tapones, mantenedor de batería, limpiador, kit de cadena, soporte
 hero_alt: "Seis básicos para moto: tapones, mantenedor de batería, limpiador, kit de cadena, soporte de móvil y cinchas elásticas"
 ---
 
+<div class="tldr hud">
+
+**La versión de 3 segundos**
+
+- **¿Solo una compra? El Battery Tender Junior, antes del invierno.** Cuesta menos que una batería nueva y te evita la moto muerta en primavera.
+- **Lo más infravalorado: los tapones con filtro.** La pérdida de oído por el viento es lenta y permanente.
+- Los otros cuatro (limpiador, kit de cadena, soporte de móvil y cinchas) son básicos de marcas consolidadas que usarás cada semana.
+
+</div>
+
 Nadie publica reels sobre tapones para los oídos o cargadores de batería. Pero son las cosas que los motoristas usan de verdad cada semana, y las que lamentas no tener el día que las necesitas. Las seis son de marcas consolidadas, y de cada una te contamos su pega.
 
 **Los precios cambian a diario, así que no los ponemos aquí.** Pulsa el botón amarillo debajo de cada producto para ver el precio actual en Amazon.

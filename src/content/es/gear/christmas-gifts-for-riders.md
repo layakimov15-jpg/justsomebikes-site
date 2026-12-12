@@ -5,6 +5,16 @@ description: "Guantes y chaleco calefactables, intercomunicador, bolsa trasera, 
 hero_alt: "Regalos de Navidad para moteros: guantes y chaleco calefactables, intercomunicador, bolsa trasera, mantenedor de batería y limpiador"
 ---
 
+<div class="tldr hud">
+
+**La versión de 3 segundos**
+
+- **Para quien rueda todo el año: el chaleco calefactable.** Es el regalo que notará cada mañana fría.
+- **Con poco presupuesto: el Battery Tender Junior.** Es el que de verdad usará todo el invierno.
+- Seis regalos de marcas consolidadas, según el tipo de motorista, en la guía rápida de abajo.
+
+</div>
+
 Todo motorista tiene un cajón lleno de llaveros de motos y tazas de "Live to Ride". Si quieres un regalo que de verdad se use, compra algo que haga rodar más cómodo, más fácil o más barato de mantener. Aquí tienes seis, todos de marcas que ya hemos analizado en nuestras guías de equipo.
 
 **Los precios cambian a diario, así que no los ponemos.** Pulsa el botón amarillo para ver el precio de hoy en Amazon.

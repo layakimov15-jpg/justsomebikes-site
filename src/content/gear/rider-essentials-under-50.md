@@ -15,6 +15,16 @@ es_summary:
   - "Todo de marcas conocidas. Pulsa 'VER EN AMAZON' debajo de cada producto para ver el precio actual."
 ---
 
+<div class="tldr hud">
+
+**The 3-second version**
+
+- **Buy one thing? The Battery Tender Junior, before winter.** It costs less than a new battery and saves you a dead bike in spring.
+- **Most underrated: filtered earplugs.** Hearing loss from wind noise is slow and permanent.
+- The other four (cleaner, chain kit, phone mount, straps) are small, established-brand fixes you'll use every week.
+
+</div>
+
 Nobody posts reels about earplugs or battery chargers. But these are the things riders actually use every week, and the ones you regret not owning the day you need them. All six come from established brands, and each one has a drawback we'll tell you about.
 
 **Prices change daily, so we don't list them here.** Tap the yellow button under each product to see the current price on Amazon.
