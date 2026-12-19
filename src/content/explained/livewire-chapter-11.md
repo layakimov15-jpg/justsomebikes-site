@@ -15,6 +15,7 @@ sources:
   - { name: "LiveWire Group press release (SEC exhibit 99.1), 10 Dec 2026", url: "https://www.sec.gov/Archives/edgar/data/0001898795/000189879526000141/lvwrexhibit99112-09x2026.htm" }
   - { name: "Electrek: LiveWire just filed for bankruptcy, but there's more", url: "https://electrek.co/2026/12/10/harley-davidsons-electric-motorcycle-company-livewire-just-filed-for-bankruptcy-but-theres-more/" }
   - { name: "Quartz: LiveWire filed for bankruptcy", url: "https://qz.com/livewire-harley-davidson-bankruptcy-chapter-11-sale-121026" }
+  - { name: "Motorcycle.com: LiveWire pulls the plug (auction date)", url: "https://www.motorcycle.com/bikes/news/livewire-pulls-the-plug-44674399" }
   - { name: "Electrek: LiveWire warns it may not survive (30 Oct 2026)", url: "https://electrek.co/2026/10/30/harley-davidsons-electric-motorcycle-brand-livewire-warns-it-may-not-survive/" }
 es_title: "LiveWire en bancarrota (Capítulo 11): qué pasa ahora"
 es_summary:
@@ -49,7 +50,7 @@ It did not come out of nowhere. On 30 October 2026, LiveWire warned investors th
 |---|---|
 | 1. File | LiveWire asks the court for protection while it sells its assets. It keeps operating. |
 | 2. Stalking horse | Harley's offer sets the **minimum price**. Anyone else has to beat it. |
-| 3. Auction | If rival bids arrive, the court runs an auction. |
+| 3. Auction | If rival bids arrive, the court runs an auction. Motorcycle.com reports it is set for **28 January 2027**. |
 | 4. Sale order | The court approves the winning bid. Assets move to the buyer. |
 
 <figcaption>Illustration: JSB summary of the sale process described in LiveWire's filing. Timeline is subject to court approval.</figcaption>

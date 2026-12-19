@@ -1,7 +1,7 @@
 ---
-title: "Una superbike con motor de helicóptero y 426 CV sale a subasta, y solo tiene 39 km"
-seo_title: "MTT 420GT de turbina a subasta: 426 CV y solo 39 km"
-description: "Una MTT 420GT 25th Anniversary Edition única, con la turbina de helicóptero Rolls-Royce Allison M250, está en Bring a Trailer hasta el 16 de diciembre."
+title: "Vendida: la superbike con motor de helicóptero y 39 km se va por 275.000 $"
+seo_title: "La MTT 420GT de turbina se vende por 275.000 $ en Bring a Trailer"
+description: "La MTT 420GT 25th Anniversary Edition única, con la turbina de helicóptero Rolls-Royce Allison M250, se vendió por 275.000 $ en Bring a Trailer el 16 de diciembre."
 hero_alt: "Moto superbike de turbina MTT 420GT naranja con llantas de carbono, vista lateral, aparcada en una entrada"
 ---
 
@@ -9,9 +9,9 @@ hero_alt: "Moto superbike de turbina MTT 420GT naranja con llantas de carbono, v
 
 **La versión de 3 segundos**
 
-- Una **MTT 420GT 25th Anniversary Edition** única está a subasta en Bring a Trailer hasta el **16 de diciembre**.
+- **ACTUALIZACIÓN 19 dic: VENDIDA por 275.000 $.** La **MTT 420GT 25th Anniversary Edition** única se vendió en Bring a Trailer el **16 de diciembre** tras **42 pujas** (Motorbiscuit).
 - Lleva una **turbina de helicóptero Rolls-Royce Allison M250**, con **420 hp (unos 426 CV)** declarados, y solo ha recorrido **24 millas (39 km)**.
-- Cuando lo miramos, la puja iba por **136.000 $**. MTT vende la 25th Anniversary Edition nueva por **275.000 $**.
+- Una semana antes la puja iba por 136.000 $. Los 275.000 $ finales coinciden con lo que MTT pide por la 25th Anniversary Edition nueva.
 
 </div>
 
@@ -31,6 +31,10 @@ Esta 420GT se fabricó como pieza única para acompañar a un **Ford GT de 2022*
 - Escape doble de titanio, luces LED e instrumentación táctil
 
 El cuentakilómetros marca **24 millas (39 km)**. Según Bring a Trailer, la vende un concesionario oficial de MTT, y la subasta termina el 16 de diciembre. El transporte corre a cargo del comprador.
+
+## Actualización: vendida por 275.000 $
+
+La subasta cerró el **miércoles 16 de diciembre de 2026**. Motorbiscuit cuenta que la moto se vendió por **275.000 $** tras **42 pujas** y más de 32.000 visitas, a través de un concesionario oficial de MTT en Auburn Hills (Michigan). Es más o menos el doble de los 136.000 $ que se pujaban una semana antes del final, y lo mismo que pide MTT por una 25th Anniversary Edition nueva.
 
 ## Qué significa para los motoristas
 

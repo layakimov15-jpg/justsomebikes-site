@@ -31,7 +31,7 @@ No llegó por sorpresa. El 30 de octubre de 2026, LiveWire advirtió a los inver
 |---|---|
 | 1. Solicitud | LiveWire pide protección al tribunal mientras vende sus activos. Sigue operando. |
 | 2. Postor de referencia | La oferta de Harley fija el **precio mínimo**. Cualquier otro tiene que superarla. |
-| 3. Subasta | Si llegan ofertas rivales, el tribunal organiza una subasta. |
+| 3. Subasta | Si llegan ofertas rivales, el tribunal organiza una subasta. Motorcycle.com informa de que está prevista para el **28 de enero de 2027**. |
 | 4. Orden de venta | El tribunal aprueba la oferta ganadora. Los activos pasan al comprador. |
 
 <figcaption>Ilustración: resumen de JSB del proceso de venta descrito en la solicitud de LiveWire. El calendario depende de la aprobación del tribunal.</figcaption>

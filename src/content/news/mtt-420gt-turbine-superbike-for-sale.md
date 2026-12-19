@@ -1,7 +1,7 @@
 ---
-title: "A 420 hp Helicopter-Engined Superbike Is Up for Auction, and It Has Done Just 24 Miles"
-seo_title: "MTT 420GT Turbine Superbike for Sale: 420 hp, 24 Miles"
-description: "A one-off MTT 420GT 25th Anniversary Edition, powered by a Rolls-Royce Allison M250 helicopter turbine, is on Bring a Trailer until 16 December."
+title: "Sold: the 420 hp Helicopter-Engined Superbike With 24 Miles Went for $275,000"
+seo_title: "MTT 420GT Turbine Superbike Sold for $275,000 on Bring a Trailer"
+description: "The one-off MTT 420GT 25th Anniversary Edition, powered by a Rolls-Royce Allison M250 helicopter turbine, sold for $275,000 on Bring a Trailer on 16 December."
 date: 2026-12-12T12:00:00Z
 brand: MTT
 tags: [crazy-tech, mtt, turbine, auction, superbike]
@@ -14,21 +14,22 @@ sources:
   - { name: "Visordown: MTT 420GT superbike with a Rolls-Royce M250 helicopter engine goes up for sale", url: "https://www.visordown.com/news/mtt-420gt-superbike-rolls-royce-m250-helicopters-jet-engine-goes-sale" }
   - { name: "Bring a Trailer: 2025 MTT 420GT 25th Anniversary Edition (Lot #278,774)", url: "https://bringatrailer.com/listing/2025-mtt-420gt/" }
   - { name: "Marine Turbine Technologies: turbine motorcycles", url: "https://www.marineturbine.com/motorcycles/" }
+  - { name: "Motorbiscuit: 24-mile turbine superbike sold on Bring a Trailer ($275,000)", url: "https://www.motorbiscuit.com/a-24-mile-turbine-superbike-built-to-match-a-ford-gt-just-sold-on-bring-a-trailer/" }
   - { name: "Return of the Cafe Racers: A 420-hp gas turbine superbike listed on Bring a Trailer", url: "https://www.returnofthecaferacers.com/for-sale/a-420-hp-gas-turbine-superbike-listed-on-bring-a-trailer/" }
-es_title: "Una superbike con motor de helicóptero y 426 CV sale a subasta, y solo tiene 39 km"
+es_title: "Vendida: la superbike con motor de helicóptero y 39 km se va por 275.000 $"
 es_summary:
-  - "Una MTT 420GT 25th Anniversary Edition única, con turbina Rolls-Royce Allison M250, está a subasta en Bring a Trailer hasta el 16 de diciembre."
+  - "La MTT 420GT 25th Anniversary Edition única, con turbina Rolls-Royce Allison M250, se vendió por 275.000 $ en Bring a Trailer el 16 de diciembre."
   - "420 hp (unos 426 CV) declarados, caja de dos velocidades y solo 24 millas (39 km)."
-  - "La puja iba por 136.000 $; MTT vende la edición aniversario nueva por 275.000 $."
+  - "Precio final: 275.000 $ tras 42 pujas, justo lo que cuesta nueva según MTT."
 ---
 
 <div class="tldr hud">
 
 **The 3-second version**
 
-- A one-off **MTT 420GT 25th Anniversary Edition** is up for auction on Bring a Trailer until **16 December**.
+- **UPDATE 19 Dec: SOLD for $275,000.** The one-off **MTT 420GT 25th Anniversary Edition** sold on Bring a Trailer on **16 December** after **42 bids** (Motorbiscuit).
 - It runs a **Rolls-Royce Allison M250 helicopter turbine**, rated at **420 shaft hp**, and has covered just **24 miles**.
-- The bid stood at **$136,000** when we checked. MTT lists the new 25th Anniversary Edition at **$275,000**.
+- The bid stood at $136,000 a week earlier. The final $275,000 matches what MTT lists the new 25th Anniversary Edition at.
 
 </div>
 
@@ -48,6 +49,10 @@ This 420GT was built as a one-off to go with a **2022 Ford GT**. It wears the sa
 - Titanium dual exhaust, LED lights and touchscreen instruments
 
 It shows **24 miles** on the odometer. Bring a Trailer says an authorised MTT dealer is selling it, and the auction ends on 16 December. Shipping is the buyer's job.
+
+## Update: sold for $275,000
+
+The auction closed on **Wednesday 16 December 2026**. Motorbiscuit reports the bike sold for **$275,000** after **42 bids** and more than 32,000 views, from an authorised MTT dealer in Auburn Hills, Michigan. That's about double the $136,000 bid a week before the end, and the same as MTT's price for a new 25th Anniversary Edition.
 
 ## What it means for riders
 
