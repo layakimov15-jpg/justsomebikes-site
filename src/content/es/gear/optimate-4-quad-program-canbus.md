@@ -40,12 +40,12 @@ El TM631 tiene **cuatro programas de carga**. Dos se conectan directamente a la 
 <div class="product">
   <img src="/img/optimate-4-quad-program-canbus/charger.webp" alt="Cargador de batería OptiMate 4 Quad Program TM631">
   <div class="pbody">
-    <span class="pnum">Elección del partner · motos con CAN-bus</span>
+    <span class="pnum">Nuestra elección · motos con CAN-bus</span>
     <h3>OptiMate 4 Quad Program (TM631)</h3>
     <p><strong>Por qué está aquí:</strong> es un cargador, comprobador y mantenedor de 9 pasos y 1,25 A que funciona con plomo y con litio, y carga a través de la toma en las BMW con CAN-bus, así que no tienes que quitar el asiento para llegar a la batería.</p>
     <p><strong>Para quién es:</strong> primero para quien tiene una BMW. TecMate dice que los programas de toma están pensados para motos BMW, Ducati y Triumph con toma DIN/CAN-bus. Cualquier moto de 12 V puede usarlo conectado directamente.</p>
     <p><strong>Pegas:</strong> el <strong>adaptador DIN (O-19) se vende aparte</strong>. Con 1,25 A está hecho para baterías de moto (carga 4–30 Ah, mantiene hasta 60 Ah), no para cargar rápido una batería de coche. La versión de EE. UU. lleva enchufe tipo A.</p>
-    <a class="cta" href="https://tecmate-us.com/products/optimate-4-quad-program" rel="sponsored noopener" target="_blank">Haz clic aquí → míralo en TecMate USA<small>Abre tecmate-us.com · colaboración pagada</small></a>
+    <a class="cta" href="https://tecmate-us.com/products/optimate-4-quad-program" rel="noopener" target="_blank">Haz clic aquí → míralo en TecMate USA<small>Abre tecmate-us.com</small></a>
     <p class="pmeta">Foto: TecMate USA</p>
   </div>
 </div>

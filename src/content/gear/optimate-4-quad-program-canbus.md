@@ -4,12 +4,11 @@ seo_title: "OptiMate 4 Quad Program: Charging CAN-bus BMWs"
 description: "On CAN-bus bikes a computer decides if the socket is live. Why a basic charger gets cut off, how the OptiMate 4 Quad Program gets around it, and the 2-minute setup."
 date: 2026-12-22T20:30:00Z
 brand: OptiMate
-tags: [battery, winter-storage, can-bus, bmw, partner-feature]
+tags: [battery, winter-storage, can-bus, bmw]
 hero: /img/optimate-4-quad-program-canbus/hero.webp
 hero_credit: "Photo: TecMate USA · OptiMate 4 Quad Program (TM631) with the included leads and hook"
 hero_source: "https://tecmate-us.com/products/optimate-4-quad-program"
 hero_alt: "OptiMate 4 Quad Program TM631 charger with its leads, clips and handlebar hook"
-sponsor: "TecMate USA"
 featured_until: 2026-12-29T22:00:00Z
 sources:
   - { name: "TecMate USA: OptiMate 4 Quad Program (TM631) product page", url: "https://tecmate-us.com/products/optimate-4-quad-program" }
@@ -57,12 +56,12 @@ The TM631 has **four charging programs**. Two connect straight to the battery. T
 <div class="product">
   <img src="/img/optimate-4-quad-program-canbus/charger.webp" alt="OptiMate 4 Quad Program TM631 battery charger">
   <div class="pbody">
-    <span class="pnum">Partner pick · CAN-bus bikes</span>
+    <span class="pnum">Our pick · CAN-bus bikes</span>
     <h3>OptiMate 4 Quad Program (TM631)</h3>
     <p><strong>Why it's in:</strong> it's a 9-step, 1.25 A charger, tester and maintainer that works with both lead-acid and lithium, and it charges through the socket on CAN-bus BMWs, so you don't need to take the seat off to reach the battery.</p>
     <p><strong>Who it's for:</strong> BMW riders first. TecMate says the socket programs are aimed at BMW, Ducati and Triumph riders whose bikes have a DIN/CAN-bus socket. Any 12 V bike can use it connected directly.</p>
     <p><strong>Drawbacks:</strong> the <strong>DIN adapter (O-19) is sold separately</strong>. At 1.25 A it's made for bike-size batteries (charging 4–30 Ah, maintaining up to 60 Ah), not for quickly charging a car battery. The US version has a Type A plug.</p>
-    <a class="cta" href="https://tecmate-us.com/products/optimate-4-quad-program" rel="sponsored noopener" target="_blank">Click here → see it at TecMate USA<small>Opens tecmate-us.com · paid partnership</small></a>
+    <a class="cta" href="https://tecmate-us.com/products/optimate-4-quad-program" rel="noopener" target="_blank">Click here → see it at TecMate USA<small>Opens tecmate-us.com</small></a>
     <p class="pmeta">Photo: TecMate USA</p>
   </div>
 </div>

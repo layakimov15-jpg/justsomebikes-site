@@ -14,7 +14,7 @@ const t = (e: any) => (e.data.updated ?? e.data.date).valueOf();
 const byDate = (a: any, b: any) => t(b) - t(a);
 news.sort(byDate);
 const all = [...news, ...explained, ...gear, ...guides].sort(byDate);
-// A paid partner feature with featured_until in the future leads; then the hottest/newest news story.
+// An article with featured_until in the future leads; then the hottest/newest news story.
 const now = Date.now();
 const featured = [...gear, ...explained, ...news].find((e) => e.data.featured_until && e.data.featured_until.valueOf() > now);
 const lead = featured ?? news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
@@ -47,7 +47,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       <a class="lead" href={lead.href}>
         {lead.data.hero && <img src={lead.data.hero} alt={lead.data.hero_alt ?? ''} width="1600" height="900" fetchpriority="high" />}
         <div class="ov">
-          <span class={`cat ${lead.kind === 'news' && !featured ? 'red' : ''}`}>{featured ? `Partner feature · #ad` : lead.kind === 'news' ? '🔥 Top story' : label[lead.kind]}</span>
+          <span class={`cat ${lead.kind === 'news' && !featured ? 'red' : ''}`}>{featured ? label[lead.kind] : lead.kind === 'news' ? '🔥 Top story' : label[lead.kind]}</span>
           <h2>{lead.data.title}</h2>
           <p>{lead.data.description}</p>
           <span class="readmore">Read the full story</span>
