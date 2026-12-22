@@ -3,7 +3,6 @@ title: "LiveWire Is Bankrupt. If You Own One, Here's What Changes Today"
 seo_title: "LiveWire Bankruptcy: What It Means for Owners"
 description: "LiveWire filed Chapter 11 on 9 Dec 2026. Your bike still works, the company keeps operating, and warranty cover would be capped at $10M if Harley's bid wins."
 date: 2026-12-10T20:00:00Z
-hot: true
 brand: LiveWire
 tags: [electric, business, harley-davidson, bankruptcy, charging]
 hero: /img/livewire-chapter-11/photo.webp

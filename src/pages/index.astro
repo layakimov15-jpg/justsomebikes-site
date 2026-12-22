@@ -14,8 +14,12 @@ const t = (e: any) => (e.data.updated ?? e.data.date).valueOf();
 const byDate = (a: any, b: any) => t(b) - t(a);
 news.sort(byDate);
 const all = [...news, ...explained, ...gear, ...guides].sort(byDate);
-// Hottest on top: newest news story leads; fall back to the pinned explainer.
-const lead = news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
+// A paid partner feature with featured_until in the future leads; then the hottest/newest news story.
+const now = Date.now();
+const featured = [...gear, ...explained, ...news].find((e) => e.data.featured_until && e.data.featured_until.valueOf() > now);
+const lead = featured ?? news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
+// Bike news block skips the lead story only when a news story is the lead.
+const nb = featured ? news : news.slice(1);
 const latest = all.filter((e) => e.href !== lead.href).slice(0, 6);
 const label: Record<string, string> = { news: 'News', explained: 'Explained', gear: 'Gear', guides: 'Guide' };
 const TRENDING = ['kawasaki-ninja-7-hybrid', 'ducati-v4-cylinder-deactivation', 'livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser'];
@@ -35,7 +39,7 @@ const site = Astro.site!.toString().replace(/\/$/, '');
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${site}/`, inLanguage: ['en', 'es'], publisher: { '@id': `${site}/#org` } };
 ---
 <Base title={SITE.name} description="JSB Media: motorcycle news, crazy rider tech explained, new bikes and gear picks. Real numbers, real sources, every day. English and Spanish." image="/og/home.jpg" ogSize={[1200, 630]} jsonld={jsonld} preloadImage={lead.data.hero}>
-  {lead.kind === 'news' && (
+  {lead.kind === 'news' && !featured && (
     <a class="breaking" href={lead.href}><span class="bt">Breaking</span><span class="bh">{lead.data.title}</span></a>
   )}
   <div class="wrap">
@@ -43,7 +47,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       <a class="lead" href={lead.href}>
         {lead.data.hero && <img src={lead.data.hero} alt={lead.data.hero_alt ?? ''} width="1600" height="900" fetchpriority="high" />}
         <div class="ov">
-          <span class={`cat ${lead.kind === 'news' ? 'red' : ''}`}>{lead.kind === 'news' ? '🔥 Top story' : label[lead.kind]}</span>
+          <span class={`cat ${lead.kind === 'news' && !featured ? 'red' : ''}`}>{featured ? `Partner feature · #ad` : lead.kind === 'news' ? '🔥 Top story' : label[lead.kind]}</span>
           <h2>{lead.data.title}</h2>
           <p>{lead.data.description}</p>
           <span class="readmore">Read the full story</span>
@@ -65,12 +69,12 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   </div></section>
   <div class="wrap">
 
-    {news.length > 1 && (
+    {nb.length > 0 && (
       <>
         <div class="section-head"><h2>Bike news</h2><a class="label" href="/news/">All news →</a></div>
         <div class="block">
-          <Card href={news[1].href} title={news[1].data.title} description={news[1].data.description} hero={news[1].data.hero} kicker="News" date={news[1].data.date} />
-          <div class="side">{news.slice(2, 6).map((e) => (
+          <Card href={nb[0].href} title={nb[0].data.title} description={nb[0].data.description} hero={nb[0].data.hero} kicker="News" date={nb[0].data.date} />
+          <div class="side">{nb.slice(1, 5).map((e) => (
             <a class="hcard" href={e.href}>{e.data.hero && <img src={e.data.hero} alt="" loading="lazy" />}<div><span class="cat">News</span><b>{e.data.title}</b><span class="readmore" style="font-size:16px">Read more</span></div></a>
           ))}</div>
         </div>

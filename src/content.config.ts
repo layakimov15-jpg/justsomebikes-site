@@ -24,6 +24,9 @@ const base = z.object({
   draft: z.boolean().default(false),
   pick: z.object({ name: z.string(), url: z.string(), img: z.string().optional(), why: z.string() }).optional(),
   hot: z.boolean().optional(),
+  // Paid partner name: shows a #ad paid-partnership notice. featured_until pins it as homepage lead until that date.
+  sponsor: z.string().optional(),
+  featured_until: z.coerce.date().optional(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
 });
 

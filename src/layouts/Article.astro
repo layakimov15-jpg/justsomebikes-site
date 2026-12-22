@@ -84,6 +84,9 @@ const shareText = encodeURIComponent(d.title);
         <span>{L10N.by}</span>
         {esHref ? <a class="langsw" href={esHref} hreflang="es">🇪🇸 Leer en español</a> : enHref ? <a class="langsw" href={enHref} hreflang="en">🇬🇧 Read in English</a> : d.es_summary.length > 0 && <a href="#es">🇪🇸 Resumen en español ↓</a>}
       </div>
+      {d.sponsor && (
+        <p class="notice"><span class="label">#ad</span> {ES ? <><strong>Colaboración pagada con {d.sponsor}.</strong> {d.sponsor} pagó este artículo y revisó la precisión técnica. Las explicaciones, los pasos y las pegas son nuestros.</> : <><strong>Paid partnership with {d.sponsor}.</strong> {d.sponsor} paid for this feature and checked it for technical accuracy. The explanations, the setup steps and the drawbacks are ours.</>}</p>
+      )}
       {d.affiliate && (
         <p class="notice"><span class="label">#ad</span> {L10N.ad}</p>
       )}
