@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE, SECTIONS } from '../site';
 import { getCollection } from 'astro:content';
+import Holiday from '../components/Holiday.astro';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const ogImage = new URL(image + ogV, Astro.site);
 const base = seoTitle ?? title;
 const fullTitle = title === SITE.name ? `${SITE.name}: Motorcycle Tech, News & Gear Explained` : base.length > 52 ? base : `${base} | JSB`;
 const path = Astro.url.pathname;
+const _n = new Date(); const XMAS = _n.getUTCMonth() === 11 || (_n.getUTCMonth() === 0 && _n.getUTCDate() <= 6);
 const site = Astro.site!.toString().replace(/\/$/, '');
 
 // Site-wide structured data: Organization + WebSite
@@ -102,12 +104,12 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <!-- Cloudflare Web Analytics (cookie-less): enable in the Cloudflare dashboard (Web Analytics) — no code change needed on Workers. -->
 </head>
-<body>
+<body class={XMAS ? 'xmas' : undefined}>
   <a class="skip" href="#main">{U.skip}</a>
-  <div class="strip"><span class="hide-m">{U.strip}</span><a href={SITE.instagram} rel="noopener">{U.follow}</a> · <a href={U.other[0]}>{U.other[1]}</a></div>
+  <div class="strip"><span class="hide-m">{XMAS ? (ES ? '🎄 Felices fiestas de JSB Media · Rueda con cabeza y nos vemos en 2027 · ' : '🎄 Happy holidays from JSB Media · Ride safe, see you in 2027 · ') : U.strip}</span><a href={SITE.instagram} rel="noopener">{U.follow}</a> · <a href={U.other[0]}>{U.other[1]}</a></div>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href={ES ? "/es/" : "/"} aria-label="JUSTSOMEBIKES home"><img src="/img/logo-badge.png" alt="" width="44" height="44" /><span>JUST<b>SOME</b>BIKES</span></a>
+      <a class="logo" href={ES ? "/es/" : "/"} aria-label="JUSTSOMEBIKES home"><span class="xm-hatwrap">{XMAS && <Fragment set:html={`<svg class="xm-hat xm-only" viewBox="0 0 64 52" width="34" height="28" aria-hidden="true"><path d="M8 40 C14 18 30 4 50 8 C58 10 60 20 56 30 L54 40 Z" fill="#d81f2a"/><path d="M50 8 C58 10 60 20 56 30" fill="none" stroke="#a5121b" stroke-width="3"/><rect x="2" y="36" width="56" height="12" rx="6" fill="#fff"/><circle cx="56" cy="32" r="6.5" fill="#fff"/></svg>`} />}<img src="/img/logo-badge.png" alt="" width="44" height="44" /></span><span>JUST<b>SOME</b>BIKES</span></a>
       <nav class="nav" aria-label="Main">
         {NAV.map((s) => <a href={s.href} aria-current={path === s.href || (s.href !== "/" && s.href !== "/es/" && path.startsWith(s.href)) ? 'page' : undefined}>{s.label}</a>)}
       </nav>
@@ -117,9 +119,10 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
       </button>
     </div>
   </header>
+  {XMAS && <Holiday es={ES} />}
   {tick.length > 0 && (
     <div class="ticker" aria-label="Latest stories">
-      <span class="ticker-tag">{U.latest}</span>
+      <span class="ticker-tag">{XMAS ? '🎁 ' : ''}{U.latest}</span>
       <div class="ticker-track"><div class="ticker-move">
         {[...tick, ...tick].map((x, i) => <a href={x.href} tabindex={i >= tick.length ? -1 : undefined} aria-hidden={i >= tick.length ? 'true' : undefined}>{x.t}</a>)}
       </div></div>
@@ -148,8 +151,13 @@ const U = ES ? { skip: 'Saltar al contenido', strip: '🏍️ JSB Media · Notic
           <div><a href="/rss.xml">RSS</a></div>
         </div>
       </div>
+      {XMAS && (
+        <div class="xm-road xm-only" aria-hidden="true">
+          <svg class="xm-rider" viewBox="0 0 170 70" width="170" height="70"><g fill="none" stroke="#ffcc00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="54" r="13"/><circle cx="112" cy="54" r="13"/><path d="M30 54 L54 34 L88 34 L112 54 M54 34 L64 20 L76 20 M88 34 L98 22 L106 22"/></g><path d="M66 32 L74 14 L84 14 L86 32 Z" fill="#f4f4f6"/><circle cx="80" cy="9" r="6" fill="#f4f4f6"/><path d="M74 5 L86 5 L82 -4 Z" fill="#d81f2a"/><circle cx="82" cy="-4" r="2.2" fill="#fff"/><path d="M120 46 L170 46" stroke="#8a6a3a" stroke-width="3"/><path d="M128 44 L146 12 L164 44 Z" fill="#1f8a4c"/><path d="M134 34 L158 34 M138 24 L154 24" stroke="#ffcc00" stroke-width="2" stroke-dasharray="2 4"/><circle cx="146" cy="10" r="3.4" fill="#ffcc00"/></svg>
+        </div>
+      )}
       <p style="margin-top:28px">{U.note}</p>
-      <p>© {new Date().getFullYear()} {SITE.name}</p>
+      <p>© {new Date().getFullYear()} {SITE.name}{XMAS && <span class="xm-only"> · {ES ? 'Felices fiestas y rueda seguro este invierno 🎄' : 'Happy holidays, ride safe this winter 🎄'}</span>}</p>
     </div>
   </footer>
   <div class="sx" id="sx" role="dialog" aria-modal="true" aria-label="Search JSB">

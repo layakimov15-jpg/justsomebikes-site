@@ -58,3 +58,7 @@ Examples in our voice:
 - [ ] Paid partners have "#ad" plus the extra-commission line
 - [ ] EN and ES versions both exist
 - [ ] Checked at phone width
+
+## Holiday theme (added 24 Dec 2026)
+- Base.astro + components/Holiday.astro + CSS block "Holiday theme" in global.css. On between 1 Dec and 6 Jan only (checked at build and in the browser, so it switches off by itself on 7 Jan). Snow can be turned off by visitors and respects reduced-motion.
+- Homepage holiday banner (EN + ES) with New Year countdown and holiday links lives in index.astro / es/index.astro (`XMAS &&` blocks).

@@ -1,0 +1,51 @@
+---
+// Holiday extras: snow, lights, footer rider, snow toggle. Rendered only between 1 Dec and 6 Jan
+// (checked at build time AND in the browser, so it switches off by itself on 7 Jan even without a new deploy).
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+---
+<div class="xm-lights" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <i style={`--d:${(i % 7) * 0.23}s`}></i>)}</div>
+<canvas id="xm-snow" aria-hidden="true"></canvas>
+<button class="xm-toggle" type="button" id="xm-toggle" aria-pressed="true" title={es ? 'Nieve sí/no' : 'Snow on/off'}>❄<span>{es ? 'Nieve' : 'Snow'}</span></button>
+<script is:inline>
+(function () {
+  var b = document.body, now = new Date(), m = now.getMonth(), d = now.getDate();
+  var on = m === 11 || (m === 0 && d <= 6);
+  if (!on) { b.classList.remove('xmas'); document.querySelectorAll('.xm-only').forEach(function (e) { e.remove(); }); return; }
+  var cv = document.getElementById('xm-snow'), ctx = cv.getContext('2d'), tg = document.getElementById('xm-toggle');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, flakes = [], W, H, run = false, raf = 0;
+  var pref = null; try { pref = localStorage.getItem('jsb-snow'); } catch (e) {}
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  function make(n) { flakes = []; for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, s: Math.random() * .7 + .35, w: Math.random() * 6.28 }); }
+  function frame() {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(214,226,242,.9)'; ctx.beginPath();
+    for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.s; f.w += .012; f.x += Math.sin(f.w) * .35;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283); }
+    ctx.fill(); if (run) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (run || still) return; run = true; cv.style.display = 'block'; frame(); }
+  function stop() { run = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
+  size(); make(innerWidth < 700 ? 34 : 80);
+  addEventListener('resize', function () { size(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { run = false; cancelAnimationFrame(raf); } else if (tg.getAttribute('aria-pressed') === 'true') start(); });
+  function set(v) { tg.setAttribute('aria-pressed', v ? 'true' : 'false'); v ? start() : stop(); try { localStorage.setItem('jsb-snow', v ? '1' : '0'); } catch (e) {} }
+  if (still) tg.style.display = 'none'; else set(pref !== '0');
+  tg.addEventListener('click', function () { set(tg.getAttribute('aria-pressed') !== 'true'); });
+  function later() {
+  // Easter egg: tap the Santa hat for a snow burst
+  document.querySelectorAll('.xm-hat').forEach(function (h) { h.addEventListener('click', function (e) {
+    e.preventDefault(); if (still) return; set(true);
+    for (var i = 0; i < 60; i++) flakes.push({ x: e.clientX + (Math.random() - .5) * 60, y: e.clientY, r: Math.random() * 2.6 + .8, s: Math.random() * 2 + .8, w: Math.random() * 6.28 });
+    setTimeout(function () { flakes.length = Math.min(flakes.length, innerWidth < 700 ? 34 : 80); }, 6000);
+  }); });
+  // New Year countdown (homepage banner)
+  var cd = document.querySelectorAll('[data-ny]');
+  if (cd.length) { var ny = new Date(now.getFullYear() + (m === 11 ? 1 : 0), 0, 1).getTime();
+    var tick = function () { var t = Math.max(0, ny - Date.now()), s = Math.floor(t / 1000);
+      var v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+      cd.forEach(function (c) { c.querySelectorAll('b').forEach(function (x, i) { x.textContent = String(v[i]).padStart(2, '0'); }); if (t === 0) c.classList.add('done'); }); };
+    tick(); setInterval(tick, 1000); }
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', later) : later();
+})();
+</script>

@@ -9,7 +9,7 @@ hero: /img/optimate-4-quad-program-canbus/hero.webp
 hero_credit: "Photo: TecMate USA · OptiMate 4 Quad Program (TM631) with the included leads and hook"
 hero_source: "https://tecmate-us.com/products/optimate-4-quad-program"
 hero_alt: "OptiMate 4 Quad Program TM631 charger with its leads, clips and handlebar hook"
-featured_until: 2026-12-29T22:00:00Z
+featured_until: 2027-01-02T22:00:00Z
 sources:
   - { name: "TecMate USA: OptiMate 4 Quad Program (TM631) product page", url: "https://tecmate-us.com/products/optimate-4-quad-program" }
   - { name: "OptiMate: CAN-bus edition notes", url: "https://optimate1.com/" }

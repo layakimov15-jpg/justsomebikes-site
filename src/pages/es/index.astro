@@ -12,6 +12,8 @@ for (const es of await getCollection('es')) {
 }
 items.sort((a, b) => b.t - a.t);
 const news = items.filter((i) => i.kind === 'news');
+const _m = new Date().getUTCMonth(), _d = new Date().getUTCDate();
+const XMAS = _m === 11 || (_m === 0 && _d <= 6);
 const rest = items.filter((i) => i.kind !== 'news');
 ---
 <Base title="JSB en español: noticias y tecnología de motos" description="Noticias de motos, tecnología para motoristas explicada y guías de equipo, en español. Datos reales y fuentes citadas." lang="es">
@@ -21,6 +23,20 @@ const rest = items.filter((i) => i.kind !== 'news');
       <h1>Noticias de motos en español</h1>
       <p class="dek">Cada artículo de JUSTSOMEBIKES, traducido completo: noticias, tecnología explicada y guías.</p>
     </div>
+    {XMAS && (
+      <section class="xm-band xm-only" aria-label="Fiestas">
+        <h2>🎄 Felices fiestas de JSB</h2>
+        <p>¿La moto aparcada este invierno? Qué leer, regalar y enchufar antes de 2027.</p>
+        <div class="xm-cd" data-ny aria-label="Cuenta atrás para 2027"><div><b>--</b><small>días</small></div><div><b>--</b><small>horas</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>seg</small></div></div>
+        <div class="xm-gifts">
+          <a href="/es/explained/jsb-wrapped-2026/"><span>🏆</span>JSB Wrapped: lo más loco de 2026</a>
+          <a href="/es/gear/christmas-gifts-for-riders/"><span>🎁</span>Regalos de última hora que sí se usan</a>
+          <a href="/es/gear/gifts-that-save-a-ride/"><span>🧰</span>Regalos que pueden salvar una ruta</a>
+          <a href="/es/gear/optimate-4-quad-program-canbus/"><span>🔋</span>¿Moto guardada? Mantén viva la batería</a>
+          <a href="/es/gear/winter-riding-kit/"><span>🧤</span>¿Sigues rodando? El equipo de invierno</a>
+        </div>
+      </section>
+    )}
     {news.length > 0 && <>
       <div class="section-head" id="noticias"><h2>Noticias</h2></div>
       <div class="grid">{news.map((i) => <Card href={i.href} title={i.es.data.title} description={i.es.data.description} hero={i.en.data.hero} kicker={KICK[i.kind]} date={i.en.data.date} />)}</div>

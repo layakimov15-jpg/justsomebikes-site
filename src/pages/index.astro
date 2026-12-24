@@ -16,6 +16,8 @@ news.sort(byDate);
 const all = [...news, ...explained, ...gear, ...guides].sort(byDate);
 // An article with featured_until in the future leads; then the hottest/newest news story.
 const now = Date.now();
+const _m = new Date().getUTCMonth(), _d = new Date().getUTCDate();
+const XMAS = _m === 11 || (_m === 0 && _d <= 6);
 const featured = [...gear, ...explained, ...news].find((e) => e.data.featured_until && e.data.featured_until.valueOf() > now);
 const lead = featured ?? news.find((e) => e.data.hot) ?? news[0] ?? explained.find((e) => e.id === 'livewire-chapter-11') ?? all[0];
 // Bike news block skips the lead story only when a news story is the lead.
@@ -24,7 +26,7 @@ const latest = all.filter((e) => e.href !== lead.href).slice(0, 6);
 const label: Record<string, string> = { news: 'News', explained: 'Explained', gear: 'Gear', guides: 'Guide' };
 const TRENDING = ['kawasaki-ninja-7-hybrid', 'ducati-v4-cylinder-deactivation', 'livewire-chapter-11', 'honda-sensing-ride', 'shoei-gt-air-3-smart', 'buell-super-cruiser'];
 const trending = TRENDING.map((id) => explained.find((e) => e.id === id)).filter(Boolean);
-const short = (s: string) => s.split(':')[0].replace(/ Explained$/, '');
+const short = (s: string) => s.split(':')[0].replace(/ Explained$/, '').replace(/[,;]\s*$/, '');
 const A = 'https://www.amazon.com/s?tag=lachezaryakim-20&k=';
 const W = '/img/winter-riding-kit/';
 const SHOP = [
@@ -61,6 +63,20 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         <p style="margin-top:14px"><a class="btn" href="/news/">All news →</a></p>
       </aside>
     </div>
+    {XMAS && (
+      <section class="xm-band xm-only" aria-label="Holiday picks">
+        <h2>🎄 Happy holidays from JSB</h2>
+        <p>Bike parked for winter? Here's what to read, gift and plug in before 2027.</p>
+        <div class="xm-cd" data-ny aria-label="Countdown to 2027"><div><b>--</b><small>days</small></div><div><b>--</b><small>hours</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>sec</small></div></div>
+        <div class="xm-gifts">
+          <a href="/explained/jsb-wrapped-2026/"><span>🏆</span>JSB Wrapped: 2026's wildest bike tech</a>
+          <a href="/gear/christmas-gifts-for-riders/"><span>🎁</span>Last-minute gifts riders actually use</a>
+          <a href="/gear/gifts-that-save-a-ride/"><span>🧰</span>Gifts that can save a ride</a>
+          <a href="/gear/optimate-4-quad-program-canbus/"><span>🔋</span>Bike stored? Keep the battery alive</a>
+          <a href="/gear/winter-riding-kit/"><span>🧤</span>Still riding? The winter kit</a>
+        </div>
+      </section>
+    )}
 
   </div>
   <section class="band-dark"><div class="wrap">
