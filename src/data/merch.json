@@ -1,5 +1,126 @@
 [
  {
+  "name": "Smile, Cager Tee",
+  "slug": "smile-cager-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/smile-cager-tee.webp",
+  "desc": "Smile, cager. You're on my helmet cam. Printed on the back, so the car behind you can read it. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Smile, Cager Hoodie",
+  "slug": "smile-cager-hoodie",
+  "price": 45.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/smile-cager-hoodie.webp",
+  "desc": "Smile, cager. You're on my helmet cam. Big back print on a premium heavyweight hoodie.",
+  "line": "sassy"
+ },
+ {
+  "name": "Sorry For What I Said Tee",
+  "slug": "sorry-for-what-i-said-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/sorry-for-what-i-said-tee.webp",
+  "desc": "Sorry for what I said when you cut me off. (I am not sorry.) Back print, heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Sorry For What I Said Mug",
+  "slug": "sorry-for-what-i-said-mug",
+  "price": 9.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/sorry-for-what-i-said-mug.webp",
+  "desc": "Sorry for what I said when you cut me off. (I am not sorry.) Glossy white mug, printed both sides.",
+  "line": "sassy"
+ },
+ {
+  "name": "I'm Not Speeding Tee",
+  "slug": "im-not-speeding-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/im-not-speeding-tee.webp",
+  "desc": "I'm not speeding. I'm qualifying. P1 or nothing. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Red Flag: Doesn't Ride Tee",
+  "slug": "red-flag-doesnt-ride-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/red-flag-doesnt-ride-tee.webp",
+  "desc": "Red flag: doesn't ride. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Cagers Gonna Cage Tee",
+  "slug": "cagers-gonna-cage-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/cagers-gonna-cage-tee.webp",
+  "desc": "Cagers gonna cage. Back print, heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Loud Pipes Save Nothing Tee",
+  "slug": "loud-pipes-save-nothing-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/loud-pipes-save-nothing-tee.webp",
+  "desc": "Loud pipes save nothing. Skill does. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Yes, It's Cold Hoodie",
+  "slug": "yes-its-cold-hoodie",
+  "price": 45.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/yes-its-cold-hoodie.webp",
+  "desc": "Yes, it's cold. No, I'm not taking the car. Premium heavyweight hoodie.",
+  "line": "sassy"
+ },
+ {
+  "name": "Yes, It's Cold Tee",
+  "slug": "yes-its-cold-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/yes-its-cold-tee.webp",
+  "desc": "Yes, it's cold. No, I'm not taking the car. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
+  "name": "Don't Touch The Bike Tee",
+  "slug": "dont-touch-the-bike-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/dont-touch-the-bike-tee.webp",
+  "desc": "Don't touch the bike. Not even for a photo. Heavyweight garment-dyed tee.",
+  "line": "sassy"
+ },
+ {
   "name": "No Radar. Just Vibes. Tee",
   "slug": "no-radar-just-vibes-tee-2",
   "price": 25.99,

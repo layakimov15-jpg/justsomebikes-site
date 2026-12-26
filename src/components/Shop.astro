@@ -9,8 +9,8 @@ const SHOP = 'https://justsomebikes-shop.fourthwall.com';
 const CODE = 'JSB2027';
 const by = Object.fromEntries(merch.map((m) => [m.slug, m]));
 const fmt = (n: number) => `$${n.toFixed(2)}`;
-const L = es ? { t: 'Tienda JSB', d: 'Merch oficial de JUSTSOMEBIKES: camisetas, sudaderas, gorras, gorros, tazas y pegatinas con el logo JSB. Hecho por encargo, envío internacional.', h: 'La tienda JSB', intro: 'Merch oficial de JUSTSOMEBIKES con nuestro logo de motorista bordado. Cada pieza se fabrica por encargo y se envía a todo el mundo. El pago, el envío y la atención los gestiona nuestro socio Fourthwall.', promo: '🎆 Lanzamiento de Año Nuevo:', use: 'usa el código', off: '10% de descuento', over: 'en pedidos de más de $50.', packs: 'Packs para motoristas', all: 'Logo JSB bordado', fun: 'Humor motero', funsub: 'Diseños originales de JSB para los que entienden la broma. Estampados por delante.', from: 'Desde', buy: 'Comprar →', with: 'con', foot: 'Pago seguro en nuestra tienda Fourthwall. Se fabrica por encargo: revisa la guía de tallas en cada producto.', pn: ['Pack Invierno', 'Pack Inicio', 'Pack Domingo'], pd: ['Sudadera + gorro para las mañanas frías', 'Camiseta, gorra y una pegatina para el casco', 'Sudadera Sunday Service + taza Mood Lighting'] }
-  : { t: 'JSB Shop', d: 'Official JUSTSOMEBIKES merch: tees, hoodies, caps, beanies, mugs and stickers with the JSB rider logo. Made to order, shipped worldwide.', h: 'The JSB Shop', intro: 'Official JUSTSOMEBIKES merch with our rider logo, embroidered. Every piece is made to order and shipped worldwide. Checkout, delivery and support are handled by our shop partner, Fourthwall.', promo: '🎆 New Year drop:', use: 'use code', off: '10% off', over: 'orders over $50.', packs: 'Rider packs', all: 'Embroidered JSB logo', fun: 'Rider humour', funsub: 'Original JSB designs for riders who get the joke. Printed front.', from: 'From', buy: 'Buy now →', with: 'with', foot: "Secure checkout on our Fourthwall shop. Made to order, so check the size guide on each product page.", pn: ['Winter Pack', 'Starter Pack', 'Sunday Pack'], pd: ['Hoodie + beanie for cold morning rides', 'Tee, cap and a sticker for the helmet', 'Sunday Service hoodie + Mood Lighting mug'] };
+const L = es ? { t: 'Tienda JSB', d: 'Merch oficial de JUSTSOMEBIKES: camisetas, sudaderas, gorras, gorros, tazas y pegatinas con el logo JSB. Hecho por encargo, envío internacional.', h: 'La tienda JSB', intro: 'Merch oficial de JUSTSOMEBIKES con nuestro logo de motorista bordado. Cada pieza se fabrica por encargo y se envía a todo el mundo. El pago, el envío y la atención los gestiona nuestro socio Fourthwall.', promo: '🎆 Lanzamiento de Año Nuevo:', use: 'usa el código', off: '10% de descuento', over: 'en pedidos de más de $50.', packs: 'Packs para motoristas', all: 'Logo JSB bordado', nof: 'Sin filtro', nofsub: 'Para los que se juegan la vida entre coches cada día. Varios llevan el diseño en la espalda, para que lo lea el de atrás.', fun: 'Humor motero', funsub: 'Diseños originales de JSB para los que entienden la broma. Estampados por delante.', from: 'Desde', buy: 'Comprar →', with: 'con', foot: 'Pago seguro en nuestra tienda Fourthwall. Se fabrica por encargo: revisa la guía de tallas en cada producto.', pn: ['Pack Invierno', 'Pack Inicio', 'Pack Domingo'], pd: ['Sudadera + gorro para las mañanas frías', 'Camiseta, gorra y una pegatina para el casco', 'Sudadera Sunday Service + taza Mood Lighting'] }
+  : { t: 'JSB Shop', d: 'Official JUSTSOMEBIKES merch: tees, hoodies, caps, beanies, mugs and stickers with the JSB rider logo. Made to order, shipped worldwide.', h: 'The JSB Shop', intro: 'Official JUSTSOMEBIKES merch with our rider logo, embroidered. Every piece is made to order and shipped worldwide. Checkout, delivery and support are handled by our shop partner, Fourthwall.', promo: '🎆 New Year drop:', use: 'use code', off: '10% off', over: 'orders over $50.', packs: 'Rider packs', all: 'Embroidered JSB logo', nof: 'No filter', nofsub: 'For riders who share the road with people on their phones. Several are printed on the back, so the car behind can read them.', fun: 'Rider humour', funsub: 'Original JSB designs for riders who get the joke. Printed front.', from: 'From', buy: 'Buy now →', with: 'with', foot: "Secure checkout on our Fourthwall shop. Made to order, so check the size guide on each product page.", pn: ['Winter Pack', 'Starter Pack', 'Sunday Pack'], pd: ['Hoodie + beanie for cold morning rides', 'Tee, cap and a sticker for the helmet', 'Sunday Service hoodie + Mood Lighting mug'] };
 const PACKS = [
   { name: 'Winter Pack', items: ['jsb-embroidered-hoodie-black', 'jsb-embroidered-beanie-black'], note: 'Hoodie + beanie for cold morning rides' },
   { name: 'Starter Pack', items: ['jsb-embroidered-tee-black', 'jsb-embroidered-cap-black', 'jsb-logo-sticker'], note: 'Tee, cap and a sticker for the helmet' },
@@ -39,6 +39,22 @@ const PACKS = [
       ))}
     </div>
 
+    <h2 class="shop-h">{L.nof}</h2>
+    <p class="muted" style="margin:-6px 0 14px">{L.nofsub}</p>
+    <div class="shop-grid">
+      {merch.filter((m) => m.line === 'sassy').map((m) => (
+        <a class="shop-item" href={`${SHOP}/products/${m.slug}`} target="_blank" rel="noopener">
+          <div class="shop-img"><img src={m.img} alt={m.name} loading="lazy" width="600" height="800" /></div>
+          <div class="shop-body">
+            <h3>{m.name}</h3>
+            <p class="muted">{m.colors.join(', ')}</p>
+            <p class="shop-price">{L.from} {fmt(m.price)}</p>
+            <span class="shop-btn">{L.buy}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
     <h2 class="shop-h">{L.fun}</h2>
     <p class="muted" style="margin:-6px 0 14px">{L.funsub}</p>
     <div class="shop-grid">
@@ -57,7 +73,7 @@ const PACKS = [
 
     <h2 class="shop-h">{L.all}</h2>
     <div class="shop-grid">
-      {merch.filter((m) => m.line !== 'funny').map((m) => (
+      {merch.filter((m) => m.line === 'logo').map((m) => (
         <a class="shop-item" href={`${SHOP}/products/${m.slug}`} target="_blank" rel="noopener">
           <div class="shop-img"><img src={m.img} alt={m.name} loading="lazy" width="600" height="800" /></div>
           <div class="shop-body">
