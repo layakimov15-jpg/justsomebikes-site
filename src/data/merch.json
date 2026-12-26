@@ -1,5 +1,104 @@
 [
  {
+  "name": "No Radar. Just Vibes. Tee",
+  "slug": "no-radar-just-vibes-tee-2",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/no-radar-just-vibes-tee-2.webp",
+  "desc": "For riders whose only rider aid is confidence. Heavyweight garment-dyed tee, printed front, small JSB badge.",
+  "line": "funny"
+ },
+ {
+  "name": "Objects In Mirror Tee",
+  "slug": "objects-in-mirror-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/objects-in-mirror-tee.webp",
+  "desc": "Objects in mirror are behind me. Heavyweight garment-dyed tee, printed front.",
+  "line": "funny"
+ },
+ {
+  "name": "Objects In Mirror Hoodie",
+  "slug": "objects-in-mirror-hoodie",
+  "price": 45.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/objects-in-mirror-hoodie.webp",
+  "desc": "Objects in mirror are behind me. Premium heavyweight hoodie, printed front.",
+  "line": "funny"
+ },
+ {
+  "name": "Lean Angle: Yes. Tee",
+  "slug": "lean-angle-yes-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/lean-angle-yes-tee.webp",
+  "desc": "How far do you lean? Yes. Heavyweight garment-dyed tee, printed front.",
+  "line": "funny"
+ },
+ {
+  "name": "Sunday Service Tee",
+  "slug": "sunday-service-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/sunday-service-tee.webp",
+  "desc": "Twisties at 9 AM. No excuses. 70s-style sunset print on a heavyweight garment-dyed tee.",
+  "line": "funny"
+ },
+ {
+  "name": "Sunday Service Hoodie",
+  "slug": "sunday-service-hoodie",
+  "price": 45.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/sunday-service-hoodie.webp",
+  "desc": "Twisties at 9 AM. No excuses. 70s-style sunset print on a premium heavyweight hoodie.",
+  "line": "funny"
+ },
+ {
+  "name": "The Weather App Lied Tee",
+  "slug": "the-weather-app-lied-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/the-weather-app-lied-tee.webp",
+  "desc": "0% chance of rain, it said. Heavyweight garment-dyed tee, printed front.",
+  "line": "funny"
+ },
+ {
+  "name": "Mood Lighting Tee",
+  "slug": "mood-lighting-tee",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/mood-lighting-tee.webp",
+  "desc": "Check engine light? Mood lighting. Heavyweight garment-dyed tee, printed front.",
+  "line": "funny"
+ },
+ {
+  "name": "Mood Lighting Mug",
+  "slug": "mood-lighting-mug",
+  "price": 9.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/mood-lighting-mug.webp",
+  "desc": "Check engine light? Mood lighting. Glossy white mug, printed both sides.",
+  "line": "funny"
+ },
+ {
   "name": "JSB Embroidered Tee (Black)",
   "slug": "jsb-embroidered-tee-black",
   "price": 29.99,
@@ -7,7 +106,8 @@
    "Black"
   ],
   "img": "/img/shop/jsb-embroidered-tee-black.webp",
-  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in yellow, centre chest."
+  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in yellow, centre chest.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Tee (White / Mustard)",
@@ -18,7 +118,8 @@
    "Mustard"
   ],
   "img": "/img/shop/jsb-embroidered-tee-white-mustard.webp",
-  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in black, centre chest."
+  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in black, centre chest.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Hoodie (Black)",
@@ -28,7 +129,8 @@
    "Black"
   ],
   "img": "/img/shop/jsb-embroidered-hoodie-black.webp",
-  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in yellow, centre chest."
+  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in yellow, centre chest.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Hoodie (White / Gold)",
@@ -39,7 +141,8 @@
    "Team Gold"
   ],
   "img": "/img/shop/jsb-embroidered-hoodie-white-gold.webp",
-  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in black, centre chest."
+  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in black, centre chest.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Cap (Black)",
@@ -49,7 +152,8 @@
    "Black"
   ],
   "img": "/img/shop/jsb-embroidered-cap-black.webp",
-  "desc": "Mid-profile cap with the JSB rider logo embroidered in yellow on the front."
+  "desc": "Mid-profile cap with the JSB rider logo embroidered in yellow on the front.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Cap (White)",
@@ -59,7 +163,8 @@
    "White"
   ],
   "img": "/img/shop/jsb-embroidered-cap-white.webp",
-  "desc": "Mid-profile cap with the JSB rider logo embroidered in black on the front."
+  "desc": "Mid-profile cap with the JSB rider logo embroidered in black on the front.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Beanie (Black)",
@@ -69,7 +174,8 @@
    "Black"
   ],
   "img": "/img/shop/jsb-embroidered-beanie-black.webp",
-  "desc": "Knit beanie with the JSB rider logo embroidered in yellow."
+  "desc": "Knit beanie with the JSB rider logo embroidered in yellow.",
+  "line": "logo"
  },
  {
   "name": "JSB Embroidered Beanie (White)",
@@ -79,7 +185,8 @@
    "White"
   ],
   "img": "/img/shop/jsb-embroidered-beanie-white.webp",
-  "desc": "Knit beanie with the JSB rider logo embroidered in black."
+  "desc": "Knit beanie with the JSB rider logo embroidered in black.",
+  "line": "logo"
  },
  {
   "name": "JSB Logo Mug",
@@ -89,7 +196,8 @@
    "White"
   ],
   "img": "/img/shop/jsb-logo-mug.webp",
-  "desc": "White glossy mug with the JSB rider logo on both sides."
+  "desc": "White glossy mug with the JSB rider logo on both sides.",
+  "line": "logo"
  },
  {
   "name": "JSB Logo Sticker",
@@ -99,6 +207,7 @@
    "White"
   ],
   "img": "/img/shop/jsb-logo-sticker.webp",
-  "desc": "Kiss-cut sticker with the JSB rider logo in yellow on black."
+  "desc": "Kiss-cut sticker with the JSB rider logo in yellow on black.",
+  "line": "logo"
  }
 ]
