@@ -1,104 +1,104 @@
 [
  {
-  "name": "JSB Logo Tee (Black)",
-  "slug": "jsb-logo-tee-black",
-  "price": 25.99,
+  "name": "JSB Embroidered Tee (Black)",
+  "slug": "jsb-embroidered-tee-black",
+  "price": 29.99,
   "colors": [
    "Black"
   ],
-  "img": "/img/shop/jsb-logo-tee-black.webp",
-  "desc": "Heavyweight garment-dyed tee with the JustSomeBikes rider logo in JSB yellow."
+  "img": "/img/shop/jsb-embroidered-tee-black.webp",
+  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in yellow, centre chest."
  },
  {
-  "name": "JSB Logo Tee (White / Mustard)",
-  "slug": "jsb-logo-tee-white-mustard",
-  "price": 25.99,
+  "name": "JSB Embroidered Tee (White / Mustard)",
+  "slug": "jsb-embroidered-tee-white-mustard",
+  "price": 29.99,
   "colors": [
    "White",
    "Mustard"
   ],
-  "img": "/img/shop/jsb-logo-tee-white-mustard.webp",
-  "desc": "Heavyweight garment-dyed tee with the JustSomeBikes rider logo in black."
+  "img": "/img/shop/jsb-embroidered-tee-white-mustard.webp",
+  "desc": "Heavyweight garment-dyed tee with a small JSB rider logo embroidered in black, centre chest."
  },
  {
-  "name": "JSB Logo Hoodie (Black)",
-  "slug": "jsb-logo-hoodie-black",
-  "price": 45.99,
+  "name": "JSB Embroidered Hoodie (Black)",
+  "slug": "jsb-embroidered-hoodie-black",
+  "price": 50.99,
   "colors": [
    "Black"
   ],
-  "img": "/img/shop/jsb-logo-hoodie-black.webp",
-  "desc": "Premium heavyweight hoodie with the JustSomeBikes rider logo in JSB yellow."
+  "img": "/img/shop/jsb-embroidered-hoodie-black.webp",
+  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in yellow, centre chest."
  },
  {
-  "name": "JSB Logo Hoodie (White / Gold)",
-  "slug": "jsb-logo-hoodie-white-gold",
-  "price": 45.99,
+  "name": "JSB Embroidered Hoodie (White / Gold)",
+  "slug": "jsb-embroidered-hoodie-white-gold",
+  "price": 50.99,
   "colors": [
    "White",
    "Team Gold"
   ],
-  "img": "/img/shop/jsb-logo-hoodie-white-gold.webp",
-  "desc": "Premium heavyweight hoodie with the JustSomeBikes rider logo in black."
+  "img": "/img/shop/jsb-embroidered-hoodie-white-gold.webp",
+  "desc": "Premium heavyweight hoodie with a small JSB rider logo embroidered in black, centre chest."
  },
  {
-  "name": "JSB Cap (Black)",
-  "slug": "jsb-cap-black",
-  "price": 21.99,
+  "name": "JSB Embroidered Cap (Black)",
+  "slug": "jsb-embroidered-cap-black",
+  "price": 19.99,
   "colors": [
    "Black"
   ],
-  "img": "/img/shop/jsb-cap-black.webp",
-  "desc": "Mid-profile cap with the JustSomeBikes logo in JSB yellow."
+  "img": "/img/shop/jsb-embroidered-cap-black.webp",
+  "desc": "Mid-profile cap with the JSB rider logo embroidered in yellow on the front."
  },
  {
-  "name": "JSB Cap (White)",
-  "slug": "jsb-cap-white",
-  "price": 21.99,
+  "name": "JSB Embroidered Cap (White)",
+  "slug": "jsb-embroidered-cap-white",
+  "price": 19.99,
   "colors": [
    "White"
   ],
-  "img": "/img/shop/jsb-cap-white.webp",
-  "desc": "Mid-profile cap with the JustSomeBikes logo in black."
+  "img": "/img/shop/jsb-embroidered-cap-white.webp",
+  "desc": "Mid-profile cap with the JSB rider logo embroidered in black on the front."
  },
  {
-  "name": "JSB Beanie (Black)",
-  "slug": "jsb-beanie-black",
+  "name": "JSB Embroidered Beanie (Black)",
+  "slug": "jsb-embroidered-beanie-black",
   "price": 22.99,
   "colors": [
    "Black"
   ],
-  "img": "/img/shop/jsb-beanie-black.webp",
-  "desc": "Knit beanie with JUSTSOMEBIKES embroidered in JSB yellow."
+  "img": "/img/shop/jsb-embroidered-beanie-black.webp",
+  "desc": "Knit beanie with the JSB rider logo embroidered in yellow."
  },
  {
-  "name": "JSB Beanie (White)",
-  "slug": "jsb-beanie-white",
+  "name": "JSB Embroidered Beanie (White)",
+  "slug": "jsb-embroidered-beanie-white",
   "price": 22.99,
   "colors": [
    "White"
   ],
-  "img": "/img/shop/jsb-beanie-white.webp",
-  "desc": "Knit beanie with JUSTSOMEBIKES embroidered in black."
+  "img": "/img/shop/jsb-embroidered-beanie-white.webp",
+  "desc": "Knit beanie with the JSB rider logo embroidered in black."
  },
  {
-  "name": "JSB Mug",
-  "slug": "jsb-mug",
+  "name": "JSB Logo Mug",
+  "slug": "jsb-logo-mug",
   "price": 9.99,
   "colors": [
    "White"
   ],
-  "img": "/img/shop/jsb-mug.webp",
-  "desc": "White glossy mug with the JustSomeBikes rider logo on both sides."
+  "img": "/img/shop/jsb-logo-mug.webp",
+  "desc": "White glossy mug with the JSB rider logo on both sides."
  },
  {
-  "name": "JSB Sticker",
-  "slug": "jsb-sticker",
+  "name": "JSB Logo Sticker",
+  "slug": "jsb-logo-sticker",
   "price": 3.99,
   "colors": [
    "White"
   ],
-  "img": "/img/shop/jsb-sticker.webp",
-  "desc": "Kiss-cut sticker with the JustSomeBikes logo in yellow on black."
+  "img": "/img/shop/jsb-logo-sticker.webp",
+  "desc": "Kiss-cut sticker with the JSB rider logo in yellow on black."
  }
 ]
