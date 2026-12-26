@@ -1,6 +1,6 @@
 ---
 title: "La moto eléctrica que carga en 10 minutos, y por qué los expertos aún dudan de su batería"
-seo_title: "Verge TS Pro y su batería de estado sólido: carga en 10 minutos y dudas"
+seo_title: "Verge TS Pro: batería de estado sólido, carga en 10 minutos y dudas"
 description: "Verge vende la TS Pro como la primera moto de serie con batería de estado sólido: unos 300 km en 10 minutos. El motor sin buje y por qué los expertos son escépticos."
 hero_alt: "Moto eléctrica Verge TS amarilla con rueda trasera sin buje en un stand"
 ---
