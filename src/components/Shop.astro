@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import merch from '../data/merch.json';
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+// JSB merch, made to order and shipped by Fourthwall (merchant of record: checkout, tax, support).
+// Product data is a snapshot from the Fourthwall Storefront API (src/data/merch.json).
+const SHOP = 'https://justsomebikes-shop.fourthwall.com';
+const CODE = 'JSB2027';
+const by = Object.fromEntries(merch.map((m) => [m.slug, m]));
+const fmt = (n: number) => `$${n.toFixed(2)}`;
+const L = es ? { t: 'Tienda JSB', d: 'Merch oficial de JUSTSOMEBIKES: camisetas, sudaderas, gorras, gorros, tazas y pegatinas con el logo JSB. Hecho por encargo, envío internacional.', h: 'La tienda JSB', intro: 'Merch oficial de JUSTSOMEBIKES con nuestro logo de motorista. Cada pieza se fabrica por encargo y se envía a todo el mundo. El pago, el envío y la atención los gestiona nuestro socio Fourthwall.', promo: '🎆 Lanzamiento de Año Nuevo:', use: 'usa el código', off: '10% de descuento', over: 'en pedidos de más de $50.', packs: 'Packs para motoristas', all: 'Todo el merch', from: 'Desde', buy: 'Comprar →', with: 'con', foot: 'Pago seguro en nuestra tienda Fourthwall. Se fabrica por encargo: revisa la guía de tallas en cada producto.', pn: ['Pack Invierno', 'Pack Inicio', 'Pack Taller'], pd: ['Sudadera + gorro para las mañanas frías', 'Camiseta, gorra y una pegatina para el casco', 'Para el café antes de salir'] }
+  : { t: 'JSB Shop', d: 'Official JUSTSOMEBIKES merch: tees, hoodies, caps, beanies, mugs and stickers with the JSB rider logo. Made to order, shipped worldwide.', h: 'The JSB Shop', intro: 'Official JUSTSOMEBIKES merch with our rider logo. Every piece is made to order and shipped worldwide. Checkout, delivery and support are handled by our shop partner, Fourthwall.', promo: '🎆 New Year drop:', use: 'use code', off: '10% off', over: 'orders over $50.', packs: 'Rider packs', all: 'All merch', from: 'From', buy: 'Buy now →', with: 'with', foot: "Secure checkout on our Fourthwall shop. Made to order, so check the size guide on each product page.", pn: ['Winter Pack', 'Starter Pack', 'Garage Pack'], pd: ['Hoodie + beanie for cold morning rides', 'Tee, cap and a sticker for the helmet', 'For the coffee before the ride'] };
+const PACKS = [
+  { name: 'Winter Pack', items: ['jsb-logo-hoodie-black', 'jsb-beanie-black'], note: 'Hoodie + beanie for cold morning rides' },
+  { name: 'Starter Pack', items: ['jsb-logo-tee-black', 'jsb-cap-black', 'jsb-sticker'], note: 'Tee, cap and a sticker for the helmet' },
+  { name: 'Garage Pack', items: ['jsb-logo-tee-white-mustard', 'jsb-mug', 'jsb-sticker'], note: 'For the coffee before the ride' },
+].map((p, i) => ({ ...p, name: L.pn[i], note: L.pd[i] })).map((p) => { const t = p.items.reduce((s, i) => s + by[i].price, 0); return { ...p, total: t, deal: t >= 50 ? t * 0.9 : null }; });
+---
+<Base title={L.t} description={L.d} lang={es ? "es" : "en"} alternates={{ en: "/shop/", es: "/es/shop/" }}>
+  <div class="wrap">
+    <div class="article-head"><div class="label">JSB</div><h1>{L.h}</h1>
+      <p class="muted" style="max-width:660px">{L.intro}</p>
+    </div>
+
+    <div class="shop-promo">
+      <b>{L.promo}</b> {L.use} <code>{CODE}</code>: <b>{L.off}</b> {L.over}
+    </div>
+
+    <h2 class="shop-h">{L.packs}</h2>
+    <div class="shop-packs">
+      {PACKS.map((p) => (
+        <div class="shop-pack">
+          <h3>{p.name}</h3>
+          <p class="muted">{p.note}</p>
+          <ul>{p.items.map((i) => <li><a href={`${SHOP}/products/${i}`} target="_blank" rel="noopener">{by[i].name}</a> <span>{fmt(by[i].price)}</span></li>)}</ul>
+          <p class="shop-total">{p.deal ? <><s>{fmt(p.total)}</s> <b>{fmt(p.deal)}</b> {L.with} {CODE}</> : <b>{fmt(p.total)}</b>}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="shop-h">{L.all}</h2>
+    <div class="shop-grid">
+      {merch.map((m) => (
+        <a class="shop-item" href={`${SHOP}/products/${m.slug}`} target="_blank" rel="noopener">
+          <div class="shop-img"><img src={m.img} alt={m.name} loading="lazy" width="600" height="800" /></div>
+          <div class="shop-body">
+            <h3>{m.name}</h3>
+            <p class="muted">{m.colors.join(', ')}</p>
+            <p class="shop-price">{L.from} {fmt(m.price)}</p>
+            <span class="shop-btn">{L.buy}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="muted" style="text-align:center;font-size:13px;margin-top:24px">{L.foot}</p>
+  </div>
+</Base>
+<style>
+  .shop-promo { background: var(--y); color: var(--ink); padding: 14px 18px; font-size: 18px; margin: 8px 0 28px; }
+  .shop-promo code { background: var(--ink); color: var(--y); padding: 2px 8px; font-weight: 700; }
+  .shop-h { margin: 28px 0 14px; }
+  .shop-packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .shop-pack { background: var(--bg2); border: 1px solid var(--line); padding: 18px; }
+  .shop-pack h3 { margin: 0 0 4px; }
+  .shop-pack ul { list-style: none; padding: 0; margin: 12px 0; }
+  .shop-pack li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .shop-total { margin: 0; font-size: 18px; }
+  .shop-total b { color: var(--y); }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .shop-item { background: var(--bg2); border: 1px solid var(--line); color: var(--tx); text-decoration: none; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+  .shop-item:hover { border-color: var(--y); transform: translateY(-2px); color: var(--tx); }
+  .shop-img { background: #f3f3f1; aspect-ratio: 3/4; overflow: hidden; }
+  .shop-img img { width: 100%; height: 100%; object-fit: cover; }
+  .shop-body { padding: 14px 16px 18px; }
+  .shop-body h3 { margin: 0 0 4px; font-size: 18px; }
+  .shop-body p { margin: 0 0 6px; font-size: 14px; }
+  .shop-price { font-size: 18px !important; font-weight: 700; }
+  .shop-btn { display: inline-block; background: var(--y); color: var(--ink); padding: 6px 12px; font-weight: 700; margin-top: 4px; }
+</style>

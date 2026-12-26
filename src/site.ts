@@ -16,6 +16,7 @@ export const SECTIONS = [
   { href: '/explained/', label: 'Explained' },
   { href: '/guides/', label: 'Guides' },
   { href: '/gear/', label: 'Gear' },
+  { href: '/shop/', label: 'Shop' },
   { href: '/newsletter/', label: 'Newsletter' },
   { href: '/es/', label: 'Español' },
 ];

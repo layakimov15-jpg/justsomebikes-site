@@ -1,0 +1,104 @@
+[
+ {
+  "name": "JSB Logo Tee (Black)",
+  "slug": "jsb-logo-tee-black",
+  "price": 25.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/jsb-logo-tee-black.webp",
+  "desc": "Heavyweight garment-dyed tee with the JustSomeBikes rider logo in JSB yellow."
+ },
+ {
+  "name": "JSB Logo Tee (White / Mustard)",
+  "slug": "jsb-logo-tee-white-mustard",
+  "price": 25.99,
+  "colors": [
+   "White",
+   "Mustard"
+  ],
+  "img": "/img/shop/jsb-logo-tee-white-mustard.webp",
+  "desc": "Heavyweight garment-dyed tee with the JustSomeBikes rider logo in black."
+ },
+ {
+  "name": "JSB Logo Hoodie (Black)",
+  "slug": "jsb-logo-hoodie-black",
+  "price": 45.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/jsb-logo-hoodie-black.webp",
+  "desc": "Premium heavyweight hoodie with the JustSomeBikes rider logo in JSB yellow."
+ },
+ {
+  "name": "JSB Logo Hoodie (White / Gold)",
+  "slug": "jsb-logo-hoodie-white-gold",
+  "price": 45.99,
+  "colors": [
+   "White",
+   "Team Gold"
+  ],
+  "img": "/img/shop/jsb-logo-hoodie-white-gold.webp",
+  "desc": "Premium heavyweight hoodie with the JustSomeBikes rider logo in black."
+ },
+ {
+  "name": "JSB Cap (Black)",
+  "slug": "jsb-cap-black",
+  "price": 21.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/jsb-cap-black.webp",
+  "desc": "Mid-profile cap with the JustSomeBikes logo in JSB yellow."
+ },
+ {
+  "name": "JSB Cap (White)",
+  "slug": "jsb-cap-white",
+  "price": 21.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/jsb-cap-white.webp",
+  "desc": "Mid-profile cap with the JustSomeBikes logo in black."
+ },
+ {
+  "name": "JSB Beanie (Black)",
+  "slug": "jsb-beanie-black",
+  "price": 22.99,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/jsb-beanie-black.webp",
+  "desc": "Knit beanie with JUSTSOMEBIKES embroidered in JSB yellow."
+ },
+ {
+  "name": "JSB Beanie (White)",
+  "slug": "jsb-beanie-white",
+  "price": 22.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/jsb-beanie-white.webp",
+  "desc": "Knit beanie with JUSTSOMEBIKES embroidered in black."
+ },
+ {
+  "name": "JSB Mug",
+  "slug": "jsb-mug",
+  "price": 9.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/jsb-mug.webp",
+  "desc": "White glossy mug with the JustSomeBikes rider logo on both sides."
+ },
+ {
+  "name": "JSB Sticker",
+  "slug": "jsb-sticker",
+  "price": 3.99,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/jsb-sticker.webp",
+  "desc": "Kiss-cut sticker with the JustSomeBikes logo in yellow on black."
+ }
+]
