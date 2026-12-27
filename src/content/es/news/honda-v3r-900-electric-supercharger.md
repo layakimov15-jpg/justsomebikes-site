@@ -30,7 +30,7 @@ Honda mostró el motor V3 en EICMA 2024, el prototipo en 2025 y en EICMA 2026 el
 ## Además: las próximas Honda que podrían llevarlo
 
 - **Una V3 deportiva.** Honda sorprendió con un **concepto V3R 900 Super Sports** carenado. No es rodable y, según la prensa, probablemente **no llevaría compresor**, pero confirma que el V3 será una familia.
-- **¿Una Africa Twin sobrealimentada?** Una patente de Honda publicada en diciembre de 2026 coloca un compresor eléctrico en el bicilíndrico derivado de la Africa Twin. [Lo explicamos aquí](/es/news/honda-africa-twin-e-compressor-patent/).
+- **¿Una Africa Twin sobrealimentada?** Una patente de Honda publicada en diciembre de 2026 coloca un compresor eléctrico en el bicilíndrico derivado de la Africa Twin en un side-by-side tipo Talon, y también menciona motos. [Lo explicamos aquí](/es/news/honda-africa-twin-e-compressor-patent/).
 - **Más motos sobrealimentadas.** Honda ha registrado patentes que aplican el compresor eléctrico de forma más amplia. No es una garantía, pero apunta a que lo está explorando más allá de la V3R.
 
 ## Nuestra opinión

@@ -47,7 +47,7 @@ Honda first showed the V3 engine at EICMA 2024, then the V3R 900 E-Compressor pr
 ## Plus: the next Hondas that could get it
 
 - **A V3 supersport.** Honda surprised EICMA with a fully faired **V3R 900 Super Sports design concept** from its Rome design studio. It's not rideable, and reports suggest it will likely **skip the compressor**, but it shows the V3 is becoming a family, not a one-off.
-- **An Africa Twin with boost?** A Honda patent published in December 2026 puts an electric compressor on the Africa Twin-derived twin. [We broke it down here](/news/honda-africa-twin-e-compressor-patent/).
+- **An Africa Twin with boost?** A Honda patent published in December 2026 puts an electric compressor on the Africa Twin-derived twin in a Talon-style side-by-side, and names motorcycles too. [We broke it down here](/news/honda-africa-twin-e-compressor-patent/).
 - **More boosted bikes.** Honda has filed patents applying the e-compressor idea more widely. Patents are no guarantee, but Gear Patrol reads them as Honda actively exploring it beyond the V3R.
 
 ## Our take
