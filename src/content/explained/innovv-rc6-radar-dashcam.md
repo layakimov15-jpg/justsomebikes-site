@@ -27,6 +27,7 @@ es_summary:
 
 - The **INNOVV RC6** combines two products: the **K6 dashcam** (2K front + 1080p rear) and the **ThirdEYE** radar blind-spot monitor.
 - The rear radar runs at **77 GHz**, covers **150°** and tracks up to **64 targets** within **50 m**, then alerts you visually and with sound.
+- **JSB readers:** code **JUSTSOMEBIKES** takes 8% off on [INNOVV's store](#related-gear).
 - INNOVV calls it the first motorcycle system to combine a 77 GHz radar with dual-channel cameras.
 
 </div>
@@ -63,7 +64,7 @@ Meanwhile, the cameras record the road ahead and behind, so if something does ha
 | Radar range | up to 50 m |
 | Targets tracked | up to 64 |
 | Rating | IP67, –40 °C to +80 °C |
-| Price | about $458 list ($412 on sale) on INNOVV's own store at the time of writing |
+| Price | $458 list, $366.40 on sale on INNOVV's own store (27 Dec 2026). Code **JUSTSOMEBIKES** takes a further 8% off |
 
 ## What's confirmed vs not yet
 
@@ -89,6 +90,8 @@ Radar plus dashcam in one kit is a smart combination, and the 77 GHz spec is rig
     <p><strong>Why it's in:</strong> 77 GHz blind-spot radar plus front and rear cameras in one kit, for almost any bike.</p>
     <p><strong>Who it's for:</strong> commuters and highway riders who want rear warnings and video evidence.</p>
     <p><strong>Drawback:</strong> the Wi-Fi app gets mixed reviews, and installation takes patience.</p>
+    <p><strong>JSB reader code:</strong> <code>JUSTSOMEBIKES</code> takes 8% off on INNOVV's own store.</p>
+    <a class="cta" href="https://innovv.com?sca_ref=13030072.zi2WAPDjLh" rel="sponsored nofollow noopener" target="_blank">Click here → INNOVV store, code JUSTSOMEBIKES<small>Opens innovv.com · we earn a commission (INNOVV partner)</small></a>
     <a class="cta" href="https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">Click here → see it on Amazon<small>Opens Amazon · we may earn a commission</small></a>
     <p class="pmeta">Photo: INNOVV</p>
   </div>

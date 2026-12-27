@@ -73,6 +73,8 @@ Radar y cámara de a bordo en un solo kit es una combinación inteligente, y la 
     <p><strong>Por qué está aquí:</strong> radar de ángulo muerto de 77 GHz y cámaras delantera y trasera en un solo kit, para casi cualquier moto.</p>
     <p><strong>Para quién:</strong> quienes van al trabajo en moto y quienes ruedan por autopista y quieren avisos traseros y vídeo como prueba.</p>
     <p><strong>Pega:</strong> la app por Wi-Fi tiene opiniones dispares y la instalación requiere paciencia.</p>
+    <p><strong>Código para lectores JSB:</strong> <code>JUSTSOMEBIKES</code> da un 8% de descuento en la tienda de INNOVV.</p>
+    <a class="cta" href="https://innovv.com?sca_ref=13030072.zi2WAPDjLh" rel="sponsored nofollow noopener" target="_blank">Haz clic aquí → tienda INNOVV, código JUSTSOMEBIKES<small>Abre innovv.com · ganamos una comisión (socio de INNOVV)</small></a>
     <a class="cta" href="https://www.amazon.com/dp/B0DK512S6J?tag=lachezaryakim-20" rel="sponsored nofollow noopener" target="_blank">Haz clic aquí → míralo en Amazon<small>Abre Amazon · podemos ganar una comisión</small></a>
     <p class="pmeta">Foto: INNOVV</p>
   </div>
