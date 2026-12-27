@@ -1,4 +1,5 @@
 ---
+import PartnerDeal from '../../components/PartnerDeal.astro';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Newsletter from '../../components/Newsletter.astro';
@@ -23,6 +24,7 @@ const rest = items.filter((i) => i.kind !== 'news');
       <h1>Noticias de motos en español</h1>
       <p class="dek">Cada artículo de JUSTSOMEBIKES, traducido completo: noticias, tecnología explicada y guías.</p>
     </div>
+    <PartnerDeal es />
     {XMAS && (
       <section class="xm-band xm-only" aria-label="Fiestas">
         <h2>🎄 Felices fiestas de JSB</h2>

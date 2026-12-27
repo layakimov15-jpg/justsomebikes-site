@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PartnerDeal from '../components/PartnerDeal.astro';
 import Card from '../components/Card.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
@@ -63,6 +64,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         <p style="margin-top:14px"><a class="btn" href="/news/">All news →</a></p>
       </aside>
     </div>
+    <PartnerDeal />
     {XMAS && (
       <section class="xm-band xm-only" aria-label="Holiday picks">
         <h2>🎄 Happy holidays from JSB</h2>

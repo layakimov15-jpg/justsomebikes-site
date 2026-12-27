@@ -1,0 +1,20 @@
+---
+// Homepage partner deal: INNOVV RC6 referral (affiliate, disclosed). Sits under the lead story.
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+const REF = 'https://innovv.com?sca_ref=13030072.zi2WAPDjLh';
+const art = es ? '/es/explained/innovv-rc6-radar-dashcam/' : '/explained/innovv-rc6-radar-dashcam/';
+---
+<section class="deal" aria-label={es ? 'Oferta para lectores' : 'Reader deal'}>
+  <a class="deal-img" href={art}><img src="/img/innovv-rc6-radar-dashcam/photo.webp" alt={es ? 'Kit INNOVV RC6: cámaras, radar y luces de aviso' : 'INNOVV RC6 kit: cameras, radar and mirror alert lights'} loading="lazy" /></a>
+  <div class="deal-body">
+    <span class="deal-kick">{es ? 'Oferta para lectores · #ad' : 'Reader deal · #ad'}</span>
+    <h2>{es ? 'INNOVV RC6: el radar que vigila detrás de ti' : 'INNOVV RC6: the radar that watches behind you'}</h2>
+    <p>{es ? 'Radar de 77 GHz para el ángulo muerto más cámara delantera 2K y trasera 1080p.' : 'A 77 GHz blind-spot radar plus a 2K front and 1080p rear dashcam.'} <strong>{es ? 'Código' : 'Code'} <code>JUSTSOMEBIKES</code> = 8% {es ? 'de descuento' : 'off'}.</strong></p>
+    <div class="deal-btns">
+      <a class="btn deal-go" href={REF} rel="sponsored nofollow noopener" target="_blank">{es ? 'Tienda INNOVV, código JUSTSOMEBIKES →' : 'INNOVV store, code JUSTSOMEBIKES →'}</a>
+      <a class="btn deal-read" href={art}>{es ? 'Cómo funciona' : 'How it works'}</a>
+    </div>
+    <p class="deal-note">{es ? 'Socio de INNOVV: ganamos una comisión si compras con nuestro enlace.' : 'INNOVV partner: we earn a commission if you buy through our link.'}</p>
+  </div>
+</section>

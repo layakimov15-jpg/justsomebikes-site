@@ -455,3 +455,19 @@ main .breaking:hover { background: var(--warn); }
 .xm-gifts a span { font-size: 26px; }
 @media (prefers-reduced-motion: reduce) { .xm-lights i, .xm-rider { animation: none; } .xm-rider { left: 40%; } }
 @media (max-width: 700px) { .xm-band::after { display: none; } .xm-toggle span { display: none; } }
+
+/* Homepage partner deal (INNOVV) */
+.deal { display: grid; grid-template-columns: 300px 1fr; gap: 0; margin: 26px 0 0; border: 2px solid var(--y); background: #0a0a0e; color: #f4f4f6; }
+.deal-img { display: block; background: #fff; }
+.deal-img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
+.deal-body { padding: 18px 22px; }
+.deal-kick { font: 400 15px 'Bebas Neue', sans-serif; letter-spacing: 2px; color: var(--y); }
+.deal h2 { margin: 4px 0 8px; color: #fff; font-size: 26px; }
+.deal h2::before { display: none; }
+.deal p { margin: 0 0 12px; color: #d7d7e0; }
+.deal code { background: var(--y); color: #0a0a0e; padding: 1px 6px; font-weight: 700; }
+.deal-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.deal .deal-go { background: var(--y); color: #0a0a0e; }
+.deal .deal-read { background: transparent; color: #fff; border: 1px solid #3a3a48; }
+.deal-note { font-size: 13px; color: #8d8d9c !important; margin: 10px 0 0 !important; }
+@media (max-width: 700px) { .deal { grid-template-columns: 1fr; } .deal-img img { max-height: 200px; } }
