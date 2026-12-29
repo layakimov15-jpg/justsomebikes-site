@@ -132,28 +132,6 @@
   "line": "funny"
  },
  {
-  "name": "Objects In Mirror Tee",
-  "slug": "objects-in-mirror-tee",
-  "price": 25.99,
-  "colors": [
-   "Black"
-  ],
-  "img": "/img/shop/objects-in-mirror-tee.webp",
-  "desc": "Objects in mirror are behind me. Heavyweight garment-dyed tee, printed front.",
-  "line": "funny"
- },
- {
-  "name": "Objects In Mirror Hoodie",
-  "slug": "objects-in-mirror-hoodie",
-  "price": 45.99,
-  "colors": [
-   "Black"
-  ],
-  "img": "/img/shop/objects-in-mirror-hoodie.webp",
-  "desc": "Objects in mirror are behind me. Premium heavyweight hoodie, printed front.",
-  "line": "funny"
- },
- {
   "name": "Lean Angle: Yes. Tee",
   "slug": "lean-angle-yes-tee",
   "price": 25.99,
