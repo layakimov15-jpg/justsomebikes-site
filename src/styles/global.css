@@ -422,7 +422,7 @@ main .breaking:hover { background: var(--warn); }
 .xm-toggle[aria-pressed="false"] { opacity: .55; }
 .xm-toggle span { font-size: 12px; }
 .xm-hatwrap { position: relative; display: inline-block; }
-.xm-hat { position: absolute; left: 10px; top: -17px; width: 34px; transform: rotate(18deg); cursor: pointer; z-index: 2; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); transition: transform .3s; }
+.xm-hat { position: absolute; left: 10px; top: -17px; width: 34px; transform: rotate(18deg); pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); transition: transform .3s; }
 .xm-hat:hover { transform: rotate(8deg) scale(1.12); }
 .foot .xm-hat { display: none; }
 /* section markers become little gift boxes */
@@ -471,3 +471,20 @@ main .breaking:hover { background: var(--warn); }
 .deal .deal-read { background: transparent; color: #fff; border: 1px solid #3a3a48; }
 .deal-note { font-size: 13px; color: #8d8d9c !important; margin: 10px 0 0 !important; }
 @media (max-width: 700px) { .deal { grid-template-columns: 1fr; } .deal-img img { max-height: 200px; } }
+
+/* Homepage: JSB collection feature */
+.coll { display: grid; grid-template-columns: 300px 1fr; margin: 26px 0 0; background: #0a0a0e; color: #f4f4f6; border: 1px solid #2a2a36; }
+.coll-img img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 1/1; }
+.coll-body { padding: 20px 24px; }
+.coll-kick { font: 400 15px 'Bebas Neue', sans-serif; letter-spacing: 2px; color: var(--y); }
+.coll h2 { margin: 2px 0 10px; color: #fff; font-size: 30px; }
+.coll h2::before { display: none; }
+.coll-verse { margin: 0 0 12px; padding: 0 0 0 14px; border-left: 3px solid var(--y); }
+.coll-verse p { margin: 0 0 4px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 20px; line-height: 1.35; color: #f2f2f2; }
+.coll-verse cite { font-style: normal; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--y); }
+.coll p { color: #d7d7e0; margin: 0 0 12px; }
+.coll-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.coll .coll-go { background: var(--y); color: #0a0a0e; }
+.coll .coll-read { background: transparent; color: #fff; border: 1px solid #3a3a48; }
+.prose .verse cite { display: block; font-style: normal; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--y); margin-top: 4px; }
+@media (max-width: 700px) { .coll { grid-template-columns: 1fr; } }

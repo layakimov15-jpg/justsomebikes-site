@@ -1,4 +1,5 @@
 ---
+import CollectionFeature from '../../components/CollectionFeature.astro';
 import PartnerDeal from '../../components/PartnerDeal.astro';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
@@ -24,6 +25,7 @@ const rest = items.filter((i) => i.kind !== 'news');
       <h1>Noticias de motos en español</h1>
       <p class="dek">Cada artículo de JUSTSOMEBIKES, traducido completo: noticias, tecnología explicada y guías.</p>
     </div>
+    <CollectionFeature es />
     <PartnerDeal es />
     {XMAS && (
       <section class="xm-band xm-only" aria-label="Fiestas">

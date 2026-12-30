@@ -1,0 +1,20 @@
+---
+// Homepage feature for JSB's own collection (I Never Ride Alone, Hebrews 13:5). Own merch, not an ad.
+interface Props { es?: boolean }
+const { es = false } = Astro.props;
+const art = es ? '/es/news/jsb-i-never-ride-alone-collection/' : '/news/jsb-i-never-ride-alone-collection/';
+const shop = es ? '/es/shop/' : '/shop/';
+---
+<section class="coll" aria-label={es ? 'Nueva colección JSB' : 'New JSB collection'}>
+  <a class="coll-img" href={art}><img src="/img/shop/i-never-ride-alone-tee-black-model.webp" alt={es ? 'Espalda de la camiseta negra I Never Ride Alone' : 'Back of the black I Never Ride Alone tee'} loading="lazy" width="900" height="900" /></a>
+  <div class="coll-body">
+    <span class="coll-kick">{es ? 'Nueva colección JSB' : 'New JSB collection'}</span>
+    <h2>I Never Ride Alone</h2>
+    <blockquote class="coll-verse"><p>{es ? '«…porque él dijo: No te desampararé, ni te dejaré.»' : '"…God has said, ‘Never will I leave you; never will I forsake you.’"'}</p><cite>{es ? 'Hebreos 13:5 (Reina-Valera 1909)' : 'Hebrews 13:5 (NIV)'}</cite></blockquote>
+    <p>{es ? 'Camisetas y sudaderas con estampado en la espalda, en negro y en blanco. Además: Trust Your Inner Angel.' : 'Back-print tees and hoodies in black and white. Plus: Trust Your Inner Angel.'}</p>
+    <div class="coll-btns">
+      <a class="btn coll-go" href={shop}>{es ? 'Ver la colección →' : 'Shop the collection →'}</a>
+      <a class="btn coll-read" href={art}>{es ? 'La historia' : 'The story'}</a>
+    </div>
+  </div>
+</section>
