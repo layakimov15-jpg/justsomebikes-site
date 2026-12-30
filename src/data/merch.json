@@ -22,6 +22,28 @@
   "line": "sassy"
  },
  {
+  "name": "I Never Ride Alone Hoodie (Black)",
+  "slug": "i-never-ride-alone-hoodie-black",
+  "price": 51.94,
+  "colors": [
+   "Black"
+  ],
+  "img": "/img/shop/i-never-ride-alone-hoodie-black.webp",
+  "desc": "I never ride alone. Engraving-style back print, small JSB logo centre chest. Premium heavyweight hoodie.",
+  "line": "sassy"
+ },
+ {
+  "name": "I Never Ride Alone Hoodie (White)",
+  "slug": "i-never-ride-alone-hoodie-white",
+  "price": 51.94,
+  "colors": [
+   "White"
+  ],
+  "img": "/img/shop/i-never-ride-alone-hoodie-white.webp",
+  "desc": "I never ride alone. Engraving-style back print, small JSB logo centre chest. Premium heavyweight hoodie.",
+  "line": "sassy"
+ },
+ {
   "name": "Smile, Cager Tee",
   "slug": "smile-cager-tee",
   "price": 25.99,
