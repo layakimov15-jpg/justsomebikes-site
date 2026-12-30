@@ -9,8 +9,10 @@ const SHOP = 'https://justsomebikes-shop.fourthwall.com';
 const CODE = 'JSB2027';
 const by = Object.fromEntries(merch.map((m) => [m.slug, m]));
 const fmt = (n: number) => `$${n.toFixed(2)}`;
+const Q = es ? { v: '«…él dijo: No te desampararé, ni te dejaré.»', r: 'Hebreos 13:5 (Reina-Valera 1909)', h: 'Nueva colección: I Never Ride Alone', s: 'Grabado en la espalda, pequeño logo JSB en el pecho. Camiseta y sudadera, en negro y en blanco.' } : { v: '"…God has said, ‘Never will I leave you; never will I forsake you.’"', r: 'Hebrews 13:5 (NIV)', h: 'New drop: I Never Ride Alone', s: 'Engraving-style back print, small JSB logo on the chest. Tee and hoodie, in black and in white.' };
 const L = es ? { t: 'Tienda JSB', d: 'Merch oficial de JUSTSOMEBIKES: camisetas, sudaderas, gorras, gorros, tazas y pegatinas con el logo JSB. Hecho por encargo, envío internacional.', h: 'La tienda JSB', intro: 'Merch oficial de JUSTSOMEBIKES con nuestro logo de motorista bordado. Cada pieza se fabrica por encargo y se envía a todo el mundo. El pago, el envío y la atención los gestiona nuestro socio Fourthwall.', promo: '🎆 Lanzamiento de Año Nuevo:', use: 'usa el código', off: '10% de descuento', over: 'en pedidos de más de $50.', packs: 'Packs para motoristas', all: 'Logo JSB bordado', nof: 'Sin filtro', nofsub: 'Para los que se juegan la vida entre coches cada día. Varios llevan el diseño en la espalda, para que lo lea el de atrás.', fun: 'Humor motero', funsub: 'Diseños originales de JSB para los que entienden la broma. Estampados por delante.', from: 'Desde', buy: 'Comprar →', with: 'con', foot: 'Pago seguro en nuestra tienda Fourthwall. Se fabrica por encargo: revisa la guía de tallas en cada producto.', pn: ['Pack Invierno', 'Pack Inicio', 'Pack Domingo'], pd: ['Sudadera + gorro para las mañanas frías', 'Camiseta, gorra y una pegatina para el casco', 'Sudadera Sunday Service + taza Mood Lighting'] }
   : { t: 'JSB Shop', d: 'Official JUSTSOMEBIKES merch: tees, hoodies, caps, beanies, mugs and stickers with the JSB rider logo. Made to order, shipped worldwide.', h: 'The JSB Shop', intro: 'Official JUSTSOMEBIKES merch with our rider logo, embroidered. Every piece is made to order and shipped worldwide. Checkout, delivery and support are handled by our shop partner, Fourthwall.', promo: '🎆 New Year drop:', use: 'use code', off: '10% off', over: 'orders over $50.', packs: 'Rider packs', all: 'Embroidered JSB logo', nof: 'No filter', nofsub: 'For riders who share the road with people on their phones. Several are printed on the back, so the car behind can read them.', fun: 'Rider humour', funsub: 'Original JSB designs for riders who get the joke. Printed front.', from: 'From', buy: 'Buy now →', with: 'with', foot: "Secure checkout on our Fourthwall shop. Made to order, so check the size guide on each product page.", pn: ['Winter Pack', 'Starter Pack', 'Sunday Pack'], pd: ['Hoodie + beanie for cold morning rides', 'Tee, cap and a sticker for the helmet', 'Sunday Service hoodie + Mood Lighting mug'] };
+const FEAT = ['i-never-ride-alone-tee-black-2', 'i-never-ride-alone-hoodie-black', 'i-never-ride-alone-tee-white-2', 'i-never-ride-alone-hoodie-white'].map((k) => by[k]);
 const PACKS = [
   { name: 'Winter Pack', items: ['jsb-embroidered-hoodie-black', 'jsb-embroidered-beanie-black'], note: 'Hoodie + beanie for cold morning rides' },
   { name: 'Starter Pack', items: ['jsb-embroidered-tee-black', 'jsb-embroidered-cap-black', 'jsb-logo-sticker'], note: 'Tee, cap and a sticker for the helmet' },
@@ -22,6 +24,24 @@ const PACKS = [
     <div class="article-head"><div class="label">JSB</div><h1>{L.h}</h1>
       <p class="muted" style="max-width:660px">{L.intro}</p>
     </div>
+
+    <section class="shop-feat">
+      <blockquote class="shop-verse"><p>{Q.v}</p><cite>{Q.r}</cite></blockquote>
+      <h2 class="shop-h" style="margin-top:18px">{Q.h}</h2>
+      <p class="muted" style="margin:-6px 0 14px">{Q.s}</p>
+      <div class="shop-grid shop-grid-feat">
+        {FEAT.map((m) => (
+          <a class="shop-item" href={`${SHOP}/products/${m.slug}`} target="_blank" rel="noopener">
+            <div class="shop-img shop-img-sq"><img src={m.model} alt={m.name} width="900" height="900" /></div>
+            <div class="shop-body">
+              <h3>{m.name}</h3>
+              <p class="shop-price">{fmt(m.price)}</p>
+              <span class="shop-btn">{L.buy}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
 
     <div class="shop-promo">
       <b>{L.promo}</b> {L.use} <code>{CODE}</code>: <b>{L.off}</b> {L.over}
@@ -89,6 +109,12 @@ const PACKS = [
   </div>
 </Base>
 <style>
+  .shop-feat { margin: 4px 0 30px; }
+  .shop-verse { margin: 0; padding: 22px 24px; background: #0b0b0b; border-left: 4px solid var(--y); }
+  .shop-verse p { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.35; color: #f2f2f2; }
+  .shop-verse cite { font-style: normal; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--y); }
+  .shop-grid-feat { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .shop-img-sq { aspect-ratio: 1/1; }
   .shop-promo { background: var(--y); color: var(--ink); padding: 14px 18px; font-size: 18px; margin: 8px 0 28px; }
   .shop-promo code { background: var(--ink); color: var(--y); padding: 2px 8px; font-weight: 700; }
   .shop-h { margin: 28px 0 14px; }
